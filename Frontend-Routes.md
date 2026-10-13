@@ -95,6 +95,8 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/billing/checkout` | [(portal)/billing/checkout/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/billing/checkout/page.tsx) |
 | `/billing` | [(portal)/billing/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/billing/page.tsx) |
 | `/billing/return` | [(portal)/billing/return/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/billing/return/page.tsx) |
+| `/board/[slug]` | [(portal)/board/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/board/[slug]/page.tsx) |
+| `/board` | [(portal)/board/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/board/page.tsx) |
 | `/chat/[threadId]` | [(portal)/chat/[threadId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/chat/[threadId]/page.tsx) |
 | `/chat/best-of-n` | [(portal)/chat/best-of-n/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/chat/best-of-n/page.tsx) |
 | `/chat/compare` | [(portal)/chat/compare/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/chat/compare/page.tsx) |

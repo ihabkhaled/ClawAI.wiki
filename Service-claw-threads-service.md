@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 38 (vitest) |
+| Test files | 66 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -20,13 +20,16 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationReader`
 - `ThreadPublicationReport`
 - `ThreadPublicationRevision`
+- `ThreadPublicationSearchDoc`
 - `ThreadPublicationView`
 
-## HTTP API (29)
+## HTTP API (33)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/health/controllers/health.controller.ts) |
+| POST | `/thread-publications-moderation/orphan-generations/repair` | [publication-generation-repair.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-generation-repair.controller.ts) |
+| POST | `/thread-publications-moderation/publications/:id/revoke` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
 | GET | `/thread-publications-moderation/reports` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
 | PATCH | `/thread-publications-moderation/reports/:reportId` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
 | DELETE | `/thread-publications/:publicationId` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
@@ -41,6 +44,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/thread-publications/:publicationId/revisions` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | GET | `/thread-publications/:publicationId/revisions/:revisionId/revalidation-state` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | POST | `/thread-publications/:publicationId/unpublish` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/board` | [board.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board.controller.ts) |
+| GET | `/thread-publications/board/suggest` | [board.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board.controller.ts) |
 | POST | `/thread-publications/generations` | [publication-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-generation.controller.ts) |
 | GET | `/thread-publications/mine` | [publication-list.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-list.controller.ts) |
 | GET | `/thread-publications/public/:slug` | [publication-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-public.controller.ts) |
