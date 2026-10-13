@@ -167,8 +167,12 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 ## claw-plugin-service
 
 - `PluginCatalogEntry`
+- `PluginCredential`
+- `PluginInstall`
+- `PluginInvocation`
 - `PluginSetting`
 - `PluginTool`
+- `PluginToolConsent`
 - `PluginVersion`
 
 ## claw-research-service
