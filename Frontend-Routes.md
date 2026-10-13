@@ -132,6 +132,8 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/observability/tracing` | [(portal)/observability/tracing/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/observability/tracing/page.tsx) |
 | `/observability/users` | [(portal)/observability/users/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/observability/users/page.tsx) |
 | `/plan` | [(portal)/plan/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plan/page.tsx) |
+| `/plugins/[slug]` | [(portal)/plugins/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/[slug]/page.tsx) |
+| `/plugins` | [(portal)/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/page.tsx) |
 | `/profile` | [(portal)/profile/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/profile/page.tsx) |
 | `/research/providers` | [(portal)/research/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/providers/page.tsx) |
 | `/research/runs` | [(portal)/research/runs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/runs/page.tsx) |

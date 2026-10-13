@@ -164,6 +164,13 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `Subscription`
 - `WebhookEvent`
 
+## claw-plugin-service
+
+- `PluginCatalogEntry`
+- `PluginSetting`
+- `PluginTool`
+- `PluginVersion`
+
 ## claw-research-service
 
 - `FetchJob`

@@ -33,6 +33,7 @@ Rules every backend service shares (commands, absolute rules, Docker rebuild, ch
 | 18  | Payment                                                 | `claw-payment-service`           | 4018 | PostgreSQL                            | Checkout, subscriptions, invoices, refunds                  |
 | 19  | [Threads](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-threads.md)                     | `claw-threads-service`           | 4019 | PostgreSQL (`claw_threads`)           | Owner generation handoff and private publication revisions  |
 | 20  | [Thread Generation](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-thread-generation.md) | `claw-thread-generation-service` | 4020 | PostgreSQL (`claw_thread_generation`) | Durable isolated generation jobs and review pipeline        |
+| 21  | [Plugin](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-plugin.md)                       | `claw-plugin-service`            | 4021 | PostgreSQL (`claw_plugin`)            | Plugin and MCP catalog, installs, consent                   |
 
 ---
 
