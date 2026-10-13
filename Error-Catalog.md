@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/12-reference/error-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/12-reference/error-catalog.md) on the current `main` branch.
+> **Canonical source:** [`docs/12-reference/error-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/12-reference/error-catalog.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Error Catalog
 

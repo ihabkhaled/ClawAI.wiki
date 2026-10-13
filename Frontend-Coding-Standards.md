@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/05-frontend/coding-standards.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/coding-standards.md) on the current `main` branch.
+> **Canonical source:** [`docs/05-frontend/coding-standards.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/coding-standards.md) — this page is rendered from it on every publish; edit the source.
 
 # Frontend Coding Standards
 

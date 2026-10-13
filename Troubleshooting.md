@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/11-runbooks/troubleshooting.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/troubleshooting.md) on the current `main` branch.
+> **Canonical source:** [`docs/11-runbooks/troubleshooting.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/troubleshooting.md) — this page is rendered from it on every publish; edit the source.
 
 # Troubleshooting Guide
 

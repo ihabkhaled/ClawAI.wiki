@@ -1,6 +1,20 @@
-> **Wiki source:** [`docs/07-integrations/provider-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/07-integrations/provider-catalog.md) on the current `main` branch.
+> **Canonical source:** [`docs/07-integrations/provider-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/07-integrations/provider-catalog.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI AI Provider Integration Catalog
+
+## Runtime-managed OpenAI-compatible providers (ADR-157)
+
+Admins with `ADMIN_CONNECTORS_MANAGE` can register a custom compatible provider
+and toggle built-in provider availability in Connectors > Providers. Built-ins
+are status-only: compatible runtime settings remain in `CONNECTOR_PRESETS`, and
+bespoke providers keep their current adapters. Existing connector rows link to
+their built-in definitions without rewriting credentials or model history.
+Custom definitions use the generic adapter for OpenAI chat completions and
+OpenAI-shaped model listing. NVIDIA NIM's hosted service uses
+`https://integrate.api.nvidia.com`; a mocked `/v1/models` response is covered by
+the compatibility acceptance test. No live provider call or free-tier claim is
+made by this feature. Hugging Face task APIs, Pollinations media, and AI Horde's
+asynchronous protocol need separate adapter implementations.
 
 This document catalogs all AI providers integrated with ClawAI, including setup instructions, available models, capability flags, and classification metadata.
 
@@ -384,3 +398,20 @@ Ollama is a local AI runtime that runs models on the user's hardware. No data le
 | OpenAI / gpt-4o             | $2.50      | $10.00      | Medium        |
 | Anthropic / claude-sonnet-4 | $3.00      | $15.00      | Medium-High   |
 | Anthropic / claude-opus-4   | $15.00     | $75.00      | High          |
+
+### Custom provider recipes (verified 2026-10-04 on the local stack)
+
+Create under Connector providers; every value is data, no code. Keys are stored
+as `UPPER_SNAKE`. Chat path is relative to the base URL.
+
+| Provider        | Base URL                         | Models path / format    | Chat path            | Key header           | Result                                                     |
+| --------------- | -------------------------------- | ----------------------- | -------------------- | -------------------- | ---------------------------------------------------------- |
+| Pollinations AI | https://gen.pollinations.ai      | /v1/models, OPENAI_LIST | /v1/chat/completions | Authorization Bearer | 96 chat models, 4 of 4 sampled chats answered              |
+| Hugging Face    | https://router.huggingface.co    | /v1/models, OPENAI_LIST | /v1/chat/completions | Authorization Bearer | 134 models, 4 of 4 sampled chats answered                  |
+| NVIDIA NIM      | https://integrate.api.nvidia.com | /v1/models, OPENAI_LIST | /v1/chat/completions | Authorization Bearer | 70 listed, 1 of 8 sampled callable (key-scoped, see guide) |
+| AI Horde        | https://oai.aihorde.net          | /v1/models, OPENAI_LIST | /v1/chat/completions | Authorization Bearer | healthy, 27 models; chats over 512 tokens need kudos       |
+
+AI Horde's native API (`https://aihorde.net/api`, `/v2/status/models?type=text`,
+`apikey` header) syncs models but has no `/chat/completions`; use the OpenAI
+gateway above for chat. `type=text` is the whole live text set (28); there is no
+single route for text and image together, and image models cannot chat.

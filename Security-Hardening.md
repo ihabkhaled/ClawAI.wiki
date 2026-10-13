@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/SECURITY_HARDENING_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/SECURITY_HARDENING_ARCHITECTURE.md) on the current `main` branch.
+> **Canonical source:** [`docs/SECURITY_HARDENING_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/SECURITY_HARDENING_ARCHITECTURE.md) — this page is rendered from it on every publish; edit the source.
 
 # Security Hardening Architecture Audit
 

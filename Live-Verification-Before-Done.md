@@ -1,4 +1,4 @@
-> **Canonical source:** `rules/44-live-verification-before-done.md`
+> **Canonical source:** [`rules/44-live-verification-before-done.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/44-live-verification-before-done.md) — this page is rendered from it on every publish; edit the source.
 
 # Rule 44 — Nothing is done until it has been seen running
 
@@ -122,3 +122,4 @@ an incomplete batch**, and the next agent should treat its claims as unverified.
 
 Runbook: [skills/verify-a-batch-live.md](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-a-batch-live.md)
 
+See also [rules/60](https://github.com/ihabkhaled/ClawAI/blob/main/rules/60-qa-evidence-is-mandatory-and-machine-checked.md): the live verification is recorded lane by lane and checked by CI.

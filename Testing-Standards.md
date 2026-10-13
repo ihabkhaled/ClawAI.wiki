@@ -1,9 +1,9 @@
-> **Wiki source:** [`ihabkhaled/ClawAI/testing/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/testing/README.md) on the current `main` branch.
+> **Canonical source:** [`testing/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/testing/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Testing Standards
 
-The prescriptive testing standards for the ClawAI monorepo (17 NestJS services +
-Next.js frontend + 6 shared packages). These documents say _what good testing is_
+The prescriptive testing standards for the ClawAI monorepo (<!-- count:services -->20<!-- /count --> NestJS services +
+Next.js frontend + <!-- count:sharedPackages -->6<!-- /count --> shared packages). These documents say _what good testing is_
 here; the _why_ (post-mortem lessons) lives in
 [`../memory/testing-strategy.md`](https://github.com/ihabkhaled/ClawAI/blob/main/memory/testing-strategy.md).
 

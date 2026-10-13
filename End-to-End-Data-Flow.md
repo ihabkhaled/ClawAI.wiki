@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/03-architecture/end-to-end-data-flow.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/end-to-end-data-flow.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/03-architecture/end-to-end-data-flow.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/end-to-end-data-flow.md) — this page is rendered from it on every publish; edit the source.
 
 # End-to-End Data Flow
 
@@ -40,7 +40,7 @@ Browser ──POST /api/v1/chat-messages──► nginx :4000 ──► chat :40
 
 ### Step by step
 
-1. **Frontend → chat.** `POST /api/v1/chat-messages {content, provider?, model?, fileIds?}`. Chat creates the USER `ChatMessage`, opens the SSE stream, and **publishes `message.created`**.
+1. **Frontend → chat.** `POST /api/v1/chat-messages {content, provider?, model?, fileIds?, quotes?}` (quotes: ADR-131). Chat creates the USER `ChatMessage`, opens the SSE stream, and **publishes `message.created`**.
 2. **routing consumes `message.created`.** Runs the 5-stage AUTO pipeline (privacy → image → file → category → Ollama/heuristic) or honors a forced provider/model. **Publishes `message.routed {selectedProvider, selectedModel, fallback}`.**
 3. **chat consumes `message.routed`** → `ContextAssemblyManager.assemble()`:
    - HTTP GET memories from **memory** (user-scoped, top-K).
@@ -66,7 +66,27 @@ and the SSE/error-handling lessons in the root [../../CLAUDE.md](https://github.
 `ParallelExecutionManager` fans out 2–5 LLM calls via `Promise.allSettled()`,
 storing each result as its own ASSISTANT message. The same pattern underlies
 consensus, escalation chains, repair, best-of-n, verifier, and pipeline modes
-(see [../02-business-product/](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product)).
+(see [../02-business-product/](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/)).
+
+**Research evidence for these modes is a second, parallel merge — not the
+single-chat research path.** Compare, consensus and escalation call
+`ResearchEnricherManager.enrich`/`enrichForOrchestration` **once**, before
+fan-out, and merge the result into `context.systemPrompt` as prose via
+`injectResearchEvidenceIntoContext`
+(`utilities/research-prompt.utility.ts`) — never per-lane, so every lane and
+(for consensus) the synthesis row see identical evidence. That merge also
+sets `AssembledContext.researchGroundingInjected`, the signal that makes
+`ContextAssemblyManager`'s final-user-turn grounding reminder fire for these
+three modes even though they never populate `researchEvidence`/
+`researchRequested` (ADR-118). The 7 lab-mode orchestration managers
+(repair, decompose, best-of-n, cost-ensemble, verify, pipeline, role-pack)
+now route through the same `AssembledContext` path via
+`ChatContextGatewayManager.build()` + `ModeExecutionGatewayManager.run()` →
+`ChatExecutionManager.callProvider` — the same chokepoint chat, compare,
+consensus and escalation use. Each passes its enricher's evidence to
+`build()` as `researchEvidenceInstruction`, which `build()` itself routes
+through `injectResearchEvidenceIntoContext`, so these 7 get the identical
+`researchGroundingInjected` signal (ADR-118, 2026-09-24 update).
 
 ## Tracing a bug across services
 

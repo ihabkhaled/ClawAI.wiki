@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/06-data/environment-variables.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/06-data/environment-variables.md) on the current `main` branch.
+> **Canonical source:** [`docs/06-data/environment-variables.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/06-data/environment-variables.md) — this page is rendered from it on every publish; edit the source.
 
 # Environment Variables
 
@@ -26,16 +26,19 @@ server-only SMTP configuration and the shared hardened transport adapter.
 Invoice PDFs remain available through authenticated download when delivery is
 disabled.
 
-| Variable                 | Required             | Default               | Description                                       |
-| ------------------------ | -------------------- | --------------------- | ------------------------------------------------- |
-| `CONTACT_EMAIL_ENABLED`  | No                   | `false`               | Enables configured outbound delivery              |
-| `CONTACT_EMAIL_PROVIDER` | No                   | `none`                | `smtp` for real delivery; `none` disables it      |
-| `CONTACT_EMAIL_FROM`     | When SMTP is enabled | `no-reply@claw-ai.co` | Verified sender used by contact and invoice mail  |
-| `CONTACT_SMTP_HOST`      | When SMTP is enabled | —                     | SMTP relay host                                   |
-| `CONTACT_SMTP_PORT`      | No                   | `587`                 | `465` implicit TLS; other ports require STARTTLS  |
-| `CONTACT_SMTP_SECURE`    | No                   | `false`               | Operator hint; TLS mode is safely derived by port |
-| `CONTACT_SMTP_USER`      | When SMTP is enabled | —                     | SMTP username                                     |
-| `CONTACT_SMTP_PASS`      | When SMTP is enabled | —                     | SMTP password; never log or expose                |
+| Variable                 | Required             | Default               | Description                                                                                                                |
+| ------------------------ | -------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `CONTACT_EMAIL_ENABLED`  | No                   | `false`               | Enables configured outbound delivery                                                                                       |
+| `CONTACT_EMAIL_PROVIDER` | No                   | `none`                | `smtp` for real delivery; `none` disables it                                                                               |
+| `CONTACT_EMAIL_FROM`     | When SMTP is enabled | `no-reply@claw-ai.co` | Verified sender used by contact and invoice mail                                                                           |
+| `CONTACT_SMTP_HOST`      | When SMTP is enabled | —                     | SMTP relay host                                                                                                            |
+| `CONTACT_SMTP_PORT`      | No                   | `587`                 | `465` implicit TLS; other ports require STARTTLS                                                                           |
+| `CONTACT_SMTP_SECURE`    | No                   | `false`               | Operator hint; TLS mode is safely derived by port                                                                          |
+| `CONTACT_SMTP_USER`      | When SMTP is enabled | —                     | SMTP username                                                                                                              |
+| `CONTACT_SMTP_PASS`      | When SMTP is enabled | —                     | SMTP password; never log or expose                                                                                         |
+| `VAPID_PUBLIC_KEY`       | Web Push             | —                     | VAPID public key for portal push notifications (auth-service). All three VAPID vars or none; a partial set leaves push off |
+| `VAPID_PRIVATE_KEY`      | Web Push             | —                     | VAPID private key; a secret, never log or expose                                                                           |
+| `VAPID_SUBJECT`          | Web Push             | —                     | `mailto:` or `https:` contact the push service may use                                                                     |
 
 `CONTACT_EMAIL_TO`, `CONTACT_RATE_LIMIT_MAX`, and
 `CONTACT_RATE_LIMIT_WINDOW_MS` are contact-form-only. Invoice delivery uses the
@@ -71,80 +74,90 @@ and the page hides the controls; it does not half-enable them. A blank value in
 
 ## PostgreSQL Instances
 
-Claw uses 14 separate PostgreSQL instances, one per data-owning service.
+Claw uses 15 separate PostgreSQL instances, one per data-owning service.
 
-| Variable                       | Required | Default                    | Description                         |
-| ------------------------------ | -------- | -------------------------- | ----------------------------------- |
-| `PG_AUTH_HOST`                 | Yes      | `claw-pg-auth`             | Auth database host                  |
-| `PG_AUTH_PORT`                 | Yes      | `5432`                     | Auth database port (internal)       |
-| `PG_AUTH_USER`                 | Yes      | `claw`                     | Auth database username              |
-| `PG_AUTH_PASSWORD`             | Yes      | `claw_secret`              | Auth database password              |
-| `PG_AUTH_DB`                   | Yes      | `claw_auth`                | Auth database name                  |
-| `PG_CHAT_HOST`                 | Yes      | `claw-pg-chat`             | Chat database host                  |
-| `PG_CHAT_PORT`                 | Yes      | `5432`                     | Chat database port                  |
-| `PG_CHAT_USER`                 | Yes      | `claw`                     | Chat database username              |
-| `PG_CHAT_PASSWORD`             | Yes      | `claw_secret`              | Chat database password              |
-| `PG_CHAT_DB`                   | Yes      | `claw_chat`                | Chat database name                  |
-| `PG_CONNECTORS_HOST`           | Yes      | `claw-pg-connector`        | Connector database host             |
-| `PG_CONNECTORS_PORT`           | Yes      | `5432`                     | Connector database port             |
-| `PG_CONNECTORS_USER`           | Yes      | `claw`                     | Connector database username         |
-| `PG_CONNECTORS_PASSWORD`       | Yes      | `claw_secret`              | Connector database password         |
-| `PG_CONNECTORS_DB`             | Yes      | `claw_connectors`          | Connector database name             |
-| `PG_ROUTING_HOST`              | Yes      | `claw-pg-routing`          | Routing database host               |
-| `PG_ROUTING_PORT`              | Yes      | `5432`                     | Routing database port               |
-| `PG_ROUTING_USER`              | Yes      | `claw`                     | Routing database username           |
-| `PG_ROUTING_PASSWORD`          | Yes      | `claw_secret`              | Routing database password           |
-| `PG_ROUTING_DB`                | Yes      | `claw_routing`             | Routing database name               |
-| `PG_MEMORY_HOST`               | Yes      | `claw-pg-memory`           | Memory database host                |
-| `PG_MEMORY_PORT`               | Yes      | `5432`                     | Memory database port                |
-| `PG_MEMORY_USER`               | Yes      | `claw`                     | Memory database username            |
-| `PG_MEMORY_PASSWORD`           | Yes      | `claw_secret`              | Memory database password            |
-| `PG_MEMORY_DB`                 | Yes      | `claw_memory`              | Memory database name                |
-| `PG_FILES_HOST`                | Yes      | `claw-pg-files`            | File database host                  |
-| `PG_FILES_PORT`                | Yes      | `5432`                     | File database port                  |
-| `PG_FILES_USER`                | Yes      | `claw`                     | File database username              |
-| `PG_FILES_PASSWORD`            | Yes      | `claw_secret`              | File database password              |
-| `PG_FILES_DB`                  | Yes      | `claw_files`               | File database name                  |
-| `PG_OLLAMA_HOST`               | Yes      | `claw-pg-ollama`           | Ollama service database host        |
-| `PG_OLLAMA_PORT`               | Yes      | `5432`                     | Ollama service database port        |
-| `PG_OLLAMA_USER`               | Yes      | `claw`                     | Ollama service database username    |
-| `PG_OLLAMA_PASSWORD`           | Yes      | `claw_secret`              | Ollama service database password    |
-| `PG_OLLAMA_DB`                 | Yes      | `claw_ollama`              | Ollama service database name        |
-| `PG_IMAGES_HOST`               | Yes      | `claw-pg-images`           | Image service database host         |
-| `PG_IMAGES_PORT`               | Yes      | `5432`                     | Image service database port         |
-| `PG_IMAGES_USER`               | Yes      | `claw`                     | Image service database username     |
-| `PG_IMAGES_PASSWORD`           | Yes      | `claw_secret`              | Image service database password     |
-| `PG_IMAGES_DB`                 | Yes      | `claw_images`              | Image service database name         |
-| `PG_FILE_GENERATIONS_HOST`     | Yes      | `claw-pg-file-generations` | File gen database host              |
-| `PG_FILE_GENERATIONS_PORT`     | Yes      | `5432`                     | File gen database port              |
-| `PG_FILE_GENERATIONS_USER`     | Yes      | `claw`                     | File gen database username          |
-| `PG_FILE_GENERATIONS_PASSWORD` | Yes      | `claw_secret`              | File gen database password          |
-| `PG_FILE_GENERATIONS_DB`       | Yes      | `claw_file_generations`    | File gen database name              |
-| `PG_AGENT_HOST`                | Yes      | `claw-pg-agent`            | Agent service database host         |
-| `PG_AGENT_PORT`                | Yes      | `5432`                     | Agent service database port         |
-| `PG_AGENT_USER`                | Yes      | `claw`                     | Agent service database username     |
-| `PG_AGENT_PASSWORD`            | Yes      | `claw_secret`              | Agent service database password     |
-| `PG_AGENT_DB`                  | Yes      | `claw_agent`               | Agent service database name         |
-| `PG_RESEARCH_HOST`             | Yes      | `claw-pg-research`         | Research service database host      |
-| `PG_RESEARCH_PORT`             | Yes      | `5432`                     | Research service database port      |
-| `PG_RESEARCH_USER`             | Yes      | `claw`                     | Research service database username  |
-| `PG_RESEARCH_PASSWORD`         | Yes      | `claw_secret`              | Research service database password  |
-| `PG_RESEARCH_DB`               | Yes      | `claw_research`            | Research service database name      |
-| `PG_WORKSPACE_HOST`            | Yes      | `claw-pg-workspace`        | Workspace service database host     |
-| `PG_WORKSPACE_PORT`            | Yes      | `5432`                     | Workspace service database port     |
-| `PG_WORKSPACE_USER`            | Yes      | `claw`                     | Workspace service database username |
-| `PG_WORKSPACE_PASSWORD`        | Yes      | `claw_secret`              | Workspace service database password |
-| `PG_WORKSPACE_DB`              | Yes      | `claw_workspace`           | Workspace service database name     |
-| `PG_PAYMENTS_PORT`             | Yes      | `5453`                     | Payment database host port          |
-| `PG_PAYMENTS_USER`             | Yes      | `claw`                     | Payment database username           |
-| `PG_PAYMENTS_PASSWORD`         | Yes      | `claw_secret`              | Payment database password           |
-| `PG_PAYMENTS_DB`               | Yes      | `claw_payments`            | Payment database name               |
+| Variable                        | Required | Default                    | Description                            |
+| ------------------------------- | -------- | -------------------------- | -------------------------------------- |
+| `PG_AUTH_HOST`                  | Yes      | `claw-pg-auth`             | Auth database host                     |
+| `PG_AUTH_PORT`                  | Yes      | `5432`                     | Auth database port (internal)          |
+| `PG_AUTH_USER`                  | Yes      | `claw`                     | Auth database username                 |
+| `PG_AUTH_PASSWORD`              | Yes      | `claw_secret`              | Auth database password                 |
+| `PG_AUTH_DB`                    | Yes      | `claw_auth`                | Auth database name                     |
+| `PG_CHAT_HOST`                  | Yes      | `claw-pg-chat`             | Chat database host                     |
+| `PG_CHAT_PORT`                  | Yes      | `5432`                     | Chat database port                     |
+| `PG_CHAT_USER`                  | Yes      | `claw`                     | Chat database username                 |
+| `PG_CHAT_PASSWORD`              | Yes      | `claw_secret`              | Chat database password                 |
+| `PG_CHAT_DB`                    | Yes      | `claw_chat`                | Chat database name                     |
+| `PG_CONNECTORS_HOST`            | Yes      | `claw-pg-connector`        | Connector database host                |
+| `PG_CONNECTORS_PORT`            | Yes      | `5432`                     | Connector database port                |
+| `PG_CONNECTORS_USER`            | Yes      | `claw`                     | Connector database username            |
+| `PG_CONNECTORS_PASSWORD`        | Yes      | `claw_secret`              | Connector database password            |
+| `PG_CONNECTORS_DB`              | Yes      | `claw_connectors`          | Connector database name                |
+| `PG_ROUTING_HOST`               | Yes      | `claw-pg-routing`          | Routing database host                  |
+| `PG_ROUTING_PORT`               | Yes      | `5432`                     | Routing database port                  |
+| `PG_ROUTING_USER`               | Yes      | `claw`                     | Routing database username              |
+| `PG_ROUTING_PASSWORD`           | Yes      | `claw_secret`              | Routing database password              |
+| `PG_ROUTING_DB`                 | Yes      | `claw_routing`             | Routing database name                  |
+| `PG_MEMORY_HOST`                | Yes      | `claw-pg-memory`           | Memory database host                   |
+| `PG_MEMORY_PORT`                | Yes      | `5432`                     | Memory database port                   |
+| `PG_MEMORY_USER`                | Yes      | `claw`                     | Memory database username               |
+| `PG_MEMORY_PASSWORD`            | Yes      | `claw_secret`              | Memory database password               |
+| `PG_MEMORY_DB`                  | Yes      | `claw_memory`              | Memory database name                   |
+| `PG_FILES_HOST`                 | Yes      | `claw-pg-files`            | File database host                     |
+| `PG_FILES_PORT`                 | Yes      | `5432`                     | File database port                     |
+| `PG_FILES_USER`                 | Yes      | `claw`                     | File database username                 |
+| `PG_FILES_PASSWORD`             | Yes      | `claw_secret`              | File database password                 |
+| `PG_FILES_DB`                   | Yes      | `claw_files`               | File database name                     |
+| `PG_OLLAMA_HOST`                | Yes      | `claw-pg-ollama`           | Ollama service database host           |
+| `PG_OLLAMA_PORT`                | Yes      | `5432`                     | Ollama service database port           |
+| `PG_OLLAMA_USER`                | Yes      | `claw`                     | Ollama service database username       |
+| `PG_OLLAMA_PASSWORD`            | Yes      | `claw_secret`              | Ollama service database password       |
+| `PG_OLLAMA_DB`                  | Yes      | `claw_ollama`              | Ollama service database name           |
+| `PG_IMAGES_HOST`                | Yes      | `claw-pg-images`           | Image service database host            |
+| `PG_IMAGES_PORT`                | Yes      | `5432`                     | Image service database port            |
+| `PG_IMAGES_USER`                | Yes      | `claw`                     | Image service database username        |
+| `PG_IMAGES_PASSWORD`            | Yes      | `claw_secret`              | Image service database password        |
+| `PG_IMAGES_DB`                  | Yes      | `claw_images`              | Image service database name            |
+| `PG_FILE_GENERATIONS_HOST`      | Yes      | `claw-pg-file-generations` | File gen database host                 |
+| `PG_FILE_GENERATIONS_PORT`      | Yes      | `5432`                     | File gen database port                 |
+| `PG_FILE_GENERATIONS_USER`      | Yes      | `claw`                     | File gen database username             |
+| `PG_FILE_GENERATIONS_PASSWORD`  | Yes      | `claw_secret`              | File gen database password             |
+| `PG_FILE_GENERATIONS_DB`        | Yes      | `claw_file_generations`    | File gen database name                 |
+| `PG_AGENT_HOST`                 | Yes      | `claw-pg-agent`            | Agent service database host            |
+| `PG_AGENT_PORT`                 | Yes      | `5432`                     | Agent service database port            |
+| `PG_AGENT_USER`                 | Yes      | `claw`                     | Agent service database username        |
+| `PG_AGENT_PASSWORD`             | Yes      | `claw_secret`              | Agent service database password        |
+| `PG_AGENT_DB`                   | Yes      | `claw_agent`               | Agent service database name            |
+| `PG_RESEARCH_HOST`              | Yes      | `claw-pg-research`         | Research service database host         |
+| `PG_RESEARCH_PORT`              | Yes      | `5432`                     | Research service database port         |
+| `PG_RESEARCH_USER`              | Yes      | `claw`                     | Research service database username     |
+| `PG_RESEARCH_PASSWORD`          | Yes      | `claw_secret`              | Research service database password     |
+| `PG_RESEARCH_DB`                | Yes      | `claw_research`            | Research service database name         |
+| `PG_WORKSPACE_HOST`             | Yes      | `claw-pg-workspace`        | Workspace service database host        |
+| `PG_WORKSPACE_PORT`             | Yes      | `5432`                     | Workspace service database port        |
+| `PG_WORKSPACE_USER`             | Yes      | `claw`                     | Workspace service database username    |
+| `PG_WORKSPACE_PASSWORD`         | Yes      | `claw_secret`              | Workspace service database password    |
+| `PG_WORKSPACE_DB`               | Yes      | `claw_workspace`           | Workspace service database name        |
+| `PG_PAYMENTS_PORT`              | Yes      | `5453`                     | Payment database host port             |
+| `PG_PAYMENTS_USER`              | Yes      | `claw`                     | Payment database username              |
+| `PG_PAYMENTS_PASSWORD`          | Yes      | `claw_secret`              | Payment database password              |
+| `PG_PAYMENTS_DB`                | Yes      | `claw_payments`            | Payment database name                  |
+| `PG_THREAD_GENERATION_PORT`     | Yes      | `5457`                     | Threads generation database host port  |
+| `PG_THREAD_GENERATION_USER`     | Yes      | `claw`                     | Threads generation database username   |
+| `PG_THREAD_GENERATION_PASSWORD` | Yes      | generated by installer     | Threads generation database password   |
+| `PG_THREAD_GENERATION_DB`       | Yes      | `claw_thread_generation`   | Threads generation database name       |
+| `PG_THREADS_PORT`               | Yes      | `5458`                     | Threads publication database host port |
+| `PG_THREADS_USER`               | Yes      | `claw`                     | Threads publication database username  |
+| `PG_THREADS_PASSWORD`           | Yes      | generated by installer     | Threads publication database password  |
+| `PG_THREADS_DB`                 | Yes      | `claw_threads`             | Threads publication database name      |
 
 **Notes:**
 
 - Inside Docker Compose, services use Docker service names as hosts (e.g., `claw-pg-auth`) with internal port `5432`.
 - When running services locally (outside Docker), use `localhost` with the host port (e.g., `5441` for auth).
 - Each PostgreSQL instance is a separate Docker container for fault isolation.
+- The generation service uses `THREAD_GENERATION_DATABASE_URL`; the installer derives its password from `PG_THREAD_GENERATION_PASSWORD`.
+- The publication service uses `THREADS_DATABASE_URL`; the installer derives its password from `PG_THREADS_PASSWORD`.
 - Memory service uses pgvector extension for embedding similarity search.
 
 ---
@@ -214,6 +227,21 @@ Claw uses 14 separate PostgreSQL instances, one per data-owning service.
 
 ---
 
+## Grafana (ADR-115)
+
+| Variable             | Required | Default               | Description                                                                                                                                     |
+| -------------------- | -------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GRAFANA_SECRET_KEY` | No       | Grafana's own default | Grafana's internal secret-storage encryption key. Blank keeps Grafana's default, acceptable because nothing stored in Grafana is encrypted yet. |
+
+**Notes:**
+
+- There is no Grafana admin password variable — Grafana has no built-in admin
+  and no login of its own. Access is the admin's own session, proxied through
+  a short-lived cookie auth-service mints; see ADR-115.
+- Generate with: `openssl rand -hex 32`
+
+---
+
 ## Encryption
 
 | Variable         | Required | Default | Description                                            |
@@ -240,15 +268,16 @@ Claw uses 14 separate PostgreSQL instances, one per data-owning service.
 
 ## Frontend
 
-| Variable                   | Required   | Default                 | Description                                                 |
-| -------------------------- | ---------- | ----------------------- | ----------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL`      | Yes        | `http://localhost:4000` | API URL via Nginx (accessible from browser)                 |
-| `NEXT_PUBLIC_APP_NAME`     | No         | `Claw`                  | Application display name                                    |
-| `NEXT_PUBLIC_APP_URL`      | No         | `http://localhost:3000` | Frontend public URL                                         |
-| `FRONTEND_PORT`            | No         | `3000`                  | Port the Next.js frontend listens on                        |
-| `SITE_URL`                 | Production | —                       | Canonical HTTPS bare origin; enables crawling               |
-| `CHAT_SERVICE_URL`         | Production | —                       | Server-only chat-service origin for public shares/discovery |
-| `INTER_SERVICE_AUTH_TOKEN` | Production | —                       | Server-only credential for protected internal feeds         |
+| Variable                   | Required               | Default                 | Description                                                                                                           |
+| -------------------------- | ---------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`      | Yes                    | `http://localhost:4000` | API URL via Nginx (accessible from browser)                                                                           |
+| `NEXT_PUBLIC_APP_NAME`     | No                     | `Claw`                  | Application display name                                                                                              |
+| `NEXT_PUBLIC_APP_URL`      | No                     | `http://localhost:3000` | Frontend public URL                                                                                                   |
+| `FRONTEND_PORT`            | No                     | `3000`                  | Port the Next.js frontend listens on                                                                                  |
+| `SITE_URL`                 | Production             | —                       | Canonical HTTPS bare origin; enables crawling                                                                         |
+| `CHAT_SERVICE_URL`         | Production             | —                       | Server-only chat-service origin for public shares/discovery                                                           |
+| `INTER_SERVICE_AUTH_TOKEN` | Production             | —                       | Server-only credential for protected internal feeds                                                                   |
+| `TRUSTED_PROXY_ADDRESSES`  | Distributed nginx only | blank                   | Comma list of IPs/CIDRs whose `X-Real-IP` services believe, besides loopback and the docker `nginx` (rules/58 item 3) |
 
 **Notes:**
 
@@ -265,6 +294,7 @@ Claw uses 14 separate PostgreSQL instances, one per data-owning service.
 | Variable                     | Required | Default                    | Description                                                                                                  |
 | ---------------------------- | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `OLLAMA_BASE_URL`            | Yes      | `http://claw-ollama:11434` | Ollama HTTP API base URL                                                                                     |
+| `LOCAL_SPEECH_BASE_URL`      | No       | `http://speech:8000`       | Free local speech container (ADR-128), used by file-service (STT) and chat-service (read aloud). Blank = off |
 | `OLLAMA_ROUTER_MODEL`        | No       | `deepseek-v4-pro`          | Model that PLANS the route (never answers the user). Cloud, not local — routing quality caps answer quality. |
 | `OLLAMA_ROUTER_TIMEOUT_MS`   | No       | `10000`                    | Timeout for router model calls (ms)                                                                          |
 | `ROUTER_COMPACT_PROMPT`      | No       | `true`                     | Toggles compact vs expanded AUTO router prompt layout                                                        |
@@ -306,18 +336,21 @@ deployment has a specific reason to degrade.
 
 ### Headless-browser rendering fallback (research-service)
 
-| Variable                           | Required | Default | Description                                                                                         |
-| ---------------------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------- |
-| `RESEARCH_HEADLESS_RENDER_ENABLED` | No       | `true`  | Retry a thin-looking plain fetch by rendering the page in a real (headless) Chromium via Playwright |
+| Variable                           | Required     | Default          | Description                                                                                                                                                                                                                                                                                            |
+| ---------------------------------- | ------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `RESEARCH_HEADLESS_RENDER_ENABLED` | No           | `true`           | Hard kill switch for the Patchright headless tier of the fetch escalation chain (ADR-121)                                                                                                                                                                                                              |
+| `CLAW_SCRAPER_PROFILES`            | No           | (empty)          | Which scraping sidecars exist: subset of `crawl4ai,flaresolverr,firecrawl` (compose profiles)                                                                                                                                                                                                          |
+| `FIRECRAWL_POSTGRES_PASSWORD`      | No           | internal default | Firecrawl sidecar's private Postgres; generated by the installers                                                                                                                                                                                                                                      |
+| `FIRECRAWL_BULL_AUTH_KEY`          | No           | (empty)          | Firecrawl sidecar's queue-admin key; generated by the installers                                                                                                                                                                                                                                       |
+| `CRAWL4AI_API_TOKEN`               | For Crawl4AI | (empty)          | Secret. Bearer token shared by the `crawl4ai` container and research-service. Crawl4AI 0.9.x binds `0.0.0.0` and requires it only when set; blank = loopback-only sidecar and the CRAWL4AI tier is skipped as unavailable. Generated (and preserved) by the installers; by hand `openssl rand -hex 32` |
 
-Applies only to `text/html` responses whose extracted text is under
-`HEADLESS_RENDER_MIN_CONTENT_CHARS` — the signature of a page whose real
-content only exists after its own JavaScript runs. Every request the
-rendered page makes goes through the same anti-SSRF check
-(`assertSafeOutboundUrl`) the plain fetch path already applies; see
-ADR-094. Set to `false` only for a deployment that cannot carry Chromium's
-image size or per-request resource cost — it is a resource lever, not a
-safety one.
+Which tiers of the escalation chain run is DB-level (`FetchStrategyConfig`,
+admin `PATCH /api/v1/research/fetch-strategies/:kind`), not env. The env
+switch above can only take the in-process browser OUT (a resource lever, not
+a safety one: every in-page request is SSRF-checked either way).
+`CLAW_SCRAPER_PROFILES` is env only because which containers exist must be
+decided before anything runs; a started sidecar is still off until enabled
+in the DB. See ADR-121 and `skills/add-a-fetch-strategy.md`.
 
 **Notes:**
 
@@ -370,8 +403,8 @@ rejected.
 | `PAYPAL_ENV`                                                     | No                 | `sandbox`              | `sandbox` or `live`; configured production requires `live`     |
 | `NEXT_PUBLIC_PAYPAL_CLIENT_ID`                                   | To render PayPal   | —                      | Public browser client identifier                               |
 | `PAYMOB_SECRET_KEY`, `PAYMOB_PUBLIC_KEY`, `PAYMOB_HMAC_SECRET`   | To enable Paymob   | —                      | Complete Paymob secret/public/HMAC set                         |
+| `PAYMOB_API_KEY`                                                 | To enable Paymob   | —                      | Required: exchanged for the auth token every Paymob call uses  |
 | `PAYMOB_CARD_INTEGRATION_ID`                                     | To enable Paymob   | —                      | Paymob hosted-card integration                                 |
-| `PAYMOB_API_KEY`                                                 | No                 | —                      | Legacy Paymob auth-token API key                               |
 | `PAYMOB_CURRENCY`, `NEXT_PUBLIC_PAYMOB_PUBLIC_KEY`               | No / render Paymob | `EGP` / —              | Settlement currency and safe browser key                       |
 | `EXCHANGE_RATE_API_BASE_URL`, `EXCHANGE_RATE_CACHE_TTL_MS`       | No                 | provider / `3600000`   | FX source and cache lifetime                                   |
 | `USD_TO_EGP_FALLBACK_RATE`                                       | No                 | `0`                    | Non-zero emergency fallback; zero fails closed                 |

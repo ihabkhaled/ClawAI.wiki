@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/14-ai-native-development/how-manifests-are-generated.md`
+> **Canonical source:** [`docs/14-ai-native-development/how-manifests-are-generated.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/14-ai-native-development/how-manifests-are-generated.md) — this page is rendered from it on every publish; edit the source.
 
 # How manifests are generated
 
@@ -12,4 +12,3 @@ Facts read directly are tagged `verified`; heuristic inferences (e.g. event
 producer/consumer) are tagged `unverified` with the inference method. Never trust
 an `unverified` fact without checking source.
 ADR: [adr-056](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-056-generated-ai-knowledge-layer.md).
-

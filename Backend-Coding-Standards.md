@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/04-backend/coding-standards.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/coding-standards.md) on the current `main` branch.
+> **Canonical source:** [`docs/04-backend/coding-standards.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/coding-standards.md) — this page is rendered from it on every publish; edit the source.
 
 # Backend Coding Standards
 
@@ -372,7 +372,7 @@ enum Status {
 
 ## ESLint Rules Summary
 
-All 17 backend services share an identical ESLint configuration. ESLint 9 flat config with 4 plugin groups.
+Every backend service shares an identical ESLint configuration. ESLint 9 flat config with 4 plugin groups.
 
 ### TypeScript Rules (Errors -- Build Fails)
 

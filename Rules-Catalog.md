@@ -1,4 +1,4 @@
-> **Wiki source:** [`rules/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/README.md) on the current `main` branch.
+> **Canonical source:** [`rules/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Rules Catalog
 
@@ -35,8 +35,8 @@ bug to be fixed. Resolve up, never down.
 
 Two rules govern the paths that move money, and they compose rather than overlap:
 
-| Rule                                                                                                                                          | Governs                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Rule                                                                                     | Governs                                                                                                                         |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | [`28-billing-integrity-and-api-contracts.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/28-billing-integrity-and-api-contracts.md) | Charging for something already delivered: prices, invoices, refunds, subscription entitlement, quota windows                    |
 | [`37-payg-credit-integrity.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/37-payg-credit-integrity.md)                             | Spending a customer's money **before** they see a result: PAYG reservation, the affordability clamp, the credit ledger, top-ups |
 
@@ -44,10 +44,16 @@ Two rules govern the paths that move money, and they compose rather than overlap
 
 Two rules govern proving a change works, and they compose rather than overlap:
 
-| Rule                                                                                                                                            | Governs                                                                                                                      |
-| ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Rule                                                                                       | Governs                                                                                                                      |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
 | [`44-live-verification-before-done.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/44-live-verification-before-done.md)               | Whether the change was seen running at all: the API lane, the browser lane, and the stale-container traps that fake a pass   |
 | [`49-qa-team-discipline-and-test-evidence.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/49-qa-team-discipline-and-test-evidence.md) | **Who you must be** while verifying and what you must produce: every QA hat, the device matrix, and evidence for every claim |
+
+### Abuse limits on public auth routes
+
+| Rule                                                           | Governs                                                                                                   |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [`58-auth-route-rate-limits.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/58-auth-route-rate-limits.md) | Per-route budgets on sign-in / sign-up (auth-service + agent-service), hashed keys, fail-open, nginx zone |
 
 ## Rule file format
 
@@ -71,7 +77,7 @@ explicitly and falls back to review. The mechanism vocabulary:
 | Mechanism             | What it means                                                             |
 | --------------------- | ------------------------------------------------------------------------- |
 | **ESLint**            | Flat-config rule (`eslint.config.*`), often `no-restricted-syntax`.       |
-| **TS config**         | `tsconfig` strictness / `tsgo --noEmit` typecheck.                        |
+| **TS config**         | `tsconfig` strictness / TypeScript 7 typecheck (`npm run typecheck`).     |
 | **Unit test**         | Vitest assertion (every workspace).                                       |
 | **Architecture test** | A test that asserts structure (layering, boundaries, no cross-DB import). |
 | **Knowledge check**   | `npm run knowledge:check` / `knowledge:verify` against `.ai/manifests/`.  |
@@ -89,11 +95,8 @@ Rules are strict but not infinite. When a rule genuinely cannot be met, follow
 the documented waiver process in [`25-exceptions-and-waivers.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/25-exceptions-and-waivers.md).
 No silent bypasses: an undocumented `eslint-disable`, `@ts-expect-error`, or
 `--no-verify` is a defect, not a waiver.
-
-## Rule 59 - every chat surface is one pipeline
-
-Compare, Consensus, Escalation, the seven labs and the judge/critic are surfaces over normal chat; a change to chat is not done until it reaches all of them. [rules/59](https://github.com/ihabkhaled/ClawAI/blob/main/rules/59-chat-surfaces-are-one-pipeline.md), [parity map](https://github.com/ihabkhaled/ClawAI/blob/main/context/chat-surface-parity-map.md).
-
-## Rule 60 - QA evidence is mandatory
-
-Fifteen lanes per batch, recorded and CI-checked: [rules/60](https://github.com/ihabkhaled/ClawAI/blob/main/rules/60-qa-evidence-is-mandatory-and-machine-checked.md), [QA-WORKFLOW.md](https://github.com/ihabkhaled/ClawAI/blob/main/QA-WORKFLOW.md).
+| [`59-chat-surfaces-are-one-pipeline.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/59-chat-surfaces-are-one-pipeline.md) | Compare/Consensus/Escalation/labs/judge are surfaces over normal chat: shared gateways, thread resolver, DTO fragments, composer spread; a chat change is not done until propagated; guard spec |
+| [`60-qa-evidence-is-mandatory-and-machine-checked.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/60-qa-evidence-is-mandatory-and-machine-checked.md) | STRICT: fifteen QA lanes (unit, manual API, manual browser, e2e, RBAC+plans, device matrix, UAT, product, business, regression, security, perf, i18n, docs) recorded per batch in docs/qa-evidence and checked by CI |
+| [`61-threads-account-deletion.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/61-threads-account-deletion.md) | Auth outbox, typed deletion event, idempotent service consumers, hashed tombstones, anonymous public retention, and private artifact erasure |
+| [`62-portal-shell-must-never-scroll-as-a-document.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/62-portal-shell-must-never-scroll-as-a-document.md) | PortalShell stays `relative h-dvh overflow-clip`; absolute/sr-only content must not stretch the document; responsive audit checks scrollHeight and scrollWidth |
+| [`63-docs-move-with-code.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/63-docs-move-with-code.md) | NON-NEGOTIABLE: every doc that describes a change is accurate in the same commit; `Docs:` trailer on every commit; `docs:impact`, `docs:refs`, counts and duplication checks in the hooks and CI (ADR-170) |

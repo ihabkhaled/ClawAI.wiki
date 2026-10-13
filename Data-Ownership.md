@@ -1,4 +1,4 @@
-> **Wiki source:** `docs/03-architecture/data-ownership.md` on `main`. Generated for the repository Wiki; source links point back to the code repository.
+> **Canonical source:** [`docs/03-architecture/data-ownership.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/data-ownership.md) — this page is rendered from it on every publish; edit the source.
 
 # Data Ownership & Inter-Service Communication
 
@@ -191,4 +191,3 @@ RabbitMQ -> audit-service: Store in claw_audit.AuditLog
 ```
 
 No service ever directly queries another service's database tables.
-

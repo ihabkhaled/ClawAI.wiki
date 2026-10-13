@@ -1,4 +1,4 @@
-> **Wiki source:** [`skills/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/README.md) on the current `main` branch.
+> **Canonical source:** [`skills/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Skills — Catalog & Entry Point
 
@@ -89,8 +89,8 @@ grep/knowledge commands that verify the finding.
   _how-to_; they cite the rules that bind them. A skill never overrides a rule.
 - **Agents** — specialized reviewer/author agents invoke skills to do work the
   right way, then report conclusions.
-- **Context docs** — `docs/` (esp. [`../docs/15-ai-context/`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/15-ai-context)
-  and [`../docs/03-architecture/`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture)) are the ground
+- **Context docs** — `docs/` (esp. [`../docs/15-ai-context/`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/15-ai-context/)
+  and [`../docs/03-architecture/`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/)) are the ground
   truth skills point you to. Skills route; docs explain.
 
 ---
@@ -99,8 +99,8 @@ grep/knowledge commands that verify the finding.
 
 ### Navigation (read-only tracing)
 
-| Skill                                                                                                                    | Purpose                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| Skill                                                                | Purpose                                                                   |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | [`resolve-task-context.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/resolve-task-context.md)               | **Step 1 of every task** — run the resolver, scope affected folders       |
 | [`navigate-codebase.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/navigate-codebase.md)                     | Find files/flows; grep recipes for endpoints/enums/events                 |
 | [`trace-request-end-to-end.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/trace-request-end-to-end.md)       | Trace an HTTP request FE repository → nginx → controller → service → repo |
@@ -147,6 +147,10 @@ navigation skills above:
 - [`meter-a-paid-provider-call.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/meter-a-paid-provider-call.md)
 - [`deploy-payg-credit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/deploy-payg-credit.md)
 
+### Account lifecycle
+
+- [`propagate-account-deletion.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/propagate-account-deletion.md)
+
 ---
 
 ## Keeping skills current
@@ -154,7 +158,3 @@ navigation skills above:
 When you discover a technique, shortcut, or trigger term the resolver should
 rank on, add it to the relevant skill's `task_keywords` and body. Stale skills
 route agents wrong.
-
-## Propagate a chat change to every mode
-
-Walk the ten surfaces before calling a chat change done: [skill](https://github.com/ihabkhaled/ClawAI/blob/main/skills/propagate-a-chat-change-to-every-mode.md).

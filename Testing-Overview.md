@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/09-testing/testing-overview.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/testing-overview.md) on the current `main` branch.
+> **Canonical source:** [`docs/09-testing/testing-overview.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/testing-overview.md) — this page is rendered from it on every publish; edit the source.
 
 # Testing
 
@@ -10,7 +10,7 @@ Testing strategy and mandatory quality gates for the Claw platform.
 
 ## Testing Strategy Overview
 
-Claw uses a layered testing approach across the frontend and all 17 backend microservices:
+Claw uses a layered testing approach across the frontend and every backend service:
 
 ```
               ┌──────────────────────┐
@@ -305,7 +305,7 @@ cd apps/claw-frontend && npx vitest src/utilities/format-date.test.ts
 
 **Scope**: Full user journeys (all services must be running)
 
-**Location**: `apps/claw-frontend/e2e/`
+**Location**: `apps/claw-frontend/tests/e2e/` (config: `apps/claw-frontend/playwright.config.ts`)
 
 **Critical paths to cover:**
 
@@ -445,3 +445,21 @@ Use before releases. Every item must be checked.
 - [ ] All new text uses i18n (no hardcoded English strings)
 - [ ] All form controls use shadcn/ui (no raw `<input>`, `<select>`, `<textarea>`)
 - [ ] Loading, empty, error, and success states all render correctly per page
+
+## Live quality labs (qa-lab)
+
+- **File-model matrix:** every model × format × N real files, checked as that
+  format. The last run is [file-model-matrix.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/file-model-matrix.md).
+- **File pentest:** 31 attacks on the file surfaces.
+
+Both runbooks are in
+[`skills/run-the-file-model-matrix.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/run-the-file-model-matrix.md).
+
+## Test only what changed (2026-10)
+
+`git diff --name-only HEAD` -> `npx eslint <files>` and `npx vitest related <files>`;
+typecheck only in touched workspaces; one workspace suite at the end if `related` is not
+enough. Live-model e2e specs (for example `tests/e2e/chat-streaming-scroll.spec.ts`) assert
+relative properties because answer length varies, and simulate the reader with real input
+(`page.mouse.wheel`). Headless Playwright only in agent sessions. Full rules:
+[rules/48](https://github.com/ihabkhaled/ClawAI/blob/main/rules/48-lint-and-test-only-what-changed.md).

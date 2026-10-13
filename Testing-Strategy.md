@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/09-testing/testing-strategy.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/testing-strategy.md) on the current `main` branch.
+> **Canonical source:** [`docs/09-testing/testing-strategy.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/testing-strategy.md) — this page is rendered from it on every publish; edit the source.
 
 # Testing Strategy
 
@@ -46,7 +46,7 @@
 
 ## 3. Test Inventory
 
-### Backend Tests (Vitest) -- 38+ test files across 17 services
+### Backend Tests (Vitest) -- every service
 
 | Service                      | Files | Focus                                            |
 | ---------------------------- | ----- | ------------------------------------------------ |
@@ -62,7 +62,7 @@
 | claw-image-service           | 2     | Image generation service, app                    |
 | claw-file-generation-service | 2     | File generation service, app                     |
 
-### Frontend Tests (Vitest) -- 28+ test files
+### Frontend Tests (Vitest)
 
 | Category     | Files | Examples                                                               |
 | ------------ | ----- | ---------------------------------------------------------------------- |

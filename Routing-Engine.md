@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/03-architecture/routing-engine.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/routing-engine.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/03-architecture/routing-engine.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/routing-engine.md) — this page is rendered from it on every publish; edit the source.
 
 # Routing Engine
 
@@ -189,6 +189,8 @@ Stage 5: Ollama Router + Heuristic Fallback
   → Sends message to Ollama router model with dynamic prompt
   → If Ollama responds with valid JSON in 10s: use its decision
   → If Ollama fails: heuristic fallback (short messages → local, else cloud priority)
+  → Heuristic order: EXPERT → Anthropic reasoning; healthy local; then Ollama Cloud (included, no credit) for
+    non-COMPLEX/EXPERT turns when its connector is CONFIRMED healthy; else the credit-model priority list
 ```
 
 ---
@@ -608,6 +610,21 @@ as well as create, so re-seeding backfills already-deployed rows.
 
 Capability routing runs BEFORE category detection in `handleAuto()`. This prevents multimodal messages from matching local categories (e.g., "analyze this video clip" previously matched the "reasoning" category and was routed locally before this fix).
 
+### Attachment modality fit on every AUTO path (rule 51 item 13)
+
+When `message.created` carries attachments (`requiredModalities`), every AUTO
+path ranks by modality fit — not only the cloud router. The cloud router orders
+its candidates DIRECT → TRANSFORMED → DEGRADED before it picks
+(`selectCloudRouterCandidates`). The capability, privacy-local, Ollama-router,
+category and heuristic paths pick first; `RoutingManager.withModalityFit` then
+re-orders `[selected, ...fallbackChain]` with the same `modalityFitOf` tiers
+(`rankDecisionByModalityFit`, stable). A model that cannot see the attachment is
+ranked below capable ones, never removed — chat-service still delivers it a
+transcript / frames / helper-vision text. The decision carries
+`modalityFit:<fit>` and, when the pick changed, `modality_fit_reranked`; the
+routing log names the before and after pick. Turns without attachments are
+untouched and read nothing.
+
 ---
 
 ## Smart Auto Router 2.0 — Complexity Classification
@@ -706,3 +723,66 @@ After the LLM responds, the `QualityCheckManager` (in `claw-chat-service`) score
 - Frontend shows an amber "Re-routed from {provider}/{model}" badge
 
 See [Auto Re-Routing Spec](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/auto-rerouting-spec.md) for full details.
+
+---
+
+## A model named in the prompt (2026-10-03, rule 51 item 20)
+
+In AUTO, `handleAuto` calls `NamedModelRequestManager.resolve` right after the privacy
+check and before image/file/capability/cloud routing. It reads only when the prompt
+contains a directive word (`use`, `ask`, `with`, `@` …), loads routing's own
+`ModelDeployment` catalog, drops providers known down and models the plan does not allow, then
+`findNamedModelRequest` matches catalog ids (separators read as spaces, date and
+`preview` suffixes optional, longest name wins) and `NAMED_MODEL_ALIASES` ("nano banana",
+"veo", "grok imagine", provider names). `resolveNamedModel` picks the model that fits what is
+asked (picture, video or chat, via `classifyImageIntent` / `classifyVideoIntent`). The
+decision carries `user_named_model` and `named_model_<capability>`; an image-output model is
+moved to its `IMAGE_*` provider exactly as a manual pick is.
+
+Not routed: a bare mention, a comparison ("GPT vs Gemini"), a negated clause, a name inside a pasted body,
+a habit ("I use claude"), a model the plan does not allow, a local runtime.
+
+**The target model reads the task, not the instruction** (2026-10-03). `stripNamedModelDirective`
+removes "use nano banana to" / "ask grok about" (and a trailing "with X"), and the decision carries
+`namedModelPrompt` on `message.routed`. chat-service replaces the final user turn in the assembled
+context with it (`withNamedModelPrompt`), so chat, `callImageService`, file and video prompts all read
+the stripped text; the stored message stays what the user typed.
+
+**A named model that cannot answer is never a silent fallback.** `resolve` returns an outcome with a
+`notice` (`NOT_CONFIGURED` no deployment of that provider, `NOT_IN_PLAN` the fitting model is outside
+the plan, `CONNECTOR_DOWN`, `NO_FITTING_MODEL` e.g. grok asked for a picture and has none). It rides the
+decision as `namedModelNotice`; chat-service tells the answering model (system prompt plus the final
+user turn, `withNamedModelNotice`) to open with one short sentence in the user's language saying the
+named model was not used and why. A bare provider name picks the provider's general chat model over a
+build/code/agent variant, newest id first.
+
+## Mentions are not requests (2026-10-03, rule 57 item 19)
+
+`generationRequestText` (shared-utilities) also drops sentences that only MENTION generation: a
+supplementary opener ("say also …", "dis aussi …", "قل أيضا …"), an ability description ("our app can
+create files", "supports generating images"), a verb list ("create files, documents, pdf … create
+videos"), the topic of a writing task ("write a post about how teams create videos"), and bullet items
+under such a line. Image, file (`detectFileIntent`) and video (`classifyVideoIntent`) detection all
+read this filtered text, so one guard covers the three; a keyword hit is only a candidate and a
+genuine imperative ("can you generate …", "also create an image …", "write a post and draw a cat")
+survives. No extra model call: the deterministic guard decides, and every LLM that reads the message
+(cloud router, Ollama router prompts, the platform identity block) is told a mention is a text task.
+
+## Image intent guards (2026-10-03, rule 51 item 21)
+
+`detectImageGenerationSignals` is whole-word (Unicode lookarounds) and proximity-based
+(verb and image word within 6 words). A supplementary note or a writing task takes the strict
+path (`isExplicitImageRequest`). Regression: the LinkedIn-post context paste.
+
+## Pre-model and multi-stage inventory (audited 2026-10-03)
+
+| Stage                                                                       | Where                                                                   | Status                                                                             |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Research planner (plan, crawl/search, follow-up, answer)                    | chat-service `ResearchOrchestratorManager`, `ResearchGateService`       | Live on `researchMode=AUTO`; gathers evidence, the user's (or named) model answers |
+| Vision helper (understand, then generate)                                   | chat-service `VisionHelperManager`                                      | Live, images only                                                                  |
+| Pipeline / decompose / escalation chain                                     | chat-service managers, `POST pipeline`, `decompose`, `escalation-chain` | Live only when the user picks the mode; routing never selects them                 |
+| Live workflow selector                                                      | routing `LiveWorkflowSelectorManager`                                   | Live: `SEARCH_FIRST` or `DIRECT_LLM` only                                          |
+| Workflow orchestrator and handlers, AI route planner, multi-intent splitter | routing `workflows/`, `intelligence/`                                   | Scaffolding or shadow only; no live caller                                         |
+
+A named-model turn composes with the planner by order, not by a new stage: research runs before routing,
+then the named model answers with the evidence attached.

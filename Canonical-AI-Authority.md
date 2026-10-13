@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/14-ai-native-development/canonical-authority.md`
+> **Canonical source:** [`docs/14-ai-native-development/canonical-authority.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/14-ai-native-development/canonical-authority.md) — this page is rendered from it on every publish; edit the source.
 
 # Canonical authority
 
@@ -15,4 +15,3 @@ When two sources conflict, the higher tier wins:
 Routers **route**; they never mirror policy. `knowledge:verify` fails if a router
 re-copies canonical bodies or recommends bypassing hooks.
 ADR: [adr-055](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-055-canonical-ai-authority-hierarchy.md).
-

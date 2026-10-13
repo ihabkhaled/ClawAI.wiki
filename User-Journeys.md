@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/02-business-product/user-journeys.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/user-journeys.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/02-business-product/user-journeys.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/user-journeys.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI User Journeys
 
@@ -15,7 +15,7 @@ This document describes the key user journeys through the ClawAI platform. Each 
 
 1. **Run the installer.** Execute `scripts/install.ps1` (Windows) or `scripts/install.sh` (Linux/macOS). The script generates the `.env` file with default values, pulls Docker images, and starts all containers.
 
-2. **Verify services are running.** Open the Observability page or run `./scripts/claw.sh status`. All 17 backend services, databases, RabbitMQ, Redis, and Ollama should report healthy. The Ollama service auto-pulls 5 local models (gemma3:4b, llama3.2:3b, phi3:mini, gemma2:2b, tinyllama) on first startup.
+2. **Verify services are running.** Open the Observability page or run `./scripts/claw.sh status`. All backend services, databases, RabbitMQ, Redis, and Ollama should report healthy. The Ollama service auto-pulls 5 local models (gemma3:4b, llama3.2:3b, phi3:mini, gemma2:2b, tinyllama) on first startup.
 
 3. **Log in with the default admin account.** Navigate to `http://localhost:3000/login`. Enter the default admin credentials (configured in .env as ADMIN_EMAIL and ADMIN_PASSWORD). The system returns JWT tokens and redirects to the Dashboard.
 
@@ -97,7 +97,7 @@ This document describes the key user journeys through the ClawAI platform. Each 
 | 5    | Thinking indicator never resolves | Check for SSE connection issues. Refresh the page to re-establish the connection. Check chat-service logs for execution errors. |
 | 5    | LLM_EXECUTION_FAILED error        | All providers failed. Check connector health, verify API keys have quota remaining, or switch to LOCAL_ONLY mode.               |
 | 5    | CONNECTOR_CONFIG_FETCH_FAILED     | The chat service could not reach the connector service. Check connector-service health.                                         |
-| 6    | Regenerate returns same response  | The model may produce deterministic output at low temperature. Try increasing temperature in Thread Settings.                   |
+| 6    | Regenerate returns same response  | Use **Try again with…** beside Regenerate to ask another model (or AUTO); raising temperature in Thread Settings also helps.    |
 
 ### Screenshot Context
 

@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/03-architecture/event-bus.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/event-bus.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/03-architecture/event-bus.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/event-bus.md) — this page is rendered from it on every publish; edit the source.
 
 # Event Bus Architecture
 
@@ -99,25 +99,26 @@ Published when the routing engine has determined the optimal provider and model.
 
 Published when an AI response has been generated and stored.
 
-| Field              | Type           | Description                          |
-| ------------------ | -------------- | ------------------------------------ |
-| `messageId`        | UUID           | The assistant message ID             |
-| `threadId`         | UUID           | The thread ID                        |
-| `userId`           | UUID           | The user who initiated the request   |
-| `userContent`      | string         | The original user message            |
-| `assistantContent` | string         | The AI response                      |
-| `provider`         | string         | Actual provider used                 |
-| `model`            | string         | Actual model used                    |
-| `routingMode`      | RoutingMode    | Routing mode that was active         |
-| `inputTokens`      | number         | Tokens in the prompt                 |
-| `outputTokens`     | number         | Tokens in the response               |
-| `latencyMs`        | number         | Total execution time                 |
-| `fallbackUsed`     | boolean        | Whether a fallback provider was used |
-| `fallbackProvider` | string or null | Which fallback was used, if any      |
-| `fallbackModel`    | string or null | Which fallback model, if any         |
+| Field              | Type           | Description                                                                              |
+| ------------------ | -------------- | ---------------------------------------------------------------------------------------- |
+| `messageId`        | UUID           | The assistant message ID                                                                 |
+| `threadId`         | UUID           | The thread ID                                                                            |
+| `userId`           | UUID           | The user who initiated the request                                                       |
+| `userContent`      | string?        | The original user message; absent on save turns (ADR-134)                                |
+| `useMemory`        | boolean?       | Thread's memory switch; `false` = memory-service learns nothing from this turn (SEC-006) |
+| `content`          | string         | The AI response                                                                          |
+| `provider`         | string         | Actual provider used                                                                     |
+| `model`            | string         | Actual model used                                                                        |
+| `routingMode`      | RoutingMode    | Routing mode that was active                                                             |
+| `inputTokens`      | number         | Tokens in the prompt                                                                     |
+| `outputTokens`     | number         | Tokens in the response                                                                   |
+| `latencyMs`        | number         | Total execution time                                                                     |
+| `fallbackUsed`     | boolean        | Whether a fallback provider was used                                                     |
+| `fallbackProvider` | string or null | Which fallback was used, if any                                                          |
+| `fallbackModel`    | string or null | Which fallback model, if any                                                             |
 
 **Publisher**: chat-service
-**Consumers**: memory-service, audit-service
+**Consumers**: memory-service, audit-service, routing-service
 
 ---
 
@@ -377,7 +378,7 @@ Published by all backend services for centralized log aggregation.
 | `error`       | object or null | Error details (stack, code)      |
 | `timestamp`   | ISO 8601       | When the log was created         |
 
-**Publisher**: all 17 services
+**Publisher**: every backend service
 **Consumers**: server-logs-service
 
 ---

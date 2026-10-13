@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/02-business-product/drift-log.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/drift-log.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/02-business-product/drift-log.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/drift-log.md) — this page is rendered from it on every publish; edit the source.
 
 # Drift Log
 
@@ -73,3 +73,26 @@ page the entry names. This log is the history between them.
 - **Guarded by:** `one-subscription-wording.test.ts` (per-locale phrase list and the
   teams FAQ), `repositioning-slogan-keys.test.ts` and `plan-catalog-pricing.seeder.spec.ts`
   (no plan promises pooling).
+
+## DRIFT-003 — Saving from chat is decided by a model, not by keywords (2026-09-30)
+
+- **Area:** product.
+- **Before:** ADR-127 chose a deterministic keyword path with no model: one
+  target per turn, a guessed memory type, always a new pack, a templated reply.
+- **Now:** a planner model decides memory / context pack / both, the answering
+  model confirms, existing packs can be chosen (and are asked for), and a saved
+  card with deep links is persisted (ADR-134). The keyword path is the fallback.
+- **Why:** owner direction in chat, 2026-09-30 ("not just keyword detection but
+  AI intelligence").
+- **Who:** owner; implemented by the coding agent.
+- **Touched:** REQ-CHAT-006, ADR-134, ADR-127 addendum, rule 57 §11.
+
+## DRIFT-004 - Draft social post claims do not match the plans (2026-10-03)
+
+- **Area:** business/marketing.
+- **Before:** the draft LinkedIn post said "10 requests per day" on top models, 1M tokens a day, a 90-day trial.
+- **Now (code):** Free credit-connector allowance is one monthly total, set to 10 by the owner on 2026-10-03 (was 2); Free is 20k tokens a day; the trial is 30 days; paid plans pay from wallet credit. Copy in all 13 locales already says "per month".
+- **Why:** owner asked to verify the post against the code.
+- **Who:** owner; audited by the coding agent.
+- **Touched:** ADR-142, `docs/business/plan-allowances.md`, `plan-catalog.json`, `seed.cjs`.
+- **Status:** done (code and docs); the post text is the owner's to correct. **Priority:** medium

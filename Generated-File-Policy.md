@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/14-ai-native-development/generated-file-policy.md`
+> **Canonical source:** [`docs/14-ai-native-development/generated-file-policy.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/14-ai-native-development/generated-file-policy.md) — this page is rendered from it on every publish; edit the source.
 
 # Generated-file policy
 
@@ -9,4 +9,3 @@ files are also generated.
 **Never hand-edit a generated file.** Edit the renderer/source and run
 `npm run knowledge:build`. `knowledge:check` (and the pre-commit hook) fail if a
 generated file drifts from source. See [generated-file-map](https://github.com/ihabkhaled/ClawAI/blob/main/context/generated-file-map.md).
-

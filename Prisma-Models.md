@@ -1,4 +1,6 @@
-# Prisma Models
+# Prisma models
+
+Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service owns its database.
 
 ## claw-agent-service
 
@@ -21,11 +23,14 @@
 - `RecipeRun`
 - `RecipeRunStep`
 - `RefreshToken`
+- `RoutineSecret`
+- `RunnerCredential`
 - `ScheduledCommand`
 - `TerminalCommand`
 
 ## claw-auth-service
 
+- `CreditFreeAllowanceUsage`
 - `CreditLedgerEntry`
 - `CreditPackage`
 - `CreditPackageVersion`
@@ -35,6 +40,7 @@
 - `EmailVerificationToken`
 - `EntitlementInboxEvent`
 - `FeatureUsageRecord`
+- `OpsAccessToken`
 - `PasswordResetToken`
 - `Plan`
 - `PlanFeatureRule`
@@ -42,14 +48,20 @@
 - `PlanPriceVersion`
 - `PlanRetirementMigration`
 - `PlanTrialRedemption`
+- `PushSubscription`
 - `Role`
 - `RolePermission`
 - `SeedExecution`
 - `Session`
 - `SystemSetting`
+- `ThreadJobBudget`
+- `ThreadJobBudgetCall`
 - `TokenUsageLedger`
 - `User`
 - `UserCreditWallet`
+- `UserDeletionOutboxEvent`
+- `UserNotification`
+- `UserNotificationPreference`
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
@@ -63,12 +75,14 @@
 - `ChatThread`
 - `FileDeliveryRecord`
 - `MessageAttachment`
+- `PromptTemplate`
 
 ## claw-connector-service
 
 - `Connector`
 - `ConnectorHealthEvent`
 - `ConnectorModel`
+- `ConnectorProviderDefinition`
 - `ModelSyncRun`
 
 ## claw-file-generation-service
@@ -81,12 +95,15 @@
 
 - `File`
 - `FileChunk`
+- `PublishedArtifact`
 
 ## claw-image-service
 
 - `ImageGeneration`
 - `ImageGenerationAsset`
 - `ImageGenerationEvent`
+- `VideoGeneration`
+- `VideoGenerationAsset`
 
 ## claw-llamacpp-service
 
@@ -150,8 +167,13 @@
 ## claw-research-service
 
 - `FetchJob`
+- `FetchStrategyConfig`
+- `HostStrategyMemory`
 - `PageCache`
 - `ResearchRun`
+- `RuntimeCrawlConfig`
+- `RuntimeCrawlPage`
+- `RuntimeCrawlRun`
 - `SearchProvider`
 - `SearchRun`
 
@@ -182,6 +204,29 @@
 - `RoutingPolicy`
 - `SeedExecution`
 - `TaxonomyRole`
+
+## claw-thread-generation-service
+
+- `ThreadDeletedAccount`
+- `ThreadGenerationAttempt`
+- `ThreadGenerationCheckpoint`
+- `ThreadGenerationJob`
+- `ThreadGenerationStep`
+- `ThreadGenerationWorkerSlot`
+- `ThreadModelCommunication`
+- `ThreadRevisionDraft`
+
+## claw-threads-service
+
+- `ThreadDeletedAccount`
+- `ThreadPublication`
+- `ThreadPublicationChangeRequest`
+- `ThreadPublicationComment`
+- `ThreadPublicationReaction`
+- `ThreadPublicationReader`
+- `ThreadPublicationReport`
+- `ThreadPublicationRevision`
+- `ThreadPublicationView`
 
 ## claw-workspace-service
 

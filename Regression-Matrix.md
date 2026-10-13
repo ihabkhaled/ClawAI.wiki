@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/10-uat-acceptance/regression-matrix.md`
+> **Canonical source:** [`docs/10-uat-acceptance/regression-matrix.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/10-uat-acceptance/regression-matrix.md) — this page is rendered from it on every publish; edit the source.
 
 # Workspace Automation — Regression Matrix
 
@@ -189,4 +189,3 @@ When a stream merges:
 5. Re-run weekly during the soak period; update "Last run" + status
 
 Release readiness: 7 consecutive days of ALL ✅.
-

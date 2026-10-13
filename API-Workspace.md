@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/12-reference/api-reference-workspace.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/12-reference/api-reference-workspace.md) on the current `main` branch.
+> **Canonical source:** [`docs/12-reference/api-reference-workspace.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/12-reference/api-reference-workspace.md) — this page is rendered from it on every publish; edit the source.
 
 # API Reference: Workspace Service
 

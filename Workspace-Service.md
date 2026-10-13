@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/04-backend/service-guide-workspace.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-workspace.md) on the current `main` branch.
+> **Canonical source:** [`docs/04-backend/service-guide-workspace.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-workspace.md) — this page is rendered from it on every publish; edit the source.
 
 # Service Guide: claw-workspace-service
 

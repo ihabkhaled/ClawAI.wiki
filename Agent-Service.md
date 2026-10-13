@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/04-backend/service-guide-agent.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-agent.md) on the current `main` branch.
+> **Canonical source:** [`docs/04-backend/service-guide-agent.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-agent.md) — this page is rendered from it on every publish; edit the source.
 
 # Service Guide — `claw-agent-service`
 
@@ -35,30 +35,37 @@ wrapped by `CompatAgentGuard`.
 
 ## Endpoints
 
-| Verb  | Path                                   | Auth             |
-| ----- | -------------------------------------- | ---------------- |
-| POST  | /api/v1/agent/auth/pair/init           | public           |
-| POST  | /api/v1/agent/auth/pair/approve        | User JWT         |
-| POST  | /api/v1/agent/auth/pair/deny           | User JWT         |
-| POST  | /api/v1/agent/auth/pair/poll           | public           |
-| POST  | /api/v1/agent/auth/device-code/create  | public           |
-| POST  | /api/v1/agent/auth/device-code/token   | public           |
-| POST  | /api/v1/agent/auth/device-code/approve | User JWT         |
-| POST  | /api/v1/agent/auth/device-code/deny    | User JWT         |
-| POST  | /api/v1/agent/auth/refresh             | public           |
-| GET   | /api/v1/agent/devices                  | User JWT         |
-| GET   | /api/v1/agent/devices/:id              | User JWT         |
-| PATCH | /api/v1/agent/devices/:id              | User JWT         |
-| POST  | /api/v1/agent/devices/:id/revoke       | User JWT         |
-| POST  | /api/v1/agent/sessions                 | User JWT         |
-| GET   | /api/v1/agent/sessions                 | User JWT         |
-| POST  | /api/v1/agent/sessions/:id/heartbeat   | CompatAgentGuard |
-| GET   | /api/v1/agent/commands/pending         | CompatAgentGuard |
-| POST  | /api/v1/agent/commands/:id/complete    | CompatAgentGuard |
-| POST  | /api/v1/agent/events                   | CompatAgentGuard |
-| GET   | /api/v1/agent/organizations/policy/effective | User JWT   |
-| GET   | /api/v1/agent/organizations/:id/policy | User JWT         |
-| PUT   | /api/v1/agent/organizations/:id/policy | User JWT (OWNER/ADMIN) |
+| Verb  | Path                                           | Auth                                             |
+| ----- | ---------------------------------------------- | ------------------------------------------------ |
+| POST  | /api/v1/agent/auth/pair/init                   | public                                           |
+| POST  | /api/v1/agent/auth/pair/approve                | User JWT                                         |
+| POST  | /api/v1/agent/auth/pair/deny                   | User JWT                                         |
+| POST  | /api/v1/agent/auth/pair/poll                   | public                                           |
+| POST  | /api/v1/agent/auth/device-code/create          | public                                           |
+| POST  | /api/v1/agent/auth/device-code/token           | public                                           |
+| POST  | /api/v1/agent/auth/device-code/approve         | User JWT                                         |
+| POST  | /api/v1/agent/auth/device-code/deny            | User JWT                                         |
+| POST  | /api/v1/agent/auth/refresh                     | public                                           |
+| GET   | /api/v1/agent/devices                          | User JWT                                         |
+| GET   | /api/v1/agent/devices/:id                      | User JWT                                         |
+| PATCH | /api/v1/agent/devices/:id                      | User JWT                                         |
+| POST  | /api/v1/agent/devices/:id/revoke               | User JWT                                         |
+| POST  | /api/v1/agent/sessions                         | User JWT                                         |
+| GET   | /api/v1/agent/sessions                         | User JWT                                         |
+| POST  | /api/v1/agent/sessions/:id/heartbeat           | CompatAgentGuard                                 |
+| GET   | /api/v1/agent/commands/pending                 | CompatAgentGuard                                 |
+| POST  | /api/v1/agent/commands/:id/complete            | CompatAgentGuard                                 |
+| POST  | /api/v1/agent/events                           | CompatAgentGuard                                 |
+| GET   | /api/v1/agent/organizations/policy/effective   | User JWT                                         |
+| GET   | /api/v1/agent/organizations/:id/policy         | User JWT                                         |
+| PUT   | /api/v1/agent/organizations/:id/policy         | User JWT (OWNER/ADMIN)                           |
+| POST  | /api/v1/agent/organizations                    | User JWT (caller becomes OWNER)                  |
+| GET   | /api/v1/agent/organizations                    | User JWT (own memberships)                       |
+| GET   | /api/v1/agent/organizations/:id/members        | User JWT (member)                                |
+| POST  | /api/v1/agent/organizations/:id/members        | User JWT (OWNER/ADMIN; OWNER role only by OWNER) |
+| GET   | /api/v1/agent/organizations/:id/devices        | User JWT (OWNER/ADMIN)                           |
+| POST  | /api/v1/agent/organizations/:slug/sso/metadata | User JWT (OWNER/ADMIN)                           |
+| POST  | /api/v1/agent/organizations/:slug/sso/callback | public (IdP-signed)                              |
 
 ### Organization policy
 
@@ -86,7 +93,24 @@ The intersection rules live in
 surprises people: an **empty allowlist means "everything"**, so combining `[]`
 with `['a']` yields `['a']`, not `[]`.
 
-## Prisma models (Phase A additions)
+### Organization access (REQ-SEC-001 / SEC-005)
+
+Every organization check goes through `OrganizationAccessService`
+(`src/modules/fleet/services/organization-access.service.ts`), called from the
+service layer with the caller's own id — never a guard that trusts `:id`.
+
+- **Reads** (members, own policy) need membership. **Mutations** (add member,
+  policy, SSO metadata) and the device matrix need OWNER or ADMIN of THAT
+  organization.
+- A stranger, a missing id and an unknown slug all get the same `404
+Organization not found`. A member without the role gets `403`.
+- **Only an OWNER may grant OWNER.** An ADMIN cannot mint a rank above their own.
+- **Adding an existing member is `409`**, never a role change. That is what
+  closes "re-add myself as OWNER".
+- **Platform roles do not reach in.** A platform `ADMIN` who is not a member is
+  an outsider. No permission in the catalog grants cross-organization access.
+- There is no remove-member, change-role or delete-organization endpoint yet.
+  Whoever adds one must refuse removing or demoting the **last OWNER**.
 
 - `Device(id, userId, orgId?, name, hostname, os, platform, agentVersion,
 scopesCsv, status[ACTIVE|REVOKED], lastSeenAt, lastIp, revokedAt, revokeReason,
@@ -101,10 +125,10 @@ slowDownUntil, offenceCount, status, ...)`
 - `OrganizationPolicy(id, organizationId unique, allowedTools[], allowedModels[],
 maximumRisk, deniedEffects[], requireApproval[], maximumRetentionDays,
 minimumPermissionMode?, createdAt, updatedAt)` — one row per organization,
-created on first write. Every default is the widest possible value, so the
-migration changes nothing until an administrator narrows a field; a migration
-that tightened on arrival would lock out every member of every organization the
-moment it ran.
+  created on first write. Every default is the widest possible value, so the
+  migration changes nothing until an administrator narrows a field; a migration
+  that tightened on arrival would lock out every member of every organization the
+  moment it ran.
 
 ## Events (`claw.events`, topic)
 
@@ -151,8 +175,203 @@ Pino log redaction covers: `authorization`, `password`, `refreshToken`,
 response bodies. Every pair/approve, rotation, reuse-detect, and revoke emits
 a RabbitMQ event consumed by audit-service.
 
+## Cron for prompt routines (F099, 2026-10-01)
+
+`POST agent/scheduled-commands` with `kind: "PROMPT"` takes `cron` (five fields,
+read in **UTC**, at most every 5 minutes, same grammar as the client) instead of
+`intervalMinutes`; exactly one of the two. The normalised expression is stored in
+`scheduled_commands.cron` (migration `20261001100000_add_prompt_routine_cron`, NULL
+for every existing row) and decides `nextRunAt` at creation and after each fire;
+`intervalMinutes` holds the 5-minute floor as an unused placeholder. A stored
+expression that no longer yields a date falls back to the interval. The signed
+webhook trigger is below ("Routine webhook"). Time zones are open
+(per-routine secrets are built, see "Routine secrets" below): see `docs/14-risk-debt/coding-agent-backend-decisions-2026-10.md`.
+
+## Remote triggers, channels and runners (2026-09-29)
+
+- **Remote trigger:** `POST /agent/scheduled-commands/:id/trigger` fires an owned
+  scheduled command now. `idempotencyKey` is kept in Redis for 24h, so a retry
+  returns the same command instead of running twice. 404 when not owned, 409
+  when the device is offline or the same key is still running.
+- **Channels** (`src/modules/channels/`): an HMAC-verified public webhook (raw
+  body + 5-minute timestamp window, 16 KB cap) drops alerts into a per-user
+  Redis inbox (newest 100, 7-day TTL); the owner reads and acknowledges it. The
+  per-user secret is derived from the encryption key, not stored, so rotating
+  one user's secret means rotating the master key.
+- **Runners** (`agent-runner.controller.ts`): register, list, dispatch to a
+  runner or by label, claim one job at a time; every user endpoint is scoped to
+  the caller's own runners and jobs still pass the command policy check.
+- **Runner identity (F100, 2026-09-30):** registration returns a `runnerToken`
+  (`clwr_` + 256 random bits) shown once; only its SHA-256 lives in
+  `runner_credentials`. The session key is minted but never returned for a
+  runner. `POST agent/runners/heartbeat`, `/claim` and
+  `/jobs/:commandId/complete` accept ONLY that token (`RunnerTokenGuard`); a
+  user JWT, device token or session key is 401. Owners rotate
+  (`POST :id/credential/rotate`, old token dies immediately) and revoke
+  (`DELETE :id`, token revoked + session DISCONNECTED); another user's runner
+  is 404. Heartbeat expiry: a runner whose last heartbeat is older than
+  `RUNNER_HEARTBEAT_TTL_SECONDS` (120 s) is not listed, gets no job and
+  claims nothing; its next heartbeat revives it. Completing a job not
+  addressed to the calling runner is 403.
+- **Runner report at heartbeat (F100 step 1, 2026-10-01):**
+  `POST agent/runners/heartbeat` takes an optional body `{ agentVersion?,
+platform? }` (`runnerHeartbeatSchema`; a missing body is an empty report, so
+  existing runners are unchanged; unknown keys are dropped). It is written to
+  the session's existing `agentVersion` and `platform` columns in the same
+  update as the heartbeat, so a refused (revoked) heartbeat records nothing, and
+  `GET agent/runners` shows the current values. It is self-reported and
+  unsigned: it informs the owner and decides nothing. There is no organization
+  runner-version policy and no enforcement yet; both need a signing-key decision
+  first (`docs/14-risk-debt/coding-agent-backend-decisions-2026-10.md`). No migration.
+- **Runner version policy (F100 step 2, 2026-10-01, ADR-142):** staged, fail-open,
+  unsigned. `organization_policies` gains `minRunnerVersion` (semver), `allowedRunnerPlatforms`
+  (normalized names; `[]` refused, `null` = no opinion), `runnerPolicyMode` (`off` default |
+  `report` | `enforce`) and `requireVersionReport`; edited through
+  `PUT agent/organizations/:id/policy` (owner/admin), read by members at
+  `GET agent/organizations/:id/runner-policy`, never part of `policy/effective` (the extension
+  parses that strictly). `RunnerPolicyService.evaluate(ownerId, report)` judges each
+  organization on its own terms (worst verdict wins) and returns `compliant` /
+  `noncompliant` / `unknown` / none. `off`: nothing happens. `report`: flag on the session
+  (`runnerCompliance`, `runnerComplianceReason`, shown as `compliance` on `GET agent/runners`),
+  an audit log line `runner.policy.verdict` once per change, never rejected. `enforce`: heartbeat
+  and registration answer 403 `RUNNER_POLICY_VIOLATION` only for a definite violation of a set
+  constraint; a runner that reports nothing is `unknown` and passes unless
+  `requireVersionReport`. A refused heartbeat records the reason but does not revive the runner.
+  Any policy read error lets the runner through. Self-reported: it finds stale runners, it proves
+  nothing; real attestation waits for the signing-key decision. Migration
+  `20261001120000_add_runner_policy` (idempotent). Live recipe: PUT the policy with
+  `runnerPolicyMode: "report"` and a `minRunnerVersion` above a test runner's version, send a
+  heartbeat with `{agentVersion}`, read `compliance` on `GET agent/runners`; switch to `enforce`
+  and the next heartbeat answers 403; set `off` to roll back.
+- **Prompt routines (F099, 2026-09-30):** `POST agent/scheduled-commands` with
+  `kind: PROMPT` (`prompt`, optional `model` as `PROVIDER/model`, optional
+  `repoRef` = workspace folder name, `runnerLabels`) needs no device
+  (`deviceId` is nullable). When due, `SchedulerManager` hands it to
+  `RunnerService.dispatchPrompt`, which queues an APPROVED `TerminalCommand`
+  with `kind: PROMPT` on the owner's live runner carrying every label; none
+  live = deferred to the next tick. The portal does not approve prompts: the
+  runner runs it through the headless SDK and approves each tool call under
+  the `approvalPolicy` it registered with (`ASK`, or
+  `AUTO_APPROVE_READ_ONLY` = reads only; writes/commands always ask).
+  Omitting `kind` keeps the old COMMAND behaviour. Migration
+  `20260930130000_add_prompt_routines_and_runner_credentials`.
+- **Resume manifest (F095, 2026-10-01):** `GET agent/runners/:id/resume` (user JWT, owner
+  only; another user's runner and a missing one are the same 404) returns
+  `{ runner: RunnerView, online, protocol }`: the runner's name, labels, platform, version
+  and approval class (`ASK` or `AUTO_APPROVE_READ_ONLY`), whether it is connected with a
+  fresh heartbeat, and the backend's runtime protocol descriptor. A revoked, expired or
+  stale runner still answers, with `online: false`, so a client can say the runner is gone
+  instead of erroring. It carries no credential. The runner's TOOL list is not in it: the
+  server never sees it, and a client reconciles tools from the runtime-v2 manifest it sends
+  with each run. The thread side is chat-service `repositoryRef` on `createThread`. No migration.
+- **Routine webhook (F099 repository-event trigger, step 1, 2026-10-01):** a signed
+  webhook fires one PROMPT routine now, for a CI step, a GitHub Action or a relay.
+  Owner endpoints (user JWT, 404 for a routine that is not theirs, 400 on a shell
+  COMMAND routine): `GET|PUT agent/scheduled-commands/:id/webhook` (`{ enabled }`)
+  and `POST .../webhook/rotate`; they return the URL, the secret and the signing
+  format. Receiver: `POST agent/routines/webhook/:routineId` (`@Public()`, 202),
+  signed like the channels webhook (`x-claw-signature: sha256=HMAC(secret,
+"<timestamp>.<raw body>")`, `x-claw-timestamp`, 5-minute window, 16 KB cap).
+  Trust model: OFF by default (`scheduled_commands.webhookEnabled`, migration
+  `20261001110000_add_routine_webhook_trigger`); the secret is per routine and
+  derived from the encryption key plus `webhookSecretVersion`, never stored, and
+  rotate bumps the version so the old secret dies at once; the body is NEVER
+  read into the prompt (it only takes part in the signature); an unknown,
+  disabled, paused or COMMAND routine answers the same 401 as a bad signature;
+  the delivery window (one accepted delivery per routine per 60 s, Redis `SET NX`)
+  is claimed only AFTER the signature verifies, so a stranger cannot hold it
+  shut, and is released if the fire fails; the fire goes through
+  `RemoteTriggerService` keyed by a digest of the signature, so a replayed
+  request returns the first run (`replayed: true`) instead of a second. The
+  signing format is ours: GitHub and GitLab native deliveries sign differently
+  (GitHub has no timestamp), so call it from an Action or relay. A webhook fire
+  also advances the routine's own schedule, like a manual trigger. Per-routine
+  secrets the routine can READ (the isolation boundary) are step 2 and are not
+  built here (see "Routine secrets" below). Error codes (no locale text; the extension shows the code):
+  `routine_webhook_signature_missing|timestamp_stale|signature_invalid|rate_limited|payload_too_large|unsupported_kind`.
+- **Routine secrets (F099 step 2, 2026-10-01, [ADR-142](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-143-per-routine-secrets-isolated-and-write-only.md),
+  [threat model](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/routine-secrets-threat-model.md)):** secrets a PROMPT routine can read. Table
+  `routine_secrets` (migration `20261001130000_add_routine_secrets`, idempotent; also adds
+  `scheduled_commands.webhookSecretsEnabled` and `terminal_commands.routineId|routineRunSource`). Only ciphertext
+  is stored: AES-256-GCM with `ENCRYPTION_KEY`, a random nonce per row, AAD over routineId + userId + name
+  (`common/utilities/aes-gcm.utility.ts`). Owner routes, user JWT, a foreign routine is the same 404 as a missing
+  one: `GET agent/scheduled-commands/:id/secrets` (names and dates only), `POST .../secrets` `{name, value}`
+  (201, 409 duplicate, 422 over 20), `PUT .../secrets/:name` `{value}` (replace), `DELETE .../secrets/:name`,
+  `PUT .../secrets-policy` `{webhookRunsReceiveSecrets}`. Name `[A-Z][A-Z0-9_]{0,63}` (no `PATH`, `NODE_OPTIONS`,
+  `CLAW_*`, `LD_*` and similar), value 1 to 8192 bytes, never returned, never logged. Delivery: `claim` returns
+  `secrets: [{name, value}]` on each job when the routine grants it (SCHEDULE and MANUAL runs always; a WEBHOOK
+  run only if the owner turned the policy on, default off); nothing is stored on the job row. Output scrubbed
+  of the routine's values before stdout/stderr are saved. Error codes: `routine_secret_not_found|exists|limit_reached|unsupported_kind`.
+  The runner (extension repo) still has to export `secrets` to the SDK process: see ADR-142.
+- **Device-to-session bridge fixed (IDOR):** `CompatAgentGuard` used to bind any
+  `sessionId` from the request to the device's user. It now loads the session
+  and answers 403 unless the device's user owns it; a missing session gets the
+  same 403, so ids cannot be probed.
+
 ## References
 
 - `docs/13-adr/adr-015-desktop-agent-auth-model.md` (design)
 - `.claude/Integrations/04_desktop_agent__A_auth_replatform__0[1-4]*.md`
 - `qa/test-agent-phase-a.sh`
+
+## Organization guardrails, prompt routines, runner tokens (2026-09-30)
+
+- **Policy guardrails:** `OrganizationPolicy` stores `rules`, `trust` and
+  `mcpServers` as JSON (migration `20260930120000_add_organization_policy_guardrails`).
+  OWNER/ADMIN write through `PUT :id/policy`; members read, and non-members get 404.
+  Effective policy merges across organizations: rules concatenated, trust
+  grouped per org, MCP denies unioned, and allows intersected. A malformed
+  block denies all.
+- **F081 plugin marketplaces (2026-10-01):** `OrganizationPolicy.allowedPluginMarketplaces`
+  (nullable JSON, migration `20261001090000_add_org_policy_plugin_marketplaces`) is
+  served in `policy/effective`. NULL means no opinion and the field is omitted;
+  `[]` means none is allowed (the client's reading); an unreadable value reads as
+  `[]`. Across organizations only sources every listing organization names
+  survive (exact strings; the client normalises). `PUT :id/policy` takes it as
+  `allowedPluginMarketplaces` (null or absent clears it).
+- **Prompt routines:** a scheduled command can be `PROMPT` (prompt, optional
+  `PROVIDER/model`, repo, runner labels). It is dispatched to the owner's
+  online runner with matching labels, and waits a tick if none is online.
+- **Runner tokens:** registration issues a `clwr_` token, shown once, stored as
+  SHA-256, rotatable and revocable. Heartbeat, claim and complete require it. A
+  runner only reports its own jobs, and gets no jobs 120 s after its last
+  heartbeat (migration `20260930130000_add_prompt_routines_and_runner_credentials`).
+- **Internal usage scope:** `GET /api/v1/internal/agent/organizations/:id/usage-scope`
+  (service token) returns member ids to auth-service after an owner/admin
+  check. `INTER_SERVICE_AUTH_TOKEN` unset refuses every call.
+- **Process KILL policy:** `deny-process-kill-other-uid` denies a kill only when
+  the target's `uidMatchesCurrentUser` is explicitly `false`, or is missing with
+  no ownership evidence. A target with `managedByAgent: true` or a `jobId`
+  (shell-launched jobs) is owned by the caller and is not denied by that rule.
+  Matcher: `common/utilities/policy-target-matcher.utility.ts`.
+
+## Mobile device token class (F097, 2026-10-01)
+
+A phone gets a narrower device credential: `devices.tokenClass = 'mobile'`, scopes `runs:read`, `runs:approve`,
+`runs:cancel` only ([ADR-144](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-144-mobile-device-token-class.md), runbook
+`skills/pair-and-use-a-mobile-device-token.md`). No native client exists yet.
+
+- **Issue.** `pair/init` (public) then the owner's `pair/approve` with `tokenClass: "mobile"` (default `device`),
+  then `pair/poll`. A scope list that does not fit the class is 400; the 6th live mobile device is 409.
+- **Lifetimes.** Access 600 s, refresh 7 d (rotates), re-pair after 30 d. `@claw/shared-constants`
+  `device-token.constants.ts`; ceilings over the desktop config.
+- **Token.** Signed with a key derived from `JWT_SECRET` (HMAC, context `claw:agent-mobile-access-token:v1`),
+  audience `claw-agent-mobile`, claim `cls: "mobile"`. Twelve services check only the signature of a
+  `JWT_SECRET` bearer, so a plainly-signed token would be accepted by them; this one is not.
+- **Routes** (`AgentMobileController`, `agent/mobile`, every call as `device.userId`, foreign id = 404):
+
+  | Route                                                                                    | Scope          |
+  | ---------------------------------------------------------------------------------------- | -------------- |
+  | `GET commands`, `GET commands/:id`, `GET capabilities`, `GET capabilities/:id`           | `runs:read`    |
+  | `POST commands/:id/approve`, `.../reject`, `POST capabilities/:id/approve`, `.../reject` | `runs:approve` |
+  | `POST commands/:id/cancel`, `POST capabilities/:id/cancel`                               | `runs:cancel`  |
+
+- **Default deny.** `@MobileRoute()` is the only way a route becomes phone-reachable (and then a desktop device
+  token is refused there). `DeviceAccessGuard` 403s a mobile token everywhere else and a mobile route with no
+  `@RequireScopes`. User routes reject it (different key and audience). Proof:
+  `src/app/__tests__/mobile-token-route-inventory.spec.ts`.
+- **Revoke / narrow.** `POST agent/devices/:id/revoke` (owner, user JWT) kills one phone; `PATCH agent/devices/:id`
+  can narrow its scopes (applied on the next call) but refuses widening past the mobile list.
+- **Audit.** `agent.mobile_action` per approve/reject/cancel (success or refused); `agent.device_paired` and
+  `agent.device_revoked` carry `tokenClass`. Consumed by claw-audit-service (`AGENT_MOBILE_ACTION`).
+- **Migration.** `20261001120000_add_device_token_class` (idempotent). No new env vars.

@@ -1,4 +1,4 @@
-> **Canonical source:** `rules/49-qa-team-discipline-and-test-evidence.md`
+> **Canonical source:** [`rules/49-qa-team-discipline-and-test-evidence.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/49-qa-team-discipline-and-test-evidence.md) — this page is rendered from it on every publish; edit the source.
 
 # Rule 49 — You are the whole QA team, and you produce evidence
 
@@ -16,6 +16,25 @@ until it has been seen running — this rule says _who you must be_ while you lo
 [skills/verify-a-batch-live.md](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-a-batch-live.md)
 
 ---
+
+## 0. What the word "test" means here
+
+Standing instruction from the repository owner (2026-09-20). When the owner —
+or any prompt, pack or issue — says **"test"**, "do the testing", "test it", or
+"testing rounds", it always means **this whole rule**, never a unit suite alone:
+
+- backend unit + integration, per touched workspace
+- real API lane (`curl` against the running service: status, body, headers)
+- frontend component tests **and** the browser lane on the real URL
+- end-to-end flows through the UI, signed in as a real user
+- **every hat in §2** — product, business, analyst, manual tester, API tester,
+  UI/UX, responsive, accessibility, security, performance, regression, UAT
+- RBAC across roles **and** plan tiers (free included)
+- the device matrix in §3 (≥3 widths per platform, both orientations, RTL)
+
+Nobody has to re-state this. Asking for "tests" is asking for all of it, with
+the evidence §4 requires. A lane that could not be run is **reported as not
+run** — never assumed, never fabricated.
 
 ## 1. Unit tests are the floor, not the ceiling
 
@@ -109,3 +128,8 @@ is about _paying for the gates once_. They do not conflict:
 Re-running a proven-green gate is waste. Skipping the QA walk is not a saving —
 it is the defect reaching the user.
 
+## 7. The record and the checker (2026-10-03)
+
+The evidence this rule asks for now lives in `docs/qa-evidence/<date>-<slug>.md`, one per batch, with fifteen
+fixed lanes and a machine check in CI: [rules/60](https://github.com/ihabkhaled/ClawAI/blob/main/rules/60-qa-evidence-is-mandatory-and-machine-checked.md),
+[QA-WORKFLOW.md](https://github.com/ihabkhaled/ClawAI/blob/main/QA-WORKFLOW.md).

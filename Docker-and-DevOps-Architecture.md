@@ -1,10 +1,10 @@
-> **Wiki source:** [`docs/DOCKER_DEVOPS_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/DOCKER_DEVOPS_ARCHITECTURE.md) on the current `main` branch.
+> **Canonical source:** [`docs/DOCKER_DEVOPS_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/DOCKER_DEVOPS_ARCHITECTURE.md) — this page is rendered from it on every publish; edit the source.
 
 # Docker and DevOps Architecture Audit
 
 ## Overview
 
-Claw runs as a fully Dockerized development environment with ~24 containers orchestrated by a single `docker/docker-compose.yml` (620 lines). Automated install scripts handle first-time setup on both Linux/macOS (bash) and Windows (PowerShell).
+Claw runs as a fully Dockerized development environment whose containers are defined in split compose files (`docker/docker-compose.{dev,prod}.{databases,services,ollama}.yml` plus GPU overlays) and brought up only through `./scripts/claw.sh`. Automated install scripts handle first-time setup on both Linux/macOS (bash) and Windows (PowerShell).
 
 ---
 
@@ -77,15 +77,6 @@ Claw runs as a fully Dockerized development environment with ~24 containers orch
 | `scripts/setup.sh`    | Linux/macOS | Environment setup     |
 | `scripts/claw.sh`     | Linux/macOS | CLI management tool   |
 
-Targeted `service:recreate` and `service:rebuild` commands load both split
-Compose files so `depends_on` services in the database file resolve without
-starting or replacing them (`--no-deps`).
-
-The GPU overlay workflow validates the service overlay together with both the
-database and service Compose files, so service dependencies resolve in CI.
-It captures Compose's service list before matching it so `pipefail` does not
-turn `grep -q`'s early close into a false workflow failure.
-
 ### What Install Scripts Do
 
 1. Check prerequisites (Docker, Node.js, npm)
@@ -128,9 +119,6 @@ Health checks enforce startup order via `depends_on` with `condition: service_he
 - Service entrypoints run `npx prisma migrate deploy` before starting
 - Migrations applied automatically on container start
 - Prisma client generated at build time via `npx prisma generate`
-- The Threads generation image keeps the app non-root and grants that user
-  ownership only of Prisma's engine directory, which its migration CLI may need
-  to update at startup.
 
 ---
 

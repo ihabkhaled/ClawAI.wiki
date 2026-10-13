@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/15-ai-context/prompt-pack-intake-protocol.md`
+> **Canonical source:** [`docs/15-ai-context/prompt-pack-intake-protocol.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/15-ai-context/prompt-pack-intake-protocol.md) — this page is rendered from it on every publish; edit the source.
 
 # Prompt-pack intake protocol
 
@@ -91,8 +91,7 @@ Any change touching a public page, a design token, or a semantic colour must be
 checked against it before pushing:
 
 ```bash
-cd apps/claw-frontend
-npx @lhci/cli@0.15.x autorun --config=lighthouserc.json
+npm run lighthouse   # from the repository root: Lighthouse CI with apps/claw-frontend/lighthouserc.json
 ```
 
 Reading `lighthouserc.json` before choosing a colour is cheaper than discovering the
@@ -106,4 +105,3 @@ resolved in the pack's favour. See
 [ADR-055](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-055-canonical-ai-authority-hierarchy.md) for the hierarchy and
 [ADR-058](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-058-compact-ai-routers-not-mirrors.md) for why the per-tool
 agent files are routers rather than copies of policy.
-

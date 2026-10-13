@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/03-architecture/system-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/system-architecture.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/03-architecture/system-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/system-architecture.md) — this page is rendered from it on every publish; edit the source.
 
 # System Architecture
 

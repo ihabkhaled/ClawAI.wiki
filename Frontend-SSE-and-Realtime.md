@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/05-frontend/sse-and-realtime.md`
+> **Canonical source:** [`docs/05-frontend/sse-and-realtime.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/sse-and-realtime.md) — this page is rendered from it on every publish; edit the source.
 
 # SSE and Real-Time Patterns
 
@@ -321,4 +321,3 @@ The same configuration applies to image generation SSE (`/api/v1/images/`) and f
     Fix the aborts, not the headers. There _is_ a real CORS trap, but only when
     browsing the dev frontend on plain-HTTP `localhost:3000`, an origin absent
     from `CORS_ORIGINS`.
-

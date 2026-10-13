@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/09-testing/backend-testing-guide.md`
+> **Canonical source:** [`docs/09-testing/backend-testing-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/backend-testing-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # Backend Testing Guide
 
@@ -402,4 +402,3 @@ cd apps/claw-auth-service && npx vitest run --coverage
 # Run matching test names
 cd apps/claw-auth-service && npx vitest run -t "should create"
 ```
-

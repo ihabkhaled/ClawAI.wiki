@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/06-data/database-reference.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/06-data/database-reference.md) on the current `main` branch.
+> **Canonical source:** [`docs/06-data/database-reference.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/06-data/database-reference.md) — this page is rendered from it on every publish; edit the source.
 
 # Database Reference
 

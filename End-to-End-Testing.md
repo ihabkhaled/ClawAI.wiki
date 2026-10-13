@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/09-testing/e2e-testing-guide.md`
+> **Canonical source:** [`docs/09-testing/e2e-testing-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/e2e-testing-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # E2E Testing Guide
 
@@ -77,7 +77,7 @@ curl -s http://localhost:4009/api/v1/health | jq
 
 ## 3. Full Message Flow Verification
 
-The complete message flow involves 5 services. Verify each step:
+The complete message flow crosses several services. Verify each step:
 
 ### Step 1: Send Message (Chat Service)
 
@@ -562,7 +562,3 @@ Image generation routing accuracy improved significantly through iterative refin
 - **1650+ keywords** across all categories
 - **2274 lines** in `routing.constants.ts`
 - **115 models** in the catalog across 13 domains
-
-## Live-model specs (2026-10-03)
-
-Specs that depend on how long a live model answers (for example `chat-streaming-scroll.spec.ts`) assert relative properties and simulate the reader with `page.mouse.wheel`. Agent sessions run Playwright headless; run `npx playwright test --headed` on your own desktop to watch.

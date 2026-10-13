@@ -1,11 +1,11 @@
-> **Wiki source:** [`docs/08-runtime-devops/docker-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/docker-guide.md) on the current `main` branch.
+> **Canonical source:** [`docs/08-runtime-devops/docker-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/docker-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # Docker Development Guide
 
 ## Overview
 
 ClawAI runs as a fully containerized development environment using split Docker
-Compose files. The complete profile contains 20 backend services, their owned
+Compose files. The complete profile contains <!-- count:services -->20<!-- /count --> backend services, their owned
 databases, shared infrastructure, a reverse proxy, the frontend, and optional
 local-AI runtimes.
 
@@ -280,7 +280,7 @@ docker logs claw-chat-service --tail=50 -f
 
 ## Network Topology
 
-All containers are connected to the `claw-network` bridge network. Services communicate using Docker DNS hostnames that match the service name in `docker/docker-compose.dev.yml`:
+All containers are connected to the `claw-network` bridge network. Services communicate using Docker DNS hostnames that match the service name in `docker/docker-compose.dev.services.yml` / `docker/docker-compose.dev.databases.yml`:
 
 ```
 claw-network (bridge)
@@ -315,7 +315,47 @@ customer billing, and admin billing. Distributed deployments set
 `CLAW_PAYMENT_ORIGIN`; neither configuration exposes `/api/v1/internal/payments`
 or any other internal payment contract.
 
+### Scraping sidecars (`claw-scrapers` network, ADR-121)
+
+research-service's fetch escalation chain can use three optional sidecars,
+each behind its own compose profile in `docker-compose.{dev,prod}.services.yml`:
+`crawl4ai` (~4 GB), `flaresolverr` (~1.5 GB) and `firecrawl` (API + Playwright
+service + private Redis/RabbitMQ/Postgres, 8-12 GB). `CLAW_SCRAPER_PROFILES`
+in `.env` (e.g. `crawl4ai,flaresolverr`) decides which exist; `scripts/claw.sh`
+adds them to `COMPOSE_PROFILES`, and `down`/`status` always include all three.
+They publish no port, have no nginx route, and sit only on the compose-managed
+`claw-scrapers` bridge — research-service is the one ClawAI container on both
+networks, so a sidecar cannot reach any other service or database. A running
+sidecar is still unused until its tier is enabled DB-level
+(`PATCH /api/v1/research/fetch-strategies/<KIND>`); see
+`skills/add-a-fetch-strategy.md`. `crawl4ai` also needs `CRAWL4AI_API_TOKEN`
+in `.env`: without it Crawl4AI 0.9.x binds only its own loopback, so
+research-service gets `ECONNREFUSED` while the healthcheck (which curls
+`localhost` inside the container) still reports healthy.
+
 ---
+
+### Native tools inside service images (ffmpeg, multimodal batch 7)
+
+`claw-file-service` installs Debian's `ffmpeg` (which provides `ffprobe`) in
+BOTH `Dockerfile.dev` and the `Dockerfile` runner stage, with a build-time
+`ffmpeg -version && ffprobe -version` check so a missing binary fails the
+build rather than the first video upload. It is used for video probe,
+audio-track extraction, the thumbnail and on-demand frames — always through
+`common/utilities/media-process.utility.ts` (argument arrays, `shell: false`,
+SIGKILL budget, protocol/format whitelists, per-job temp dir under
+`os.tmpdir()`, removed in `finally`). No env var: the binaries are on `PATH`.
+Adding it grows the image by roughly 100 MB of shared libraries. An old
+container reports `TOOL_UNAVAILABLE` on every video until it is **rebuilt**
+(a restart keeps the old image). Verify:
+
+```bash
+docker exec claw-file-service sh -c "ffmpeg -version | head -1; ffprobe -version | head -1"
+```
+
+### Published service ports (production)
+
+In `docker/docker-compose.prod.services.yml` every backend service port (4001-4020) is published on `127.0.0.1` only (`'127.0.0.1:4003:4003'`), so the internet cannot reach an internal route such as `/api/v1/internal/*`. Services reach each other by container name on the Docker network, health checks run inside the container, and nginx proxies by container name, so nothing needs the host port. Only nginx (80, 443, 4000) and the frontend (3000) stay public. Host-side tools (`curl`, Playwright, smoke scripts) still work on the server itself; from another machine use an SSH tunnel. The dev compose files are unchanged. In production a placeholder `INTER_SERVICE_AUTH_TOKEN` (anything containing `change-me`) now stops the service at boot.
 
 ## Resource Requirements
 
@@ -329,16 +369,16 @@ or any other internal payment contract.
 
 ### Per-Component Estimates
 
-| Component            | RAM Usage | Disk Usage |
-| -------------------- | --------- | ---------- |
-| 13 PostgreSQL (idle) | ~1.8 GB   | ~500 MB    |
-| MongoDB              | ~300 MB   | ~100 MB    |
-| Redis                | ~50 MB    | ~10 MB     |
-| RabbitMQ             | ~200 MB   | ~50 MB     |
-| Ollama (5 models)    | ~2-6 GB   | ~10 GB     |
-| 20 NestJS services   | ~2.6 GB   | ~500 MB    |
-| Nginx                | ~10 MB    | ~5 MB      |
-| Next.js frontend     | ~500 MB   | ~300 MB    |
+| Component                                                | RAM Usage | Disk Usage |
+| -------------------------------------------------------- | --------- | ---------- |
+| 13 PostgreSQL (idle)                                     | ~1.8 GB   | ~500 MB    |
+| MongoDB                                                  | ~300 MB   | ~100 MB    |
+| Redis                                                    | ~50 MB    | ~10 MB     |
+| RabbitMQ                                                 | ~200 MB   | ~50 MB     |
+| Ollama (5 models)                                        | ~2-6 GB   | ~10 GB     |
+| <!-- count:services -->20<!-- /count --> NestJS services | ~2.6 GB   | ~500 MB    |
+| Nginx                                                    | ~10 MB    | ~5 MB      |
+| Next.js frontend                                         | ~500 MB   | ~300 MB    |
 
 Ollama is the largest consumer. Model sizes: gemma3:4b (3.3 GB), llama3.2:3b (2.0 GB), phi3:mini (2.2 GB), gemma2:2b (1.6 GB), tinyllama (637 MB). Models are pulled on first startup and cached in the `ollama-data` volume.
 
@@ -435,11 +475,22 @@ docker volume prune
 ./scripts/claw.sh service:rebuild <service>
 ```
 
+### `Nest can't resolve dependencies of ... RabbitMQService`
+
+**Cause**: A consumer injects `RabbitMQService`, but the service's `AppModule`
+does not configure `RabbitMQModule.forRootAsync`. Add the root module using the
+service's `RABBITMQ_URL` from `.env`; the variable is shared across services and
+is already declared in `.env.example`.
+
 ### `ERR_MODULE_NOT_FOUND` for `packages/shared-*/dist/<file>` (no `.js` extension)
 
 **Symptom**: A dev container crashes at boot with
 `Cannot find module '/app/packages/shared-<x>/dist/<file>' imported from
 /app/packages/shared-<x>/dist/index.js`, while prod and CI are fine.
+
+If `npm run build` reports `Cannot find module '@claw/shared-<x>'` inside a
+service image instead, check that the workspace is declared in the service
+`package.json` and built in both of that service's Dockerfiles.
 
 **Cause**: Root `.dockerignore` copies the host's `packages/*/dist` into the
 image on purpose, and that service's `Dockerfile.dev` never runs
@@ -505,3 +556,7 @@ llamacpp-service were down with the same cause, all three on `1.63.0` images.
 search and fetch in chat. **A crash-looping dev container is a config-drift
 suspect before it is a code suspect** — check the container's config against the
 host's before reading the source.
+
+### Root `overrides` must equal the workspace pin (react-hook-form, 2026-10-03)
+
+A dependency pinned in `overrides` (root `package.json`) at a different version than the workspace that uses it (`react-hook-form` 7.88.0 vs 7.89.0) leaves a stale nested copy in `package-lock.json` (`apps/claw-frontend/node_modules/react-hook-form`). The dev image then has the package only under the app, so a hoisted dependency such as `@hookform/resolvers` fails with `Can't resolve 'react-hook-form'` and `/login` returns 500. Keep the override and the workspace pin identical and delete the nested lock entry. Never fix it with a symlink inside the container.

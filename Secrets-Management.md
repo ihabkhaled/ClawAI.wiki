@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/08-runtime-devops/secrets-management.md`
+> **Canonical source:** [`docs/08-runtime-devops/secrets-management.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/secrets-management.md) — this page is rendered from it on every publish; edit the source.
 
 # Secrets Management
 
@@ -219,4 +219,3 @@ All services use `env_file: .env` which passes the entire `.env` file to each co
 - [ ] Database ports (5441-5449, 27018) are not exposed publicly
 - [ ] Redis port (6380) is not exposed publicly
 - [ ] Rate limiting is configured appropriately for production traffic
-

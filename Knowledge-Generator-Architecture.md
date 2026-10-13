@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/14-ai-native-development/knowledge-generator-architecture.md`
+> **Canonical source:** [`docs/14-ai-native-development/knowledge-generator-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/14-ai-native-development/knowledge-generator-architecture.md) — this page is rendered from it on every publish; edit the source.
 
 # Knowledge generator architecture
 
@@ -18,4 +18,3 @@ tools/release/     # preflight (full gate in order)
 One extraction layer, reused by every tool — never reimplemented per tool
 (rules 23/26). Node stdlib only; deterministic (locale-independent `cmp`,
 recursively-sorted JSON).
-

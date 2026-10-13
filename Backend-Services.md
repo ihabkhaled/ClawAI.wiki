@@ -1,4 +1,4 @@
-> **Wiki source:** [`context/service-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/service-catalog.md) on the current `main` branch.
+> **Canonical source:** [`context/service-catalog.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/service-catalog.md) — this page is rendered from it on every publish; edit the source.
 
 # Service Catalog
 
@@ -6,6 +6,8 @@ One entry per backend service. Derived from `.ai/manifests/services.json`
 (path, port, DB, models, deps), `event-graph.json` (produced/consumed events),
 `api-endpoints.json` (routes), and `nginx-routes.json` (gateway prefix). When any
 of these drift, regenerate the manifests and update this file.
+
+Last verified: 2026-10-04.
 
 Every service depends on `@claw/shared-constants`, `@claw/shared-types`,
 `@claw/shared-utilities` (health depends on shared-utilities only); most also on
@@ -107,7 +109,7 @@ research, and workspace add `@claw/shared-auth`. All 17 non-health services publ
 
 - **Path:** `apps/claw-image-service` · **Gateway:** `/api/v1/images`
 - **Owns:** ImageGeneration, ImageGenerationAsset, ImageGenerationEvent
-- **Responsibility:** image generation (DALL-E/Gemini/SD/ComfyUI adapters), retry/retry-alternate, `/internal/images/generate`, SSE progress (SD WebUI + ComfyUI adapters).
+- **Responsibility:** image generation (OpenAI gpt-image-1/Gemini/xAI/SD/ComfyUI adapters), owner-only retry/retry-alternate + owner-guarded SSE `/images/:id/events`, service-token-guarded `/internal/images/*`, SSE progress (SD WebUI + ComfyUI adapters).
 - **Pitfalls:** `image.generated`/`image.failed` patterns declared; ComfyUI/SD gated by `local-ai`.
 
 ## claw-file-generation-service — :4013 · PostgreSQL
@@ -122,14 +124,14 @@ research, and workspace add `@claw/shared-auth`. All 17 non-health services publ
 - **Owns:** 25 models — WorkspaceConnector(+Grant), WorkspaceObject(+Link/Embedding), WorkspaceSyncRun, WorkspaceChain(+Run/Step), AiActionPolicy/ApprovalQueue, WebhookDelivery, AutoSuggestRun, SuggestionTriggerRule/Deduplication, DigestSnapshot, and more.
 - **Responsibility:** 12 workspace connectors (GitHub, GitLab, Jira, Slack, Drive, OneDrive, SharePoint, Confluence, Figma, Gmail, Bitbucket, ClickUp), OAuth2/PKCE, webhooks, scheduled sync, AI actions with approval queue, auto-suggest.
 - **Produces:** the largest event set — `workspace.sync.*`, `workspace_action.*`, `workspace_connector.*`, `workspace_object.synced`, `ai_action.*`, `workspace.auto_suggest.*`, `workspace.webhook.*`, `memory.preference.upserted`.
-- **Pitfalls:** largest service (103 endpoints, 66 test files); security-sensitive (OAuth secrets, webhook signatures).
+- **Pitfalls:** largest service (103 endpoints, the most test files); security-sensitive (OAuth secrets, webhook signatures).
 
 ## claw-agent-service — :4015 · PostgreSQL
 
 - **Path:** `apps/claw-agent-service` · **Gateway:** `/api/v1/agent`
 - **Owns:** AgentSession, Device, PairingRequest, DeviceCodeRequest, RefreshToken, TerminalCommand, ScheduledCommand, CapabilityInvocation, AccessPolicy, Recipe(+Run/Step), ActivityMemoryEntry, AgentSuggestion, LocalRepo, FileWatchEvent, Marketplace(Listing/Install), Organization(+Member)
 - **Responsibility:** desktop agent — device pairing/auth, terminal command approval, capability framework (filesystem/process/…), recipes, fleet/org, marketplace, activity memory. Imports `@claw/shared-auth`.
-- **Produces:** `agent.session_connected/disconnected`, `agent.device_paired/revoked`, `agent.token_rotated/reuse_detected`, `agent.policy_violated`, `agent.command_*`, `agent.capability.*` (12 patterns).
+- **Produces:** `agent.session_connected/disconnected`, `agent.device_paired/revoked`, `agent.token_rotated/reuse_detected`, `agent.policy_violated`, `agent.command_*`, `agent.mobile_action`, `agent.capability.*` (12 patterns).
 - **Pitfalls:** every capability needs a DeviceScope + default AccessPolicy + audited event; no silently allowed actions.
 
 ## claw-research-service — :4016 · PostgreSQL
@@ -154,3 +156,15 @@ research, and workspace add `@claw/shared-auth`. All 17 non-health services publ
 - **Produces:** billing subscription, payment, invoice, refund, and entitlement lifecycle events through the transactional outbox.
 - **Calls:** auth internal plan/entitlement and provider-cost contracts; auth consumes payment events to project subscription state and revoke entitlements.
 - **Pitfalls:** keep money in integer minor units or microUSD, keep `/internal/*` off nginx, use owner-token locks for scheduled jobs, and treat prices, refunds, and invoice snapshots as immutable records.
+
+## claw-threads-service — :4019 · publication and community API
+
+- **Path:** `apps/claw-threads-service` · **Gateway:** `/api/v1/thread-publications`
+- **Owns:** `claw_threads` PostgreSQL; publications, immutable revisions, comments, reactions, change requests, and reports.
+- **Responsibility:** owner publication lifecycle and authenticated community actions; report moderation requires `THREAD_PUBLICATIONS_MODERATE`. Account deletion cleanup and community UI remain pending; see [Threads architecture](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/clawai-threads-architecture.md).
+
+## claw-thread-generation-service — :4020 · isolated generation pipeline
+
+- **Path:** `apps/claw-thread-generation-service` · **Gateway:** internal only
+- **Owns:** `claw_thread_generation` PostgreSQL; durable jobs, attempts, checkpoints, evidence, model outputs, and private revision drafts.
+- **Responsibility:** service-token-only enqueue/cancel routes; dedicated `claw.threads.generation` worker; research, author consensus, Judge, and Critic pipeline. Publication read/approval handoff is pending.

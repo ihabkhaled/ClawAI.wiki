@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/OPERATING_RULES.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/OPERATING_RULES.md) on the current `main` branch.
+> **Canonical source:** [`docs/OPERATING_RULES.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/OPERATING_RULES.md) — this page is rendered from it on every publish; edit the source.
 
 # Operating Rules — Enforcement Rulebook
 

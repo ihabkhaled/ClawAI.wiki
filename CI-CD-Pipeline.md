@@ -1,302 +1,104 @@
-> **Wiki source:** [`docs/08-runtime-devops/cicd-pipeline.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/cicd-pipeline.md) on the current `main` branch.
+> **Canonical source:** [`docs/08-runtime-devops/ci-cd-pipeline.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/ci-cd-pipeline.md) — this page is rendered from it on every publish; edit the source.
 
 # CI/CD Pipeline
 
-## Overview
-
-ClawAI uses GitHub Actions for continuous integration and a pre-commit hook (Husky) for local quality enforcement. Every commit and pull request must pass a 4-job pipeline before merge. Locally, a 5-step pre-commit hook prevents broken code from reaching the repository.
-
----
-
-## GitHub Actions Workflow
-
-**File**: `.github/workflows/ci.yml`
-
-**Triggers**:
-
-- Push to `main` or `develop` branches
-- Pull requests targeting `main` or `develop`
-
-**Concurrency**: One workflow run per branch. New pushes cancel in-progress runs for the same branch.
-
-### Pipeline Architecture
-
-```
-  +-------+     +-----------+     +------+
-  | Lint  |     | Typecheck |     | Test |
-  +---+---+     +-----+-----+     +--+---+
-      |               |              |
-      +-------+-------+--------------+
-              |
-          +---v---+
-          | Build |
-          +-------+
-```
-
-Lint, Typecheck, and Test run in parallel. Build runs only after all three pass.
-
-### Job 1: Lint
-
-**Purpose**: Enforce code style and ESLint rules across all workspaces.
-
-**Steps**:
-
-1. Checkout code
-2. Setup Node.js 20 with npm cache
-3. Install dependencies (`npm ci --ignore-scripts`)
-4. Build shared packages in dependency order (types, constants, utilities, rabbitmq, auth, entitlements)
-5. Generate Prisma clients for all 8 Prisma services (auth, chat, connector, routing, memory, file, ollama, image)
-6. Run `npm run lint`
-
-**Failure means**: ESLint violations exist. Zero warnings allowed in CI.
-
-### Job 2: Typecheck
-
-**Purpose**: Verify TypeScript strict mode compliance across all workspaces.
-
-**Steps**: Same setup as Lint, then runs `npm run typecheck`.
-
-**Failure means**: Type errors exist. All services use `strict: true` in tsconfig.
-
-### Job 3: Test
-
-**Purpose**: Run all unit and integration tests.
-
-**Steps**: Same setup as Lint/Typecheck, then runs `npm run test -- --passWithNoTests`.
-
-**Environment variables** provided for services that validate config on import:
-
-- `OLLAMA_DATABASE_URL` (dummy PostgreSQL URL)
-- `OLLAMA_BASE_URL` (localhost:11434)
-- `IMAGE_DATABASE_URL` (dummy PostgreSQL URL)
-- `FILE_SERVICE_URL`, `CONNECTOR_SERVICE_URL`, `STABLE_DIFFUSION_URL`
-- `REDIS_URL`, `RABBITMQ_URL`, `JWT_SECRET`
-
-**Note**: Tests run without live databases. All database calls are mocked.
-
-### Job 4: Build
-
-**Purpose**: Verify that all services compile and produce valid production artifacts.
-
-**Depends on**: Lint, Typecheck, and Test all passing.
-
-**Steps**: Same setup, then runs `npm run build`.
-
-**Failure means**: Compilation errors that were not caught by typecheck (e.g., module resolution issues, missing build artifacts).
-
-### Shared Setup Pattern
-
-Every job repeats these prerequisites because GitHub Actions jobs run on separate runners:
-
-```bash
-# 1. Install deps
-npm ci --ignore-scripts
-
-# 2. Build shared packages (order matters)
-cd packages/shared-types && npx tsgo -p tsconfig.build.json
-cd ../shared-constants && npx tsgo -p tsconfig.build.json
-cd ../shared-utilities && npx tsgo -p tsconfig.build.json
-cd ../shared-rabbitmq && npx tsgo -p tsconfig.build.json
-cd ../shared-auth && npx tsgo -p tsconfig.build.json
-cd ../shared-entitlements && npx tsgo -p tsconfig.build.json
-
-# 3. Generate Prisma clients
-for svc in auth chat connector routing memory file ollama image; do
-  cd apps/claw-${svc}-service && npx prisma generate && cd ../..
-done
-```
-
----
-
-## Pre-Commit Hook
-
-**Tool**: Husky (`.husky/pre-commit`)
-
-The pre-commit hook runs 5 sequential steps. If any step fails, the commit is rejected.
-
-### Step 1: Prettier (via lint-staged)
-
-Formats all staged files according to project Prettier config. This step auto-fixes formatting and re-stages the files.
-
-### Step 2: ESLint
-
-```bash
-npm run lint
-```
-
-Runs ESLint across all workspaces. Zero errors required. Enforces the full rule set documented in `CLAUDE.md`.
-
-### Step 3: Typecheck
-
-```bash
-npm run typecheck
-```
-
-Runs `tsc --noEmit` across all workspaces with strict mode.
-
-### Step 4: Build
-
-```bash
-npm run build
-```
-
-Builds all workspaces to verify compilation succeeds. Catches import issues and build configuration problems.
-
-### Step 5: Test
-
-```bash
-npm run test
-```
-
-Runs the full test suite. All tests must pass.
-
-### Do NOT bypass the hook
-
-`--no-verify` (and any equivalent hook bypass) is **banned** — see
-[ADR-061](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-061-git-hook-policy-no-bypass.md). The pre-commit
-hook is scoped and fast (lint-staged + knowledge freshness + affected
-typecheck of only the staged workspaces), so there is no legitimate routine
-reason to skip it; a failure is a real problem in something you staged, which
-you fix rather than bypass. The single exception is a documented incident
-procedure with explicit human sign-off (`docs/exceptions/README.md`).
-
----
-
-## Quality Gates Summary
-
-| Gate          | Scope          | Tool       | Threshold | Blocks     |
-| ------------- | -------------- | ---------- | --------- | ---------- |
-| Formatting    | Staged files   | Prettier   | Auto-fix  | Commit     |
-| Linting       | All workspaces | ESLint 9   | 0 errors  | Commit, PR |
-| Type checking | All workspaces | TypeScript | 0 errors  | Commit, PR |
-| Build         | All workspaces | tsc / Next | 0 errors  | Commit, PR |
-| Tests         | All workspaces | Vitest     | All pass  | Commit, PR |
-
----
-
-## Build Process
-
-### Shared Packages (build order matters)
-
-```
-1. packages/shared-types        (enums, event payloads, auth types)
-2. packages/shared-constants    (exchange name, ports, API prefix)
-3. packages/shared-utilities    (cross-service functions)
-4. packages/shared-rabbitmq     (RabbitMQModule, StructuredLogger)
-5. packages/shared-auth         (AuthGuard, RolesGuard, decorators)
-6. packages/shared-entitlements (plan and feature gates)
-```
-
-Each package compiles TypeScript to JavaScript in its `dist/` folder. Downstream packages and services reference these via npm workspace resolution.
-
-### Backend Services
-
-Each NestJS service:
-
-1. Generates its Prisma client (if applicable)
-2. Compiles TypeScript via `tsc` using the service's `tsconfig.build.json`
-3. Output goes to `dist/`
-
-### Frontend
-
-Next.js builds via `next build` with Turbopack, producing an optimized production bundle in `.next/`.
-
----
-
-## Deployment Flow
-
-### Development
-
-1. Developer creates a feature branch from `develop`
-2. Pre-commit hook enforces quality on every commit
-3. PR opened against `develop` triggers CI pipeline
-4. All 4 jobs must pass for PR to be mergeable
-5. Code review required
-6. Merge to `develop`
-
-### Staging / Production
-
-1. `develop` is periodically merged to `main`
-2. CI runs on `main` push
-3. Docker images can be built from `main` for deployment
-4. Each service has its own Dockerfile for production builds
-
----
-
-## Release Management
-
-### Commit Convention
-
-All commits must follow Conventional Commits format, enforced by commitlint:
-
-```
-<type>(<scope>): <subject>
-```
-
-**Allowed types**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
-
-**Subject rules**: max 100 characters, no sentence-case/start-case/pascal-case/upper-case.
-
-**Examples**:
-
-```
-feat(chat): add file attachment support to messages
-fix(routing): handle timeout in Ollama router fallback
-docs: update API reference for connector endpoints
-refactor(auth): extract token rotation to utility
-```
-
-### Version Strategy
-
-ClawAI uses a monorepo with synchronized versioning. All services share the same version number. Version bumps are driven by the type of commits since the last release:
-
-- `fix` commits trigger a **patch** bump (1.0.x)
-- `feat` commits trigger a **minor** bump (1.x.0)
-- `BREAKING CHANGE` footer triggers a **major** bump (x.0.0)
-
----
-
-## Running CI Locally
-
-To replicate the CI pipeline locally before pushing:
-
-```bash
-# Run all checks in sequence (same as CI)
-npm run lint && npm run typecheck && npm run test && npm run build
-
-# Or run specific checks
-npm run lint                           # ESLint only
-npm run typecheck                      # TypeScript only
-npm run test                           # Tests only
-npm run build                          # Build only
-
-# Per-workspace
-npm run lint --workspace=apps/claw-auth-service
-npm run test --workspace=apps/claw-frontend
-```
-
----
-
-## Troubleshooting CI Failures
-
-### Lint Fails in CI but Passes Locally
-
-- Ensure shared packages are built (`cd packages/shared-types && npx tsc`, etc.)
-- Ensure Prisma clients are generated
-- Check that Node.js version matches (20.x)
-
-### Typecheck Fails
-
-- Often caused by missing Prisma client generation
-- Check for `import type` violations (ESLint enforces `consistent-type-imports`)
-
-### Test Fails in CI
-
-- Tests must not depend on running databases (all DB calls must be mocked)
-- Check that required environment variables are set in the CI env block
-- Use `--passWithNoTests` to avoid failure when a workspace has no tests
-
-### Build Fails After Lint/Typecheck Pass
-
-- Usually indicates module resolution issues (circular imports, missing re-exports)
-- Check that shared package build order is correct
+The canonical description of what GitHub Actions runs for a change, what each job
+proves, and how a red job stops a release. What the local hooks run before CI, by
+change type, is the gate matrix in
+[rules/23](https://github.com/ihabkhaled/ClawAI/blob/main/rules/23-git-commits-hooks-and-release-gates.md#gate-matrix-by-change-type).
+
+## Workflows
+
+| Workflow                                                                 | Trigger                                  | Role                                                      |
+| ------------------------------------------------------------------------ | ---------------------------------------- | --------------------------------------------------------- |
+| [`ci.yml`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/workflows/ci.yml)                               | every pull request; push to main/develop | The gate. `CI success` aggregates every job below.        |
+| [`ai-native-os.yml`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/workflows/ai-native-os.yml)           | called by `ci.yml` (`workflow_call`)     | Knowledge, docs, QA-evidence, tooling and rehearsal gates |
+| [`release.yml`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/workflows/release.yml)                     | `CI` completed successfully on main      | Version bump, tag, GitHub release, then deploy            |
+| [`deploy-production.yml`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/workflows/deploy-production.yml) | called by `release.yml`                  | Deploys the exact release commit                          |
+| [`lighthouse.yml`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/workflows/lighthouse.yml)               | frontend paths                           | Lighthouse CI budgets and accessibility                   |
+
+Node comes from [`.nvmrc`](https://github.com/ihabkhaled/ClawAI/blob/main/.nvmrc) in every workflow. Third-party actions are
+pinned to commit SHAs; downloaded tools (gitleaks, actionlint) are pinned to a
+version and a SHA-256.
+
+## How a red job blocks a release
+
+`release.yml` runs only when the `CI` workflow concluded `success` for a push to
+main. `CI success` fails whenever any job it aggregates failed or was cancelled, or
+when a job that applies to the change (build, merged coverage, changed-lines
+coverage, Runtime V2, image scan) did not succeed. `ai-native-os` is called from
+`ci.yml`, so its jobs are part of that conclusion too. Nothing reaches
+production without every gate below green.
+
+## `ci.yml` jobs
+
+| Job                                       | Runs when                       | Proves                                                                                                                          |
+| ----------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `changes`                                 | always                          | Which workspaces the diff affects (`tools/affected/index.mjs ci-matrix`); deploy paths; changed production Dockerfiles          |
+| `setup`                                   | any workspace affected          | One `npm ci` (cached by OS + Node + lockfile hash), shared packages built in dependency order, every Prisma client generated    |
+| `static`                                  | per affected workspace          | ESLint: no error, no warning above `tools/lint/warnings-baseline.json`; typecheck                                               |
+| `test`                                    | per affected workspace (shards) | The suite passes with `--coverage`; a whole suite meets its coverage floor                                                      |
+| `coverage-merge`                          | a sharded workspace was tested  | Merged shard coverage meets the workspace floor (no single shard sees the whole suite)                                          |
+| `changed-lines-coverage`                  | pull requests                   | Lines the PR adds or changes in workspace source meet `changedLines` on their own                                               |
+| `runtime-v2-coverage`, `runtime-v2-redis` | chat-service affected           | Runtime V2 security coverage and the Redis Lua authority                                                                        |
+| `build`                                   | after static + test pass        | Each affected workspace builds                                                                                                  |
+| `policy`                                  | always                          | Formatting ratchet; coverage thresholds and lint baseline never went down; production `npm audit`; actionlint (with shellcheck) |
+| `secrets`                                 | always                          | gitleaks over every commit the push or PR adds, with `.gitleaks.toml`                                                           |
+| `codeql`                                  | always                          | CodeQL default suite for javascript-typescript; any finding not in `tools/security/codeql-accepted.json` fails                  |
+| `image-scan`                              | a production Dockerfile changed | The image builds; Trivy finds no fixable HIGH/CRITICAL vulnerability and no HIGH/CRITICAL Dockerfile misconfiguration           |
+| `submodule-integrity`                     | always                          | The coding-agent submodule pointer exists upstream                                                                              |
+| `ai-native-os`                            | always                          | See below                                                                                                                       |
+| `CI success`                              | always                          | The aggregate above                                                                                                             |
+
+Matrix jobs do not install or build anything themselves: the local
+[`prepare`](https://github.com/ihabkhaled/ClawAI/blob/main/.github/actions/prepare/action.yml) action restores
+`node_modules` from the setup job's cache (falling back to `npm ci` on a miss) and
+downloads the `build-outputs` artifact (`packages/*/dist`, `apps/*/src/generated`).
+The ESLint cache and the TypeScript build info persist per workspace.
+
+A root-invariant change (lockfile, root config, CI, tooling) or an unavailable
+comparison base selects every workspace.
+
+## `ai-native-os.yml` jobs
+
+| Job                   | Proves                                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `knowledge-freshness` | `.ai/**`, workspace `AGENTS.md` and the inventory snapshot match the tree                                                 |
+| `knowledge-integrity` | `knowledge:verify` (links, docs checks, no hook bypass, contradictions, no empty suite) + coverage of the knowledge index |
+| `qa-evidence`         | every feat/fix/perf product commit has a valid `docs/qa-evidence/` record (rules/60)                                      |
+| `tooling-tests`       | `npm run knowledge:test:fast` — every tooling test except the deploy rehearsal                                            |
+| `deploy-rehearsal`    | only when deploy paths changed: the end-to-end deploy rehearsal (`knowledge:test:rehearsal`)                              |
+| `architecture-rules`  | the architecture ESLint plugin's rule tests                                                                               |
+
+Deploy paths: `scripts/deploy*`, `tools/release/**`, `tools/__tests__/deploy-prod*`,
+`docker/**`, `.github/workflows/deploy-production.yml`.
+
+## Coverage in CI
+
+Every suite runs with `--coverage` and the floor printed by
+`node tools/coverage/thresholds.mjs flags <workspace>`. The floor is the
+workspace's declared vitest threshold once the suite meets it, otherwise the
+measured coverage that only rises. Policy and the dated path to 92 %:
+[rules/22](https://github.com/ihabkhaled/ClawAI/blob/main/rules/22-testing-and-coverage.md) rule 2.
+
+## Fixing a red job
+
+| Red job                   | Usual cause → fix                                                                                                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `static` (lint)           | A new warning above the baseline in a file you changed: fix it (lint-staged would have caught it locally)                                                                       |
+| `test` / `coverage-merge` | Coverage under the floor: add tests; never lower the floor or the threshold                                                                                                     |
+| `changed-lines-coverage`  | The listed changed lines are not executed by any test: cover them                                                                                                               |
+| `policy`                  | `npm run format:check`; a lowered threshold/floor/baseline; an unreviewed advisory (`tools/security/audit-allowlist.json` needs a reviewed, dated entry); an actionlint finding |
+| `secrets`                 | A leaked secret: rotate it first, then remove it; a false positive needs a reviewed `.gitleaks.toml` entry                                                                      |
+| `codeql`                  | Fix the finding; a reviewed false positive is dismissed in GitHub and listed in `tools/security/codeql-accepted.json`                                                           |
+| `knowledge-freshness`     | `npm run knowledge:build && npm run audit`, commit the result                                                                                                                   |
+| `knowledge-integrity`     | The listed stale reference, hand-written count, copied section, missing `Docs:` trailer or contradiction — fix the doc ([rules/63](https://github.com/ihabkhaled/ClawAI/blob/main/rules/63-docs-move-with-code.md))      |
+
+## Adding a new workspace
+
+`tools/affected` discovers workspaces from the root `package.json`, so a new
+workspace joins every matrix automatically. Give it a vitest config with
+`coverage.thresholds`, then run `node tools/coverage/thresholds.mjs sync` (records
+the declared values) and, after `npm run coverage:measure -- <name>`,
+`npm run coverage:raise-floors`.
+A workspace with source and no spec fails `knowledge:verify`.

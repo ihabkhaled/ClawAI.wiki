@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/05-frontend/state-management-guide.md`
+> **Canonical source:** [`docs/05-frontend/state-management-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/state-management-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # State Management Guide
 
@@ -298,4 +298,3 @@ Page Component <-- receives all data via controller hook return value
     v
 Child Components <-- receive data via props only
 ```
-

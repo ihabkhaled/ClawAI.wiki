@@ -1,4 +1,4 @@
-> **Wiki source:** `docs/03-architecture/authentication-flow.md` on `main`. Generated for the repository Wiki; source links point back to the code repository.
+> **Canonical source:** [`docs/03-architecture/authentication-flow.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/authentication-flow.md) — this page is rendered from it on every publish; edit the source.
 
 # Authentication Flow
 
@@ -226,4 +226,3 @@ Every authentication event is published to RabbitMQ and consumed by the audit se
 | `user.logout` | Logout or session revocation | userId, sessionId, reason |
 
 Failed login attempts are logged but not published as events (to prevent event flooding during brute-force attacks).
-

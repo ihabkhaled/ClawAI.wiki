@@ -1,4 +1,4 @@
-> **Source:** `qa/routing-regression/README.md`
+> **Canonical source:** [`qa/routing-regression/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/qa/routing-regression/README.md) — this page is rendered from it on every publish; edit the source.
 
 # Routing Regression Suite — Phase 10 of the Semantic Router Flagship
 

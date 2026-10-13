@@ -1,6 +1,8 @@
-> **Wiki source:** [`ihabkhaled/ClawAI/context/architecture-map.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/architecture-map.md) on the current `main` branch.
+> **Canonical source:** [`context/architecture-map.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/architecture-map.md) — this page is rendered from it on every publish; edit the source.
 
 # Architecture Map (CANONICAL)
+
+Review when the service topology, data ownership boundary, or gateway routing changes. Last verified: 2026-10-05.
 
 > Authority level 3 — below `CLAUDE.md` and `rules/00-non-negotiable-rules.md`,
 > above everything else structural. This is the single source of truth for the
@@ -11,13 +13,16 @@
 
 ## What ClawAI is
 
-A **local-first AI orchestration platform**. It routes chat, image, file, and
+Product: **"Every AI, one workspace"** — positioning is canonical in
+[`docs/01-executive-context/product-vision.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/01-executive-context/product-vision.md)
+([ADR-126](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-126-every-ai-one-workspace-positioning.md)).
+Architecturally, a **local-first AI orchestration platform**. It routes chat, image, file, and
 research work across cloud AI providers and local runtimes (Ollama, llama.cpp,
 ComfyUI, Stable Diffusion), with memory, context packs, workspace connectors,
 and a desktop agent — all behind one authenticated gateway.
 
-It is an **npm-workspace monorepo**: **20 NestJS microservices + 1 Next.js
-frontend + 6 shared packages** = 27 workspaces (25 with a `package.json` under
+It is an **npm-workspace monorepo**: **<!-- count:services -->20<!-- /count --> NestJS microservices + 1 Next.js
+frontend + <!-- count:sharedPackages -->6<!-- /count --> shared packages** = <!-- count:workspaces -->27<!-- /count --> workspaces (each with a `package.json` under
 `apps/`/`packages/`; the frontend counts as an app). See
 [workspace-map.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/workspace-map.md).
 
@@ -62,32 +67,34 @@ and — for local AI — **Ollama**, **ComfyUI**, **Stable Diffusion** runtimes 
 
 ## Services and ports (ground truth: `.ai/manifests/ports.json`)
 
-16 services have a `*_SERVICE_PORT` constant in `@claw/shared-constants`. **Two
+18 of the services have a `*_SERVICE_PORT` constant in `@claw/shared-constants`. **Two
 services (`client-logs` 4010, `server-logs` 4011) have NO port constant — their
 port is env-only** (`CLIENT_LOGS_PORT` / `SERVER_LOGS_PORT`). This gap is called
 out by the inventory audit (`portCoverageGaps`) and detailed in
 [port-and-service-map.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/port-and-service-map.md).
 
-| Service         | Port            | DB                             |
-| --------------- | --------------- | ------------------------------ |
-| auth            | 4001            | PostgreSQL                     |
-| chat            | 4002            | PostgreSQL                     |
-| connector       | 4003            | PostgreSQL                     |
-| routing         | 4004            | PostgreSQL                     |
-| memory          | 4005            | PostgreSQL                     |
-| file            | 4006            | PostgreSQL                     |
-| audit           | 4007            | MongoDB                        |
-| ollama          | 4008            | PostgreSQL                     |
-| health          | 4009            | none                           |
-| client-logs     | 4010 (env-only) | MongoDB                        |
-| server-logs     | 4011 (env-only) | MongoDB                        |
-| image           | 4012            | PostgreSQL                     |
-| file-generation | 4013            | PostgreSQL                     |
-| workspace       | 4014            | PostgreSQL                     |
-| agent           | 4015            | PostgreSQL                     |
-| research        | 4016            | PostgreSQL                     |
-| llamacpp        | 4017            | PostgreSQL (Debian base image) |
-| payment         | 4018            | PostgreSQL                     |
+| Service           | Port            | DB                                    |
+| ----------------- | --------------- | ------------------------------------- |
+| auth              | 4001            | PostgreSQL                            |
+| chat              | 4002            | PostgreSQL                            |
+| connector         | 4003            | PostgreSQL                            |
+| routing           | 4004            | PostgreSQL                            |
+| memory            | 4005            | PostgreSQL                            |
+| file              | 4006            | PostgreSQL                            |
+| audit             | 4007            | MongoDB                               |
+| ollama            | 4008            | PostgreSQL                            |
+| health            | 4009            | none                                  |
+| client-logs       | 4010 (env-only) | MongoDB                               |
+| server-logs       | 4011 (env-only) | MongoDB                               |
+| image             | 4012            | PostgreSQL                            |
+| file-generation   | 4013            | PostgreSQL                            |
+| workspace         | 4014            | PostgreSQL                            |
+| agent             | 4015            | PostgreSQL                            |
+| research          | 4016            | PostgreSQL                            |
+| llamacpp          | 4017            | PostgreSQL (Debian base image)        |
+| payment           | 4018            | PostgreSQL                            |
+| threads           | 4019            | PostgreSQL (`claw_threads`)           |
+| thread-generation | 4020            | PostgreSQL (`claw_thread_generation`) |
 
 Most PostgreSQL services use **Prisma 7.8**; the three Mongo services (audit,
 client-logs, server-logs) use **Mongoose**. `health` has no database.
@@ -102,6 +109,8 @@ client-logs, server-logs) use **Mongoose**. `health` has no database.
    `/api/v1/memories` → memory:4005, `/api/v1/agent` → agent:4015, and
    `/api/v1/payments` or `/api/v1/billing` → payment:4018. Internal payment
    contracts are deliberately absent from nginx.
+   `/api/v1/thread-publications` -> threads:4019; the legacy
+   `/api/v1/threads` alias remains routed to chat:4002.
    nginx also **blanks** `CF-IPCountry`, `CF-Connecting-IP` and `True-Client-IP`
    on every proxied request. ClawAI is not behind a CDN, so those headers reach
    the origin only if a client sent them. `X-Real-IP` is the one address a
@@ -199,7 +208,7 @@ gates). Internal dependency edges are in
 
 ## Toolchain (pointer)
 
-Build is **tsgo + tsc-alias** (not `tsc`/`nest build`); tests are **vitest**
+Build is **TypeScript 7 (`run-ts7.mjs`) + tsc-alias** (not `nest build`); tests are **vitest**
 (every workspace) / **playwright** (E2E); docker is orchestrated
 by **`scripts/claw.sh`**. Exact commands are canonical in
 [stack-and-toolchain.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/stack-and-toolchain.md).
@@ -217,3 +226,16 @@ by **`scripts/claw.sh`**. Exact commands are canonical in
 | Package dependency edges           | `.ai/manifests/workspace-dependency-graph.json`          |
 | Permissions (38)                   | `.ai/manifests/permissions.json`                         |
 | Env vars (335)                     | `.ai/manifests/environment-variables.json`               |
+
+# Runtime provider definitions (ADR-157)
+
+Connector-service owns custom OpenAI-compatible provider definitions, seeded
+built-in provider status, and connector credentials. Built-in identities and
+adapter settings are protected; compatible presets still resolve through the
+ADR-117 registry, and bespoke providers keep their existing adapters. It
+resolves a definition for runtime adapter settings,
+publishes provider identity with synced models, and exposes config over its
+existing internal API. Routing keeps dynamic provider keys in
+`ModelDeployment.runtimeProviderKey`; services communicate over existing HTTP
+boundaries and do not read each other's databases. Existing connectors are
+linked to their built-in definitions without rewriting connector or model data.

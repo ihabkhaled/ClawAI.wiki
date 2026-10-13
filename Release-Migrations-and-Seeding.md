@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/08-runtime-devops/release-migrations-and-seeding.md`
+> **Canonical source:** [`docs/08-runtime-devops/release-migrations-and-seeding.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/release-migrations-and-seeding.md) — this page is rendered from it on every publish; edit the source.
 
 # Release Migrations and Seeding
 
@@ -100,4 +100,3 @@ Distinguish the cases — they have different answers:
 append-oriented; corrections are compensating transactions, not rewrites. A
 refund is a new row, not an edited one — otherwise the ledger stops matching the
 money that actually moved.
-

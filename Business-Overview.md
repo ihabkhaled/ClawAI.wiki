@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/01-executive-context/business-overview.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/01-executive-context/business-overview.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/01-executive-context/business-overview.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/01-executive-context/business-overview.md) — this page is rendered from it on every publish; edit the source.
 
 # Business Overview
 

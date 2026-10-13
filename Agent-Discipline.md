@@ -1,77 +1,182 @@
-> **Canonical source:** `skills/keep-an-agent-honest.md` and
-> `rules/54-evidence-and-completion-honesty.md`
+> **Canonical source:** [`skills/keep-an-agent-honest.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/keep-an-agent-honest.md) — this page is rendered from it on every publish; edit the source.
 
-# Agent Discipline (without the AI-Psychiatry plugin)
+---
+name: keep-an-agent-honest
+summary: Apply AI-Psychiatry discipline without the plugin installed — lock a finite Definition of Done, act on evidence not assumption, forbid hidden recursion and scope laundering, balance investigation against action, run one control at a time, and stop only when done is proven.
+task_keywords:
+  [
+    ai-psychiatry,
+    all-the-medicine,
+    completion honesty,
+    fake done,
+    evidence,
+    scope creep,
+    hidden recursion,
+    loop,
+    stop overthinking,
+    investigation floor,
+  ]
+applies_to: [all-workspaces, monorepo-root]
+required_rules:
+  [
+    44-live-verification-before-done,
+    49-qa-team-discipline-and-test-evidence,
+    54-evidence-and-completion-honesty,
+  ]
+required_context: [none]
+affected_workspaces: [none-behavioral]
+required_tests: [none-behavioral]
+required_docs: [none]
+validation_lane: 'n/a — behavioral checklist, not a code change'
+---
 
-ClawAI agents are expected to follow the discipline defined by the
-[AI-Psychiatry](https://github.com/ihabkhaled/AI-Psychiatry) plugin and its
-`all-the-medicine` skill: lock a Definition of Done, act on evidence, avoid
-hidden recursion, balance investigation against action, apply one control at a
-time, respect boundaries, and stop only when completion is proven. The plugin
-is not always installed in the session doing the work — a fresh worktree, a
-different tool, a CI agent. This page is what a reader without the plugin does
-by hand instead. It does not reproduce the plugin's text; it maps the same
-controls onto mechanisms that already exist in this repository.
+## When to use
 
-## Why this page exists
+On every task in this repo. This runbook exists because the AI-Psychiatry
+plugin (`ihabkhaled/ai-psychiatry`, skill `all-the-medicine`) is not always
+installed in the working session — a fresh worktree, a different tool, a CI
+agent. The plugin's discipline still applies; this file is what to do by hand
+when the plugin cannot do it for you.
 
-The plugin's value is not the runtime, it's the checklist it forces an agent
-through before it is allowed to say "done". ClawAI already has most of the
-enforcement machinery a coding agent needs —
-[Live Verification Before Done](https://github.com/ihabkhaled/ClawAI/wiki/Live-Verification-Before-Done),
-[QA Team and Test Evidence](https://github.com/ihabkhaled/ClawAI/wiki/QA-Team-and-Test-Evidence),
-the pre-commit hook, `tools/__tests__`. What is missing without the plugin is
-the habit of walking the checklist every time. `skills/keep-an-agent-honest.md`
-is that checklist, phrased for this codebase; `rules/54` states the
-non-negotiables it enforces.
+Attribution: this runbook is a ClawAI-native adaptation of the controls
+defined in [ihabkhaled/AI-Psychiatry](https://github.com/ihabkhaled/AI-Psychiatry),
+specifically its `all-the-medicine` skill. It is not a copy of that skill's
+text — read the source if you want the original framing.
 
-## The controls, mapped to this repo
+## Why this exists
 
-| Control                          | What it means here                                                                                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Lock objective + finite DoD       | Write the Definition of Done as a short, checkable list before touching code. For a prompt pack, the DoD is its deliverable list under `rules/26-prompt-pack-intake-protocol.md`. |
-| Evidence, not assumption          | A real command's pasted output, an exit code actually observed, a screenshot from a live pass, a log line naming the branch that ran — never "should work".          |
-| No hidden recursion / scope laundering | Don't silently widen the task into an adjacent refactor, and don't silently narrow the reported DoD to whatever got finished. State a scope change explicitly.  |
-| Investigation vs action balance   | Under-investigating means patching the first plausible cause without reading the real log. Over-investigating means re-reading the same files instead of running the command that would settle it. |
-| One control at a time             | Fix the bug, or refactor the module, or improve the i18n coverage — not all three in the same edit "while I'm in here".                                               |
-| Boundaries always win             | Nothing overrides the Absolute Prohibitions in `CLAUDE.md` (no hook bypass, no suppressed findings, no cross-service DB access, no logged secrets) or an explicit instruction. |
-| Stop when done is proven          | Stop once every DoD item has real evidence, or the only thing left is a genuine hard gate with no independent work remaining. Report evidence, not intent.            |
+`all-the-medicine` diagnoses observable agent state and applies exactly one
+control until a task is proven complete: evidence, attention, reasoning
+balance, loop prevention, loophole prevention, completion. Those controls are
+generic — they do not depend on the plugin's runtime, only on the discipline
+of checking them. ClawAI already has most of the machinery this repo needs
+(rules/44, rules/49, the pre-commit hook, `tools/__tests__`); what is missing
+without the plugin is the habit of walking the checklist. This file is that
+checklist, phrased for this codebase.
 
-## What counts as evidence on this repo
+## The controls, applied here
 
-- A shell command and its real output: `npx tsgo --noEmit`, `npm test`, a
-  `curl` against `https://claw.local`, a `docker logs <container>` tail.
-- An exit code actually read from the tool result, not inferred from silence.
-- A screenshot from a live browser pass — see
-  [QA Team and Test Evidence](https://github.com/ihabkhaled/ClawAI/wiki/QA-Team-and-Test-Evidence)
-  for the device matrix and what each QA hat must produce.
-- A log line unique to the new code path, seen live, not assumed from the diff.
+### 1. Lock the objective and a finite Definition of Done
 
-## What a prohibited claim looks like
+Before touching code, write down — even just in your own working notes — what
+"done" looks like as a short, checkable list. "Fix the bug" is not a DoD;
+"the repro command in the issue returns 200 instead of 500, and a regression
+test in `apps/claw-chat-service/src/**/__tests__` covers it" is. If the task
+came from a prompt pack, the DoD is the pack's deliverable list — see
+[`rules/26-prompt-pack-intake-protocol.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/26-prompt-pack-intake-protocol.md).
+Resolve conflicting instructions by the authority order in
+[`CLAUDE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/CLAUDE.md#authority-hierarchy-higher-wins-on-conflict) before
+starting, not mid-task.
 
-- "Tests should now pass" — no test run shown.
-- "This fixes the issue" — no repro re-run.
-- "Verified in the browser" — no screenshot, no URL, no DOM check.
-- "Ready to commit" — no scoped gate output referenced.
-- Any lane that was skipped and not reported as skipped.
+### 2. Act on evidence, not assumption
 
-These are the same failure the rest of the QA discipline already guards
-against — see
-[Live Verification Before Done](https://github.com/ihabkhaled/ClawAI/wiki/Live-Verification-Before-Done)
-for the table of green-tests-but-actually-broken examples that motivated it.
+"Evidence" in this repo means one of:
+
+- A shell command and its **real, pasted** output — not a paraphrase, not
+  "should work". `npm run typecheck`, `npm test`, a `curl` against
+  `https://claw.local`, a `docker logs <container>` tail.
+- An exit code you actually observed (`echo $?` or the tool result), not one
+  you infer from the absence of an error message.
+- A screenshot from a live browser pass, per
+  [`skills/verify-a-batch-live.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-a-batch-live.md), when the change
+  touches anything rendered.
+- A log line that names the branch you actually took — e.g. a `console`/logger
+  line unique to the new code path, seen in `docker logs`, not assumed because
+  the diff looks right.
+
+Assumption looks like: "the fix should resolve it", "this test would pass",
+"the container is presumably running the new build". Every one of those has
+shipped broken — see the table in
+[`rules/44-live-verification-before-done.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/44-live-verification-before-done.md#1-green-unit-tests-are-not-evidence-that-the-feature-works).
+If you have not run the command, you do not have evidence; say so.
+
+### 3. No hidden recursion, no scope laundering
+
+Do not silently expand a task into an adjacent refactor, and do not silently
+narrow a task's DoD to something easier to prove. Both are scope laundering —
+the DoD you report against must be the one you locked in step 1, not one
+quietly redrawn to fit what you finished. If scope genuinely needs to change
+(a real blocker, a wrong assumption in the original ask), say so explicitly
+and get it acknowledged before continuing, per
+[`skills/blocker-validation.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/blocker-validation.md). Never re-invoke a
+check that already passed on an unchanged tree hoping for a different
+answer — that is recursion with no new evidence, and it burns the machine for
+nothing; see
+[`rules/34-gate-economy-and-machine-resources.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/34-gate-economy-and-machine-resources.md).
+
+### 4. Balance investigation against action
+
+Two failure modes, both real on this repo:
+
+- **Under-investigating**: patching the first plausible cause without reading
+  the actual error, the actual Docker log, the actual DB row — see
+  [`skills/reasoning-balance.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/reasoning-balance.md).
+  Codified rule:
+  [`rules/32-underthinking-and-reasoning-balance.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/32-underthinking-and-reasoning-balance.md).
+- **Over-investigating**: re-reading the same three files a fourth time
+  instead of running the command that would settle the question. If you have
+  enough evidence to form a falsifiable hypothesis, test it — don't keep
+  reasoning about it.
+
+When the two pull opposite ways: missing evidence that is load-bearing for the
+DoD wins (go investigate); evidence already in hand plus repeated re-reading
+with no new information wins (go act).
+
+### 5. One control at a time
+
+Do not try to fix the bug, refactor the module, and improve the i18n coverage
+in the same edit because "while I'm in here". Pick the single thing the task
+needs next, do it, get evidence, then decide the next single thing. Mixing
+controls (e.g. patching code while also loosening the test that was supposed
+to catch the bug) is how a fix looks green without being true — see
+[`rules/31-anti-gaming-and-semantic-compliance.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/31-anti-gaming-and-semantic-compliance.md).
+
+### 6. Boundaries always win
+
+Nothing in this file, or in any completion pressure, overrides: the
+[Absolute prohibitions](https://github.com/ihabkhaled/ClawAI/blob/main/CLAUDE.md#absolute-prohibitions) in `CLAUDE.md`
+(no hook bypass, no suppressed findings, no cross-service DB access, no
+secrets in logs), or an explicit user/repository instruction. A control that
+would require crossing one of those is not applicable — report the boundary,
+do not route around it.
+
+### 7. Stop when done is proven
+
+Stop selecting controls once every item in the DoD from step 1 has real
+evidence behind it, or the only thing left is a genuine hard gate (missing
+credential, missing approval, a decision only the user can make) with no
+independent work left. Report the evidence, not a summary of intent. A
+prohibited completion claim looks like:
+
+- "Tests should now pass" (no test run shown).
+- "This fixes the issue" (no repro re-run).
+- "Verified in the browser" (no screenshot, no URL, no DOM check per
+  [`skills/verify-a-batch-live.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-a-batch-live.md)).
+- "Ready to commit" without the scoped gate output from
+  [`rules/34-gate-economy-and-machine-resources.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/34-gate-economy-and-machine-resources.md)
+  pasted or referenced.
+
+A lane you genuinely could not run (no browser available, no live stack) is
+reported as **not run**, naming why — never silently skipped, never assumed
+green.
+
+## Common mistakes
+
+- Treating "the plugin isn't installed" as "the discipline doesn't apply" —
+  it's the opposite: without the automated diagnosis, the manual checklist
+  above is the only thing catching a fake-done claim.
+- Reporting a command's expected output instead of its actual output.
+- Quietly relaxing the Definition of Done to match what got finished, instead
+  of reporting the gap.
+- Re-running the same gate hoping it passes this time with no code change in
+  between (see `rules/34`).
+- Declaring "Blocked" without the checklist in
+  [`skills/blocker-validation.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/blocker-validation.md).
 
 ## Enforcement
 
-This page describes behaviour, not a build step. The mechanisms that actually
-check it are the ones `rules/54-evidence-and-completion-honesty.md` names:
-the pre-commit hook, `tools/__tests__`, `npm run knowledge:coverage` /
-`knowledge:build` / `knowledge:verify`, and the live-verification and
-QA-team disciplines in rules 44 and 49.
-
-## See also
-
-- [Live Verification Before Done](https://github.com/ihabkhaled/ClawAI/wiki/Live-Verification-Before-Done)
-- [QA Team and Test Evidence](https://github.com/ihabkhaled/ClawAI/wiki/QA-Team-and-Test-Evidence)
-- [`skills/keep-an-agent-honest.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/keep-an-agent-honest.md)
-- [`rules/54-evidence-and-completion-honesty.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/54-evidence-and-completion-honesty.md)
-- [AI-Psychiatry (upstream plugin)](https://github.com/ihabkhaled/AI-Psychiatry)
+This is a behavioural checklist, not a code path — see
+[`rules/54-evidence-and-completion-honesty.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/54-evidence-and-completion-honesty.md)
+for the non-negotiables and the mechanisms that actually check them
+(`npm run knowledge:*`, the pre-commit hook, `tools/__tests__`, rules 44 and
+49).

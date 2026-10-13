@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/09-testing/frontend-testing-guide.md`
+> **Canonical source:** [`docs/09-testing/frontend-testing-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/09-testing/frontend-testing-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # Frontend Testing Guide
 
@@ -425,4 +425,3 @@ cd apps/claw-frontend && npx vitest --ui
 ### Known Issues
 
 - Frontend tests may fail on the host with Node.js v24+ due to rollup native binary issues. Run inside Docker or use the vitest process cache.
-

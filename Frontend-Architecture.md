@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/FRONTEND_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FRONTEND_ARCHITECTURE.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/FRONTEND_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FRONTEND_ARCHITECTURE.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Frontend Architecture & UX Audit
 

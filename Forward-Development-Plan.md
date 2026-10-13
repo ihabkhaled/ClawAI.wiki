@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/FORWARD_DEVELOPMENT_PLAN.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FORWARD_DEVELOPMENT_PLAN.md) on the current `main` branch.
+> **Canonical source:** [`docs/FORWARD_DEVELOPMENT_PLAN.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FORWARD_DEVELOPMENT_PLAN.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Forward Development Plan
 
@@ -159,7 +159,7 @@ Every gap from the audit, converted to implementable work with priority, effort,
 - [ ] Memory influence indicator visible
 - [ ] File attribution indicator visible
 - [ ] Onboarding wizard functional
-- [ ] All 12 services healthy
+- [ ] All services healthy
 - [ ] 0 lint errors, 0 typecheck errors
 - [ ] 350+ unit tests passing
 

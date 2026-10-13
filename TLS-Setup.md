@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/08-runtime-devops/tls-setup.md`
+> **Canonical source:** [`docs/08-runtime-devops/tls-setup.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/tls-setup.md) — this page is rendered from it on every publish; edit the source.
 
 # TLS / SSL Setup
 
@@ -315,4 +315,3 @@ builds were discontinued and the challenge flow writes to a Linux path. A
 `--prod` install on a public domain prints the exact command to run on the
 Linux host instead, and records `LETSENCRYPT_EMAIL` in `.env` so that run needs
 no extra input.
-

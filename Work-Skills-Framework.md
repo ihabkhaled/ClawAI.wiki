@@ -1,4 +1,4 @@
-> **Canonical source:** `work/skills/README.md`
+> **Canonical source:** [`work/skills/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/work/skills/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Skills Framework
 
@@ -117,4 +117,3 @@ See `GOVERNANCE.md` for the full process.
 2. Read `GOVERNANCE.md` to understand how to change things
 3. Skim `KPIS.md` to see how the system proves it's working
 4. Use `checklists/*.md` for common moments (pre-commit, pre-PR, pre-release)
-

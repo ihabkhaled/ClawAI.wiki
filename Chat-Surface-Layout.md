@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/05-frontend/chat-surface-layout.md`
+> **Canonical source:** [`docs/05-frontend/chat-surface-layout.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/chat-surface-layout.md) — this page is rendered from it on every publish; edit the source.
 
 # Chat surface layout — the implementation contract
 
@@ -13,16 +13,17 @@
 Percentage and `flex-1` heights only work if every ancestor has a definite one.
 The chain, top to bottom, is:
 
-| Element                                     | File                                       | What it contributes                                                                               |
-| ------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `div.h-dvh`                                 | `components/layout/portal-shell.tsx`       | The definite height everything else divides up. `dvh`, not `vh`, so a mobile keyboard shrinks it. |
-| `div.flex-1.flex-col`                       | same                                       | The content column beside the sidebar. Carries the bottom-nav margin on phones.                   |
-| `main.flex-1.overflow-y-auto`               | same                                       | Definite height from flex. Its padding is what insets the chat page.                              |
-| `div.flex.h-full.min-h-0.flex-col`          | `components/chat/chat-thread-shell.tsx`    | The chat page column.                                                                             |
-| header `shrink-0` · body row `flex-1 min-h-0` | same                                     | The split. Only the body row grows.                                                               |
-| `div.chat-thread-row` (flex row)            | same                                       | Reading column + action rail. The rail is `self-start`, so it never stretches.                    |
-| `div.min-h-0.flex-1.overflow-hidden`        | same                                       | The transcript frame.                                                                             |
-| `Virtuoso style={{height:'100%'}}`          | `components/chat/virtualized-messages.tsx` | The scroller.                                                                                     |
+| Element                                                                | File                                       | What it contributes                                                                               |
+| ---------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `div.h-dvh`                                                            | `components/layout/portal-shell.tsx`       | The definite height everything else divides up. `dvh`, not `vh`, so a mobile keyboard shrinks it. |
+| `div.flex-1.flex-col`                                                  | same                                       | The content column beside the sidebar. Carries the bottom-nav margin on phones.                   |
+| `main.flex-1.overflow-y-auto`                                          | same                                       | Definite height from flex. Its padding is what insets the chat page.                              |
+| `div.flex.h-full.min-h-0.flex-col`                                     | `components/chat/chat-thread-shell.tsx`    | The chat page column.                                                                             |
+| header `shrink-0` · body row `flex-1 min-h-0`                          | same                                       | The split. Only the body row grows.                                                               |
+| `div.chat-thread-row` (flex row)                                       | same                                       | Reading column + action rail. The rail is `self-start`, so it never stretches.                    |
+| `div.min-h-0.flex-1.overflow-hidden`                                   | same                                       | The transcript frame.                                                                             |
+| `Virtuoso style={{height:'100%'}}`                                     | `components/chat/virtualized-messages.tsx` | The scroller.                                                                                     |
+| `Virtuoso style={{height: min(rows x 36px, 320px, available - 7rem)}}` | `components/chat/model-picker-list.tsx`    | The model picker list; windows ~900 models to ~36 DOM rows (ADR-158).                             |
 
 Break any `min-h-0` in that chain and the symptom is always the same: the
 transcript refuses to shrink below its content and pushes the composer off the
@@ -75,9 +76,129 @@ reads as "there is more this way". It costs no height, has an RTL counterpart,
 and uses `mask-image` rather than a gradient overlay because an overlay would
 need the card's own background colour and that changes with the theme.
 
+### Attachment chips (multimodal batch 10b)
+
+`ComposerAttachmentChips` sits above the textarea and shows ONE chip per
+attachment: **Uploading → Uploaded → Processing → Ready**, or **Failed** /
+**Not supported**. Every chip spells its state out in words next to a distinct
+glyph (colour only repeats it), a failure shows its reason as visible text
+(`"The file could not be processed: <backend detail>"`), Processing says
+sending is still allowed, and the strip is `aria-live="polite"`.
+
+- `useComposerAttachments` now keeps a per-file ledger
+  (`useComposerUploadEntries`: `uploads` + `dismissUpload`) instead of only a
+  pending count. A failed / unsupported (HTTP 415, or refused by
+  `uploadFileSchema`) upload stays as a chip until dismissed.
+- Selected files take their state from `useFiles()` — the SAME query the
+  paperclip picker mounts, polling only while a file is PENDING/PROCESSING.
+  No second poller. An id not on the first page reads **Uploaded**, nothing more.
+- **Sending while Processing is allowed and must stay allowed.** chat-service
+  waits (bounded) or tells the model the file is still processing; blocking the
+  send here would recreate the voice-note race. The chip only reports it.
+- Pure join + copy: `utilities/composer-attachment.utility.ts`. The strip wraps
+  (never scrolls) so a reason is readable at 360px; chips use logical padding
+  (`ps-`/`pe-`) for RTL.
+- Only the main chat composer renders the strip today; labs and Compare still
+  show the count badge + progress bar.
+
 The decorative globe beside the research select is hidden below `sm`. It is
 `aria-hidden` and the select next to it says "No research" in words; it was
 worth 20px of a 375px row.
+
+### Attachments: the tray and the panel drop zone (2026-09-25)
+
+Selected files used to be a number on the paperclip. `ComposerAttachmentTray`
+now sits above the textarea on every attachment surface: an image as a
+thumbnail, a voice or video note as a player (nothing downloads until Play),
+anything else as its type icon, name and size, and one dashed tile per upload
+still in flight with its percentage. Each tile has a remove (x) on the
+inline-end corner, so RTL needs no twin. The tray wraps; it never scrolls
+sideways, so every remove button stays reachable on a phone.
+
+A file can be dropped anywhere on the reading column — the transcript as well
+as the composer. The column is `ChatPanelDropzone`; the composer registers its
+ingest function in `useComposerDropTargetStore` while mounted and keeps only
+paste for itself. Compare and the labs wrap the whole page, in-thread Compare
+the dialog body. One upload path (`useComposerAttachments`), capped at
+`MAX_ATTACHMENTS_PER_MESSAGE` = the server's 10.
+
+Sending needs words **or** files (`hasSendableInput`). An attachment-only send
+is stored with empty text and renders as its attachments alone; chat-service
+tells the model to respond to the attachment (rule 42).
+
+### A short viewport: a phone in landscape (2026-09-25)
+
+The live device matrix failed at 740×360. The height chain there was:
+
+| Element                                                                      | Height  |
+| ---------------------------------------------------------------------------- | ------- |
+| Topbar                                                                       | 64 px   |
+| Bottom nav (shell margin)                                                    | 64 px   |
+| `main` padding (`sm:p-6`, since 740 ≥ 640)                                   | 48 px   |
+| Thread header                                                                | ~70 px  |
+| Left for transcript + composer                                               | ~114 px |
+| Composer with one image attached (tray allowed up to `sm:max-h-60` = 240 px) | ~200 px |
+
+`min-h-0` did its job: the transcript went to zero. The composer is
+`shrink-0`, so it overflowed, and send/record ended at y=373 under the nav.
+Width was fine, so a width breakpoint could not fix this. The fix is one
+height guard, `short-viewport:` (`@media (max-height: 500px)`, globals.css).
+500 px is above every phone in landscape and below every tablet, which starts at
+the `nav-rail` variant's 600 px. Under it:
+
+- the bottom nav is not rendered and `--mobile-bottom-nav-height: 0rem`. The
+  shell margin and every floating offset read that variable, so they drop too.
+  The topbar hamburger still opens the same drawer;
+- `main` keeps `p-3`;
+- the attachment tray is one row that scrolls sideways (`flex-nowrap
+overflow-x-auto`), capped at `22dvh`;
+- the textarea is capped at `30dvh` with `.composer-textarea-short-cap`, and
+  scrolls inside past that cap. The class forces `overflow-y: auto`, because
+  the autosize hook sets an inline `hidden` below its own row limit.
+
+CSS only, no pixel heights: rule 40 §22, pinned by
+`chat-surface-layout-contract.test.ts`. **Not re-run live yet.** The dev stack
+serves the main checkout, so the 740×360 browser case must be run again once
+this code is deployed.
+
+### The floating rail's gutter on a phone (2026-09-25)
+
+The device matrix found two collisions with the floating feedback launcher,
+which floats at the inline-end edge just above the composer (rule 36):
+
+- at 390×844 the launcher (− handle + button) and the labelled "Jump to latest"
+  pill sat on the first words of the assistant's reply;
+- at 740×360 (`sm` width, so the action rail is rendered) the launcher's − sat
+  on the action rail.
+
+The fix is CSS only (globals.css, `@layer utilities`), keyed on the launcher's
+own state with `:has()` so no JS mirrors it:
+
+| Width         | While `[data-feedback-launcher="expanded"]` is on the page                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `< sm`        | every `.chat-message-row` (VirtualizedMessageItem) gets `padding-inline-end: var(--floating-rail-gutter)`       |
+| `sm` … `< md` | `.chat-thread-body` (the shell's body row) gets the same, so the action rail moves out of the launcher's column |
+| `≥ md`        | nothing — the launcher's desktop offset and the bounded column already clear it                                 |
+
+`--floating-rail-gutter` is the rail's own footprint from the viewport edge
+(`1rem` offset + one 44px target + `0.5rem` air), not another component's
+height. The composer keeps its full width: the launcher's floor already sits
+above it. Collapsed to its edge tab the launcher covers nothing, so the gutter
+goes away. Below `sm`, "Jump to latest" is an icon-only circle (`max-sm:sr-only`
+label, full `aria-label`) at `end-3`, inside the same strip. Logical side only,
+so Arabic and Persian mirror with no `rtl:` twin. Pinned by
+`chat-surface-layout-contract.test.ts`; **not re-run live yet.**
+
+### Attachments on every composer (2026-09-25)
+
+`hooks/chat/use-composer-attachment-surface.ts` is the one per-attachment UI:
+the tray (preview, state line, Stop processing for a video, cancel for a file
+still uploading) and the chip strip (uploads that never got an id — failed, not
+supported). The chat composer, Compare, the in-thread Compare dialog and
+`OrchestrationPageShell` (every lab) all render `ComposerAttachmentTray` +
+`ComposerAttachmentChips` from it. Do not build a second one. The pending tile's
+cancel calls `dismissUpload`, which aborts the upload (`useChunkedUpload`
+`signal`; no further chunk, one `DELETE /files/upload/chunked/:uploadId`).
 
 ## The model picker
 
@@ -123,6 +244,24 @@ and pushed the footer out through the bottom of the sheet, so the credit
 disclaimer read "Local models draw from" and stopped. The wrapper around the
 command box must also be a flex column — as a block it gave the box nothing to
 stretch against, so the box sized to its content and had its footer clipped.
+
+**Capability badges come from the row, never the provider (batch 10b).** Each
+connector row carries `capabilities: ModelCapabilityBadge[]`, derived by
+`getConnectorModelCapabilityBadges` from that row's own `supportsVision`,
+`supportsAudio` and `supportsVideoInput` (a flag must be literally `true`); the
+image-generation entries carry `ImageOutput`. `ModelCapabilityBadges` renders
+them icon-sized after the label — a distinct glyph each, a localized `title`
+tooltip and `sr-only` text (`mediaUi.capability.*`). A vision provider's
+text-only model shows no Vision badge. Local models carry none (no flags).
+
+**Delivery reasons and the video thumbnail.** The compare delivery tooltip maps
+every chat-service `file_delivery.reason.*` key through
+`FILE_DELIVERY_REASON_LABEL_KEYS` (unknown → `mediaUi.deliveryReason.unknown`,
+never the raw key; a test reads chat-service's constants file so a new backend
+reason without copy fails CI). A processed video under a sent message shows
+`extractionMetadata.media.thumbnailBase64` (already on the owner's
+`GET /files/:id` row, validated by `toVideoPosterSrc`: image MIME allow-list,
+base64 alphabet, ≤ 96 KB) with its length; otherwise the plain play card.
 
 ## The header
 
@@ -192,6 +331,7 @@ position.
 
 Below `sm` the rail is not rendered at all and every action is in the header's
 `…`, exactly as before. A 360px screen has no gutter to put a rail in.
+
 - **Title**: `components/chat/editable-title.tsx`. One line on desktop, clamped
   to two on a phone, full text in `title`. It carries **both** `truncate` and
   `clamp-title`: `globals.css` deliberately neutralises `.truncate` under the
@@ -221,6 +361,58 @@ column. Code blocks, tables and long URLs are handled in
 `lib/markdown/markdown-components.tsx` (`overflow-x-auto` on `pre` and on the
 table wrapper, `break-words` on prose, `max-w-full` on images) — the page body
 itself never scrolls sideways.
+
+## The branch lineage strip (ADR-130)
+
+`ThreadLineageBar` sits at the top of the reading column, above the bordered
+transcript. It renders **`null`** for an ordinary thread — the common case —
+so it spends no height (rule 40 §1). For a branch it shows one line:
+"Branched from <source link>" (or "Branched from a chat that was deleted"), and
+when branches were cut from this thread a `Branches (n)` menu of links. Data:
+`useThreadLineageBar` → `useThreadLineage` → `GET /chat-threads/:id/lineage`;
+a failed read degrades to no strip, never to a blocked conversation. The thread
+list marks a branch with a `GitBranch` icon (`thread-list-item.tsx`).
+
+## Try again with another model, and edit in a branch (ADR-132)
+
+Beside Regenerate, **Try again with…** is the composer's `ModelPicker`
+(`RegenerateWithModel` → `useRegenerateWithModel`, same groups and badges) with
+an AUTO option; a pick calls `onRegenerate(messageId, choice)`. The edit dialog
+has **Edit in a new branch** (`useEditInBranch`): it branches BEFORE the
+message, writes the edited text into the branch's composer draft and opens the
+branch. It never sends — the person presses Send.
+
+## The saved card (ADR-134)
+
+An answer with `metadata.contextSave` renders `ContextSaveCard` under its text:
+the saved memory (type badge, preview, **Open memory** → `/memory?memoryId=`,
+which opens it in the editor) and/or the pack (**Open pack** →
+`/context?packId=`, which opens that pack). While a pack choice is pending the
+card lists the user's packs plus **New pack: <name>**; a click calls
+`useContextSaveCard` → `POST /chat-messages/:id/context-save`, then refetches
+the thread so the card re-renders as saved from the stored record. Failures
+show the translated reason (`chat.contextSave.reasons.*`).
+
+## Inline citations (ADR-133)
+
+An answer with `metadata.citations` passes them to `MarkdownRenderer`. The
+`remarkCitations` plugin rewrites text-node `[n]` (never in code or links) into
+a `#cite-n` link only when a stored entry has that index; the markdown `Anchor`
+reads `CitationsContext` and renders `CitationLink` — a superscript chip named
+"title — host" that opens the source in a new tab, or a non-clickable chip when
+the URL is not http(s). Answers without citations render exactly as before.
+
+## Quoting a selection (ADR-131)
+
+Every message bubble carries `data-quote-source-id`. Selecting text inside ONE
+bubble floats a small **Quote** button above the selection
+(`SelectionQuoteButton`, `useSelectionQuote`: `selectionchange` + scroll,
+listeners removed on unmount). A selection across two bubbles is not offered.
+Quotes wait per thread in `quote-draft.store.ts`, render as removable chips
+above the textarea (`ComposerQuoteChips`), make an empty prompt sendable, and
+clear only after a successful send. A sent user turn shows what it replied to
+above the coloured bubble (`MessageQuotes`), outside it so the text keeps
+contrast.
 
 ## Scrolling
 
@@ -270,9 +462,79 @@ future width guard added here by accident.
 - No second autosize implementation.
 - No duplicated mobile/desktop control rows.
 
+## Answer actions: expand and "Download as" (ADR-105)
+
+Every assistant answer that has visible text shows two more icon buttons in
+`message-bubble.tsx`. Neither appears on a file-generation or
+image-generation bubble, which already have their own card.
+
+- **Expand**: `answer-expand-dialog.tsx`. A dialog with **Rendered**
+  (`MarkdownRenderer`) and **Raw markdown** tabs, each with a copy button.
+- **Download as**: `answer-export-menu.tsx` plus `use-answer-export.ts`.
+  - `.md` and `.txt` are saved in the browser, with no request.
+  - `.html`, `.docx`, `.pdf`, `.xlsx`, `.pptx` and `.zip` (ADR-108) call
+    `POST /file-generations/export`, poll
+    (1 s × 30), then download through the owner-only link.
+  - While an export runs the icon spins; on failure it turns red and its label
+    says so.
+  - The options live in `ANSWER_EXPORT_OPTIONS`; adding one is
+    [`skills/add-an-answer-export-format.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/add-an-answer-export-format.md).
+- The filename comes from `answerTitle` and `safeFileBase` in
+  `utilities/answer-export.utility.ts`.
+- Test ids: `answer-expand-trigger`, `answer-rendered`, `answer-raw`,
+  `answer-export-trigger`, and `answer-export-<ext>` for each option.
+- **E2E pitfall:** the menu takes about 150 ms to close. A click on the trigger
+  inside that window is ignored, so wait for the menu to close before reopening
+  it.
+
+## Prompt library (composer)
+
+A "Prompt library" button sits in `ComposerToolbar` and opens a dialog over the
+chat-service prompt templates ([ADR-138](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-138-prompt-library.md)).
+
+- Files: `components/chat/prompt-library/*` (pure render), `hooks/prompt-library/*`
+  (controller, list query, mutations, form state), `repositories/prompt-templates/`,
+  `utilities/prompt-template.utility.ts` (`fillTemplate`, `parsePromptTags`, `appendToDraft`).
+- The list is fetched only while the dialog is open. Every mutation invalidates the
+  `queryKeys.promptTemplates.all` prefix, because the list key embeds the filters.
+- Choosing a template with no variables inserts its body at once. One with
+  `{{name}}` variables opens a fill step first; blank values keep Insert disabled.
+  Both paths append to the draft on a new line and call `POST :id/use` (best effort).
+- Delete confirms inside the row; no second dialog is stacked.
+- Strings: `promptLibrary.*` in all 13 locales.
+
 ## See also
 
 - [`skills/verify-responsive-layout-in-browser.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-responsive-layout-in-browser.md) — how to check the above in a real browser
 - [`docs/05-frontend/component-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/component-architecture.md)
 - [`docs/05-frontend/styling-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/styling-guide.md)
 
+## Context packs and memory in the composer (2026-10-03)
+
+`composer-context-controls.tsx` is ONE always-visible "Context" button (first in the toolbar; `useComposerContextMenu` owns menu + dialog state, one shared preview) whose popover holds `ComposerContextPackPicker` (`useComposerContextPacks`: saves `thread.contextPackIds` through `useUpdateThread`, optimistic, capped at `COMPOSER_CONTEXT_PACKS_MAX` = 10), and two rows opening `ComposerContextPacksView` and `ComposerMemoryView` dialogs (fed by `useComposerContextPreview` → `usePreviewContext`, the server dry-run). `MessageSaveAction` under each answer calls `POST /chat-messages/:id/save-to-context`. i18n: `chat.composerContext.*`, `chat.saveMessage.*` (13 locales).
+
+## Labs and Compare use the chat composer's controls (2026-10-03)
+
+`OrchestrationPageShell` (labs), `compare/page.tsx` and `in-thread-compare-panel.tsx` render the same
+Context button, Prompt library, attach, voice/video and research controls as the chat composer, and the
+same Enter-to-send prompt box (`RichPromptTextarea`). A lab has no thread until it runs, so
+`OrchestrationContextButton` holds the pack choice (`useDraftContextPacks`) and
+`useOrchestrationComposer().sharedPayload` sends it as `contextPackIds`. New composer controls go to all
+three places in the same commit ([rule 59](https://github.com/ihabkhaled/ClawAI/blob/main/rules/59-chat-surfaces-are-one-pipeline.md)).
+
+## The composer "+" menu (2026-10-13)
+
+The toolbar under the textarea is `[+] [model] [research chip] [mic/video] … [credit]`, then send. Everything that used to sit loose beside them is a row of the round `+` menu (`ComposerPlusMenu`):
+
+| Section                | Rows                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| Attach                 | `FileLibraryMenu` (recent files, search, Browse all; files lane)                                |
+| Context (threads only) | Context packs (sub-panel), What will be sent, Memory, Preview context                           |
+| Tools                  | Web research (sub-panel: mode + provider; hidden when the plan has no research), Prompt library |
+
+- **Shape.** `composer-plus-menu.tsx` owns the state hook and the prompt-library dialog; `composer-plus-menu-context-host.tsx` runs the context hooks only when a thread exists and owns the three context dialogs; `composer-plus-menu-view.tsx` is the pure popover. `composer-research-panel.tsx` is shared with the toolbar chip (`composer-research-chip.tsx`), so both change the same state. `preview-context-dialog.tsx` replaced the standalone Preview button.
+- **Tours.** `composer-attach` is the `+`. The tour steps for context, prompts, preview and provider now point at `composer-attach` / `composer-research` (the chip); the old anchors also sit on the rows, so they resolve while the menu is open. A step whose element is absent still renders as a centred card.
+- **Short viewports and touch.** The popover scrolls inside (`dvh` + available height); rows are 44px under the touch variant; the chip and the `+` are 36px on a fine pointer and 44px on touch.
+- **Keyboard.** Tab reaches every row; arrow keys, Home and End move between rows and wrap; Esc closes. Opening a sub-panel moves focus into it; Back returns focus to the row that opened it.
+- **i18n.** `chat.composerMenu.*` in `composer-menu-translations.ts` (13 locales); labels reuse `chat.composerContext.*`, `preview.openLabel`, `promptLibrary.openLabel` and `research.*`.
+- **Not yet moved (follow-up).** Compare (`chat/compare/page.tsx`), in-thread Compare and `OrchestrationPageShell` still render the loose Context, research selects and Prompt library buttons: they build their own attachment and research state rather than `ComposerToolbarProps`, so moving them is a separate, tested change (rule 59).

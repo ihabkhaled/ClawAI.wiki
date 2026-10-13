@@ -1,4 +1,4 @@
-> **Wiki source:** `docs/03-architecture/authorization-rbac.md` on `main`. Generated for the repository Wiki; source links point back to the code repository.
+> **Canonical source:** [`docs/03-architecture/authorization-rbac.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/authorization-rbac.md) — this page is rendered from it on every publish; edit the source.
 
 # Authorization & RBAC
 
@@ -88,7 +88,7 @@ below.
 
 ### AuthGuard (Global)
 
-Applied to every endpoint across all 17 services. Part of the `shared-auth` package.
+Applied to every endpoint of every service that uses it. Part of the `shared-auth` package.
 
 ```
 Request -> AuthGuard
@@ -273,9 +273,9 @@ providers and connect their own GitHub/Slack/etc. account.
 
 The two new narrow permissions:
 
-| Permission                  | Granted to USER? | What it unlocks                                                                                                                    |
-| --------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `WORKSPACE_VIEW`            | Yes              | Read-only access to the workspace shell — the `/workspace`, `/workspace/connections`, and provider-listing pages.                  |
+| Permission                  | Granted to USER? | What it unlocks                                                                                                                                                                                                       |
+| --------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `WORKSPACE_VIEW`            | Yes              | Read-only access to the workspace shell — the `/workspace`, `/workspace/connections`, and provider-listing pages.                                                                                                     |
 | `WORKSPACE_APP_CONFIG_VIEW` | Yes              | Browse admin-created provider-app-configs (sanitised as `ProviderAppConfigPublic` — `hasSecret: boolean` only; never `encryptedSecret`). Required so the connect-own-account flow can pick which provider app to use. |
 
 The existing `*_OWN` workspace permissions then let USER actually use the
@@ -290,4 +290,3 @@ This is the **partial-relax** pattern: rather than introducing a single coarse
 take each capability away independently in the role→permission matrix without
 having to re-engineer the gate. The same pattern is the template for future
 "USER can read but not write" surfaces.
-

@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/14-ai-native-development/how-context-resolution-works.md`
+> **Canonical source:** [`docs/14-ai-native-development/how-context-resolution-works.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/14-ai-native-development/how-context-resolution-works.md) — this page is rendered from it on every publish; edit the source.
 
 # How context resolution works
 
@@ -13,4 +13,3 @@ npm run knowledge:context -- --task="<task>" [--service=x] [--event=y] [--route=
 
 The output links to files; it never inlines them. Read `.ai/local/current-context.md`,
 then open the cited sources. ADR: [adr-057](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-057-deterministic-context-resolver.md).
-

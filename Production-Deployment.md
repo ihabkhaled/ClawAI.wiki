@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/08-runtime-devops/deployment-guide.md`
+> **Canonical source:** [`docs/08-runtime-devops/deployment-guide.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/deployment-guide.md) — this page is rendered from it on every publish; edit the source.
 
 # Deployment Guide
 
@@ -72,10 +72,8 @@ The install scripts:
 ### Using Production Compose
 
 ```bash
-# Single file
-docker compose -f docker/docker-compose.yml up -d
-
-# Or via management script
+# The only supported way: claw.sh stitches the split prod compose files
+# (docker/docker-compose.prod.{databases,services,ollama}.yml) and the GPU overlay
 ./scripts/claw.sh --prod up
 ```
 
@@ -164,11 +162,20 @@ Use Cloudflare, AWS ALB, or Traefik in front of Nginx for SSL termination. This 
 
 ### Horizontal Scaling
 
-Backend services are stateless and can be scaled horizontally:
+Only `chat-service` can run as several replicas: it has no `container_name` and
+no published host port in `docker/docker-compose.prod.services.yml`, and its
+stream bus and Stop broadcast live in Redis. Every other service fixes a
+`container_name`, so Docker refuses to scale it. Set the replica count in `.env`
+and recreate the service:
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d --scale chat-service=3
+# .env: CHAT_SERVICE_REPLICAS=4
+./scripts/claw.sh --prod service:recreate chat-service
 ```
+
+nginx reaches the replicas through the `chat-service` network alias and
+re-resolves it per request, so no upstream block is needed. The block below is
+only the general nginx pattern for a fixed set of named backends:
 
 Update Nginx to load-balance:
 
@@ -307,3 +314,54 @@ docker volume prune
 ./scripts/claw.sh down -v
 ```
 
+## Image-only containers (2026-09-20)
+
+The production deploy plans two kinds of container:
+
+| Kind                         | Example                | How it deploys                                             |
+| ---------------------------- | ---------------------- | ---------------------------------------------------------- |
+| Built from a workspace       | `chat-service`         | image built, then `up -d --no-deps --no-build`             |
+| Built from a published image | `log-shipper` (Vector) | never built; `up -d --no-deps --no-build --force-recreate` |
+
+An image-only container is associated with its bind-mounted config through
+`CONFIG_DIR_SERVICES` in `scripts/deploy-prod.sh`. Editing a file under a
+mapped directory plans that container; a recreate is used rather than a restart
+so the bind mount re-resolves.
+
+Before 2026-09-20 such a container was filtered out of the plan entirely, so
+its config changes never reached production and the run still said
+"Deployment successful".
+
+## Profiled services (2026-09-25)
+
+A compose service with a `profiles:` entry exists on a host only when one of
+its profiles is live there. `scripts/deploy-prod.sh` resolves the live set
+exactly the way `scripts/claw.sh` does, from the production `.env`:
+
+| Profile                                 | Live when                                       |
+| --------------------------------------- | ----------------------------------------------- |
+| `local-ai`                              | `CLAW_LOCAL_AI=true` (env override > `.env`)    |
+| `crawl4ai`, `flaresolverr`, `firecrawl` | named in `CLAW_SCRAPER_PROFILES` (env > `.env`) |
+
+A profiled service whose profiles are all off is dropped from the catalogue
+before any plan is made, so it is never built, created, recreated, health-waited
+on or verified — on a broad-impact or first deployment too. The live set is
+exported as `COMPOSE_PROFILES`, and the run logs `active compose profiles: …`.
+The removed-service report reads the full catalogue, so a switched-off service
+is never reported as removed.
+
+**Incident, 2026-09-25.** The parser only recognised `local-ai`; every other
+profile read as "always on", and the image-only branch ran before the profile
+check. The first deploy after the scraper sidecars shipped (ADR-121) therefore
+started all seven sidecar containers on production, Firecrawl crash-looped,
+verification failed and the release stayed on the previous SHA. The fix and
+its regression tests: `parse_compose_services` keeps every profile,
+`service_profiles_active` gates the catalogue before the image-only branch,
+`tools/__tests__/deploy-prod.test.mjs` runs the real functions on a fixture,
+and `tools/__tests__/deploy-prod-e2e.sh` asserts every sidecar stays out with
+its profile off and exactly the named one deploys with it on (against the old
+script the rehearsal fails 19 assertions).
+
+To add a new profiled service: give it a profile, and if it is not `local-ai`,
+add the profile name to BOTH the `CLAW_SCRAPER_PROFILES` validation in
+`scripts/claw.sh` and `resolve_active_profiles` in `scripts/deploy-prod.sh`.

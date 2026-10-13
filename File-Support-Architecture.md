@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/FILE_SUPPORT_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FILE_SUPPORT_ARCHITECTURE.md) on the current `main` branch.
+> **Canonical source:** [`docs/FILE_SUPPORT_ARCHITECTURE.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/FILE_SUPPORT_ARCHITECTURE.md) — this page is rendered from it on every publish; edit the source.
 
 # File Support Architecture Audit
 

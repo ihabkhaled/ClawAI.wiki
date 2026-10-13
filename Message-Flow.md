@@ -1,10 +1,10 @@
-> **Wiki source:** [`docs/03-architecture/message-flow.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/message-flow.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/03-architecture/message-flow.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/message-flow.md) — this page is rendered from it on every publish; edit the source.
 
 # Message Flow
 
 ## Overview
 
-This document traces the complete lifecycle of a user message from the moment it is sent in the frontend to the final audit log entry. The flow involves 7 services, 3 communication patterns (HTTP, RabbitMQ, SSE), and multiple async pipelines.
+This document traces the complete lifecycle of a user message from the moment it is sent in the frontend to the final audit log entry. The flow involves several services, 3 communication patterns (HTTP, RabbitMQ, SSE), and multiple async pipelines.
 
 ---
 
@@ -72,6 +72,7 @@ Content-Type: application/json
   "provider": null,          // optional: force specific provider
   "model": null,             // optional: force specific model
   "fileIds": ["uuid", ...],  // optional: attached files
+  "quotes": [{ "sourceMessageId": "uuid", "text": "..." }], // optional: ADR-131
   "contextPackIds": ["uuid"] // optional: attached context packs
 }
 ```

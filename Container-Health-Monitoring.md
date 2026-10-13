@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/08-runtime-devops/container-health-monitoring.md`
+> **Canonical source:** [`docs/08-runtime-devops/container-health-monitoring.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/08-runtime-devops/container-health-monitoring.md) — this page is rendered from it on every publish; edit the source.
 
 # Container Health Monitoring
 
@@ -290,4 +290,3 @@ After a system reboot, Docker volumes persist but containers need to start fresh
 | RabbitMQ         | 10s      | 5s      | 5       | 0s           | 50s              |
 | Ollama           | 30s      | 10s     | 5       | 30s          | 180s             |
 | Backend services | 15s      | 10s     | 10      | 45s          | 195s             |
-

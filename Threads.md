@@ -1,130 +1,154 @@
-> **Wiki source:** [`docs/02-business-product/clawai-threads-product-spec.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/clawai-threads-product-spec.md)
+> **Canonical source:** [`docs/02-business-product/clawai-threads-product-spec.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/clawai-threads-product-spec.md) — this page is rendered from it on every publish; edit the source.
 
-# ClawAI Threads
+# ClawAI Threads product spec
 
-Threads turns private chat into sourced publications through asynchronous
-multi-model review. Generation records public intent after a clear disclosure;
-the draft remains private until its owner approves publication.
+**Status:** Approved for implementation planning, 2026-10-04
+**Canonical design:** [Threads design](https://github.com/ihabkhaled/ClawAI/blob/main/docs/superpowers/specs/2026-10-04-clawai-threads-design.md)
 
-## Product choices
+## Product promise
 
-- Article, research article, guide, and technical explanation formats.
-- Three to five authors; unanimous agreement on the exact draft hash; Judge at
-  least 80; Critic at least 75; up to three rounds.
-- A user-selected spend cap is required. Existing plan and credit rules apply;
-  there is no new PAYG price.
-- Authenticated users can comment, react, and request changes under existing
-  moderation controls.
-- Approved publications are independently indexable. Chat-share lockdown stays.
-- Owners select the content language; articles, canonical URLs, discovery, and
-  feeds use that locale.
-- Approved revisions remain public anonymously after account deletion; private
-  snapshots and generation artifacts are erased.
+Threads turns a private chat into a sourced article or thread through a
+multi-model review workflow. The owner controls publication; community
+participation is open to authenticated users under existing moderation rules.
 
-## Architecture
+## Launch decisions
 
-`claw-threads-service` owns publications and community state.
-`claw-thread-generation-service` owns isolated jobs. Chat provides filtered
-immutable snapshots and research-service provides evidence. Read
-[the architecture](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/clawai-threads-architecture.md)
-and [ADR-159](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-159-clawai-threads-two-service-architecture.md).
+- Content types: article, research article, guide, and technical explanation.
+- The owner selects one of the thirteen supported content languages; generation,
+  canonical metadata, hub results, and discovery feeds use that stored locale.
+- Generation begins only after a clear disclosure that it records intent to
+  publish and may be indexed. The draft stays private until the owner approves.
+- Require a selected maximum spend before enqueue. Existing plan entitlement and
+  credit reservation apply; no new pay-as-you-go price is introduced.
+- Use three to five author models, exact-draft-hash unanimous agreement, Judge
+  score of at least 80, Critic score of at least 75, and at most three rounds.
+- Require citations for factual claims and keep source links with the revision.
+- Authenticated users may comment, react, and request changes regardless of
+  generation entitlement. Existing reporting, rate limits, owner controls, and
+  admin moderation apply.
+- Approved publications are independently eligible for indexing. Chat-share
+  indexing lockdown remains unchanged.
+- On account deletion, keep approved revisions public with anonymous
+  attribution; delete private snapshots and generation artifacts, remove
+  reactions, anonymize public comments, and delete pending private requests.
+  Auth records a durable outbox event with deletion; each Threads service applies
+  this policy in its own database. Delayed and duplicate delivery is safe, and
+  tombstones prevent later jobs from restoring deleted account data.
 
-Generation uses Auth's aggregate cap ledger. Existing research, Judge, and
-Critic plan uses are reserved once at enqueue; each provider wallet hold is
-sub-held before the call. Settlement counts measured cost, and a job cannot
-close with an unresolved sub-hold. The cap introduces no new PAYG price.
+## Budget and plan enforcement
 
-The existing `/api/v1/threads` route remains the chat-thread alias. Publication
-APIs use `/api/v1/thread-publications`. Public reads require an approved,
-safety-cleared, index-eligible revision. Owner APIs can unpublish and export JSON
-or Markdown. Secret/PII matches keep drafts private; matched text is not stored
-in safety reasons or returned.
+Reserve the existing research, judge, and critic plan allowances once per job.
+Each paid model call reserves its existing wallet hold against the selected job
+cap before provider execution. A denied sub-hold releases the wallet hold. A
+successful call settles actual cost into the aggregate; failed calls release
+both holds. A job cannot close while a call reservation is unresolved.
 
-Generation requests a versioned snapshot from Chat's internal endpoint.
-Ownership is checked in Chat by matching the requested owner and thread in one
-serializable read. Snapshots include ordered user/assistant text and a SHA-256
-digest, while excluding system/tool rows, failures, placeholders, duplicate
-chunks, attachment metadata, and messages matching known secret patterns. An
-over-limit transcript (2,000 messages or 2 MiB) is rejected whole. JSON and
-Markdown exports are available; TOON stays unavailable until a verified codec
-shows semantic round-trip and useful token savings.
+## Launch boundary
 
-The two service containers probe `/api/v1/health` over loopback HTTPS with
-Node's built-in HTTPS client; see the [deployment architecture](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/clawai-threads-architecture.md#deployment).
+Generation obtains source text from Chat through an owner-scoped internal
+snapshot request. Chat returns a deterministic versioned snapshot containing
+only eligible user/assistant text, with a digest and explicit complete-transcript
+limits. Every durable job retains its own snapshot version and digest, and a
+new generation takes a new snapshot. The authenticated Threads API passes the
+selected cap and starts the job; generation validates snapshot ownership before
+reserving it through the existing Auth entitlement system. Threads allows
+owner-scoped progress/cancellation and persists ready output as a private
+pending revision.
+JSON, Markdown and TOON (Token-Oriented Object Notation) are supported owner exports. TOON is
+verified to decode back to the canonical JSON before it is returned; prompts to models keep
+canonical JSON.
 
-The generation service persists queued jobs, attempt records, source and
-research checkpoints, structured author/Judge/Critic responses, and the private
-final revision in its own PostgreSQL database. Jobs run on the dedicated
-`claw.threads.generation` RabbitMQ queue, with a service-token-only enqueue and
-cancel API. Two database-backed worker slots cap cross-replica concurrency.
-Heartbeats renew leases; bounded retries recover expired jobs with backoff and
-reuse only hash-matched checkpoints. FIFO dispatch and persisted idempotent
-budget closure are reconciled periodically. Threads-service passes the
-owner-selected cap to generation-service, which validates the source snapshot,
-then reserves the existing Auth entitlement budget before idempotent job
-persistence. Threads links that job to a private publication and exposes
-owner-checked status/cancellation. The portal surfaces cancellation request
-progress and acceptance, disables duplicate requests after acceptance, and
-keeps retry available if the request fails. Terminal cancellation comes from
-worker status. It copies a ready result into a private
-revision. Passing Judge/Critic thresholds and the safety scan makes it eligible
-for owner approval; this is not automatic publication. Owners can create
-immutable text edits with a fresh spend cap and idempotency key. Generation
-revalidates the exact content against the parent's pinned source and evidence;
-the current public version stays live until the owner approves the passing edit.
-The owner portal has an authenticated list endpoint at
-`GET /api/v1/thread-publications/mine`; it returns at most 50 newest owned
-publication summaries without generation IDs or source snapshots. The
-frontend portal now supports generation from an owner-selected chat, a required
-user-selected spend cap, public/indexing intent disclosure, status polling,
-draft and citation preview, and a separate owner approval action before
-publication. The workflow uses the existing model catalog and stays separate
-from the legacy chat-thread API. Owners can submit capped private revisions for
-fresh review, export Markdown or JSON, and unpublish a live publication.
-The owner portal now lists reader change requests. Owners can reject with an
-optional response or submit an edited, user-capped revision for fresh review.
-The public reader server-renders approved articles, filters citation links to
-absolute HTTP(S), and supports authenticated comments, reactions, change
-requests, and reports. Comments remain identity-free. The localized discovery
-hub, canonical metadata, sitemap chunks, RSS/Atom, and `llms.txt` use the existing
-public-content registry. Chat-share lockdown remains separate.
-Authenticated readers can comment, react, request changes, and report content.
-Public comment responses omit author IDs. Owners can accept a change request by
-creating a newly capped immutable revision that goes through the usual fresh
-review and owner-approval flow. Moderation endpoints require
-`THREAD_PUBLICATIONS_MODERATE`. Auth deletion uses a transactional outbox and
-`user.deleted` event. Threads keeps eligible approved work public anonymously,
-removes private snapshots and account links, and records a hashed tombstone;
-Generation removes private jobs and rejects later enqueue. Live deletion,
-browser, access-control, device, and production QA remain open.
+The public reader shows only approved, safety-checked fields. It does not show a
+reader identity list. Public reads require a published, owner-approved,
+safety-approved, index-eligible revision. Secret or PII matches remain private
+and store only machine-readable reason codes. Owners can export JSON or Markdown
+and unpublish approved work. Public community UI, localization, and discovery
+integration are implemented; full browser, role, device, and production evidence
+remains a release gate.
 
-## Pages
+The publication service owns an isolated PostgreSQL database and an atomic
+owner-approval transition. Generation-result handoff stores output as a private
+revision; automated review thresholds and safety checks make it eligible for
+owner approval. Owners can submit immutable edited revisions with a fresh
+user-selected cap and idempotency key. Generation rechecks the exact text and
+citation URLs against the parent's pinned source and evidence, using fresh
+author consensus plus Judge/Critic thresholds. A revision becomes eligible
+only after its exact content hash matches the completed review and the owner
+approves it. The previously approved revision remains public until then.
+Authenticated readers can comment, react once per publication, request changes,
+and report publications or visible comments from the public reader page. Public
+comments omit reader identity; citation links accept only absolute HTTP(S) URLs.
+Owners resolve change requests; accepting one creates a fresh capped immutable
+revision and sends it through the existing paid review flow. The current approved
+revision stays public until the owner approves a passing replacement. Moderation
+report review requires `THREAD_PUBLICATIONS_MODERATE`; moderators can hide a
+reported comment. Account deletion, browser, access-control, device, and
+production QA remain open. Internationalization and public discovery are
+implemented; generation authors are prompted to use the persisted locale.
+Generation intent or a private draft alone does not make content public.
 
-`/threads` lists your publications and has **Create a Thread** (modal with a chat picker).
-`/threads/review/<id>` is one publication: progress, draft, edit, publish, export, reader
-suggestions. The modal also opens from a chat's header menu. Role models use the chat's
-grouped model picker.
+## Plans
 
-## Create from chat
+Threads is open to every plan and to administrators (owner decision 2026-10-07). Creating one
+reserves one research, one Judge and one Critic review from the plan's Threads allowance, which is
+the catalog's: Free 1 for life, Starter 2 a month (1 Critic), Plus 10 a month (5 Critic), Pro and
+above by their own rules. Administrators are not counted. A person who has used the allowance sees
+that the plan does not include (or has used up) Threads, with a link to the plans page. Chat's own
+Research, Judge and Critic switches are unchanged. Reading, commenting, reacting and suggesting
+changes are open to every signed-in account.
 
-Chat header menu -> **Turn into public Thread** opens a modal for that chat (same
-form as the `/threads` portal, with a required public-and-indexable consent
-checkbox). Starting generation opens the portal on the new publication.
+## Export and sharing
 
-## Public page, export and share
+An owner can download a Thread as Markdown, JSON, TOON, HTML or plain text, one at a time or
+several together as one ZIP, and can save a PDF through the browser's print dialog. A reader of a
+public Thread can download Markdown, JSON, HTML or plain text and save a PDF. Anyone can share a
+published Thread by copying its link, through the device share sheet, or to WhatsApp, Facebook,
+LinkedIn, X, Telegram, Reddit or email. Sharing sends nothing anywhere until the person clicks.
 
-`/features/threads` is the public page (announcement, six steps with screenshots, safeguards, FAQ,
-13 locales) and the home page has a four-step band. A running Thread shows its stage and round.
-Owners and readers can download several formats at once (Markdown, JSON, TOON for owners, HTML,
-plain text) as one ZIP, save a PDF through the print dialog, and share by link, device share sheet,
-WhatsApp, Facebook, LinkedIn, X, Telegram, Reddit or email.
+## Operations: failed jobs
 
-## Launch status (2026-10-06)
+A job that exhausts its retries and fallbacks ends FAILED with no public content and its
+credit reservation released. Admins automatically get one ticket in the feedback queue
+(source System) with the failed stage, error summary, attempts, queue wait, duration, the
+models and fallbacks configured, the credit reservation state and the correlation id. No
+conversation text or secret is ever in it.
 
-Live QA of the reader and owner portal fixed raw translation keys and added Article
-JSON-LD. Launch readiness, blockers and out-of-plan pack items:
-[docs/features/clawai-threads](https://github.com/ihabkhaled/ClawAI/blob/main/docs/features/clawai-threads/README.md).
+## Owner creation flow delivery
 
-## Product tours
+Where things live: **creating** a Thread is a modal (from the chat header, or the **Create a
+Thread** button on the list page, where the owner picks the source chat). `/threads` is only
+the list of the owner's publications. Each publication has its own page at
+`/threads/review/<id>` for progress, draft preview, capped edits, approve and publish,
+unpublish, export and reader suggestions. The five model roles use the chat's grouped,
+searchable model picker (providers, capability and credit badges); on-device and image
+providers are not offered.
 
-Ten guided tours (Threads page, create, review, chat basics, choosing models, research, adding context, turning a chat into a Thread, compare, context packs) open from the help button in the top bar and are offered once on a first visit. They never click for the person. See ADR-163 and `skills/add-a-product-tour.md`.
+The primary entry point is the chat itself: the chat header menu has **Turn into
+public Thread**, which opens a modal for that chat (source chat fixed, topic
+pre-filled from the title). It uses the same form as the `/threads` portal, adds an
+explicit unchecked consent checkbox ("I understand this publication is intended to
+become public and indexable") that must be ticked before generation can start, and
+sends the owner to the portal on that publication once it starts. Default models
+spread across established cloud providers; on-device models are not offered.
+
+The `/threads` portal now lets an authenticated owner select a source chat,
+topic, publication type, author/Judge/Critic models, and a required maximum
+spend. Before enqueue, it presents the approved public/indexing intent; the
+generation request carries `threads-public-v1` and the selected micro-USD cap
+through the existing entitlement and credit-hold path. The portal polls only
+owner-scoped generation state and previews the private draft and citations.
+The publish action appears only when the publication is marked
+`READY_FOR_REVIEW`; generation completion by itself never makes a publication
+public. Owners can submit edited content with a user-selected revision cap;
+revisions stay private while they pass fresh safety and model review. Owners can
+export Markdown or JSON and unpublish a live item. Owners can review reader
+change requests from the same portal. Rejection can include a private response;
+acceptance requires an edited revision, selected spend cap, and fresh paid review.
+The accepted revision stays private until the owner approves it. The public
+reader page and contribution controls are implemented; browser/accessibility/
+device QA remains open.
+
+Generation cancellation is owner-scoped. The portal shows a request in
+progress, confirms when the service accepts it, and prevents duplicate requests
+while accepted. A failed request stays retryable; accepted cancellation is not
+presented as complete until the worker reports the terminal cancelled state.

@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/02-business-product/flagship-features.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/flagship-features.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/02-business-product/flagship-features.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/flagship-features.md) — this page is rendered from it on every publish; edit the source.
 
 # Flagship Features
 
@@ -110,15 +110,19 @@ Decisions: [ADR-116](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/
 
 ## 6. Conversation power tools — Shipped
 
-| Capability                                                                       | Evidence                                                                           | Limits                                                                                                                                            |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Branch a conversation from any message                                           | `chat-threads.controller.ts` `POST :id/branch`; `message-branch-action.tsx`        | —                                                                                                                                                 |
-| Edit a prompt and rerun the thread from it                                       | `chat-messages.controller.ts` `POST :id/edit`                                      | Deletes the messages below, behind a warning                                                                                                      |
-| Find in a conversation and jump to the message; search across threads            | `use-in-thread-search.ts`, `use-jump-to-message.ts`, `use-global-thread-search.ts` | —                                                                                                                                                 |
-| Export a whole conversation                                                      | `use-export-thread.ts`                                                             | **Markdown only**; single answers export in 8 formats (flagship 2)                                                                                |
-| Cross-thread context, on by default, own threads only                            | `useCrossThreadContext @default(true)` in the chat schema                          | Off per thread; [ADR-087](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-087-cross-thread-retrieval.md) predates the default flip |
-| Prompt history with up and down                                                  | `use-rich-prompt-textarea.ts` `recallHistory`                                      | —                                                                                                                                                 |
-| Threads named from their opening sentence; model reasoning kept after the stream | `derive-thread-title.utility.ts`; `message-reasoning-panel.tsx`                    | Title costs no tokens                                                                                                                             |
+| Capability                                                                                                        | Evidence                                                                                                                                                   | Limits                                                                                            |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Branch a conversation from any message, with lineage (source link + branches list)                                | `chat-threads.controller.ts` `POST :id/branch`, `GET :id/lineage`; `message-branch-action.tsx`, `thread-lineage-bar.tsx` (ADR-130)                         | No merge-back; lineage lists ≤50 direct branches; branches made before 2026-09-29 have no lineage |
+| Quote a selection from any message into the next question                                                         | `quote-fields.dto.ts` `quotes` on `POST /chat-messages`; `selection-quote-button.tsx`, `composer-quote-chips.tsx` (ADR-131)                                | Messages only (not citations, files or reports yet); at most 3 quotes of 2,000 chars              |
+| Try an answer again with another model or AUTO; edit a question in a new branch                                   | `regenerate-message.dto.ts`, `branch-thread.dto.ts` `cut`; `regenerate-with-model.tsx`, `use-edit-in-branch.ts` (ADR-132)                                  | Edit-in-branch prefills the question and does not send; no send-to-lab or continue yet            |
+| Inline citations: `[n]` in a researched answer opens its source                                                   | `stored-citations.utility.ts`; `remark-citations.ts`, `citation-link.tsx` (ADR-133)                                                                        | Main chat only; answers before 2026-09-30 stay plain; only http(s) sources open                   |
+| "Remember this / add it to my context": a model decides memory, pack or both, asks which pack, shows a saved card | `context-save-orchestrator.manager.ts`, `context-save-choice.service.ts`; memory-service `context-pack-chat.service.ts`; `context-save-card.tsx` (ADR-134) | Keyword fallback when no planner answers; memory type is changed on the Memory page               |
+| Edit a prompt and rerun the thread from it                                                                        | `chat-messages.controller.ts` `POST :id/edit`                                                                                                              | Deletes the messages below, behind a warning                                                      |
+| Find in a conversation and jump to the message; search across threads                                             | `use-in-thread-search.ts`, `use-jump-to-message.ts`, `use-global-thread-search.ts`                                                                         | —                                                                                                 |
+| Export a whole conversation                                                                                       | `use-export-thread.ts`                                                                                                                                     | **Markdown only**; single answers export in 8 formats (flagship 2)                                |
+| Cross-thread context, on by default, own threads only                                                             | `useCrossThreadContext @default(true)` in the chat schema                                                                                                  | Off per thread; [ADR-087](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-087-cross-thread-retrieval.md) predates the default flip  |
+| Prompt history with up and down                                                                                   | `use-rich-prompt-textarea.ts` `recallHistory`                                                                                                              | —                                                                                                 |
+| Threads named from their opening sentence; model reasoning kept after the stream                                  | `derive-thread-title.utility.ts`; `message-reasoning-panel.tsx`                                                                                            | Title costs no tokens                                                                             |
 
 ## 7. Read aloud — Shipped
 
@@ -230,8 +234,8 @@ Decision: [ADR-076](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/a
 ## 16. ClawAI Threads — Planned
 
 Research-backed publications and community workflows are specified in the
-[Threads product spec](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/clawai-threads-product-spec.md)
-and [ADR-159](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-159-clawai-threads-two-service-architecture.md).
+[Threads product spec](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/clawai-threads-product-spec.md) and
+[ADR-159](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-159-clawai-threads-two-service-architecture.md).
 Implementation is in progress; do not describe Threads as shipped until its
 generation, publication, safety, discovery, and QA paths are verified.
 
@@ -247,9 +251,3 @@ generation, publication, safety, discovery, and QA paths are verified.
   (migration `20260929100000_team_plan_description_drops_pooling_claim`, seed text
   now "A large monthly allowance for heavy daily use."); the feature itself is
   still REQ-POS-005.
-
-# ClawAI Threads
-
-Threads turns private chat into sourced publications using an isolated
-generation workflow. Owners approve before publication; approved work remains
-public anonymously after account deletion. See [[Threads]] and the product spec.

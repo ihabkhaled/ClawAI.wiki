@@ -1,4 +1,4 @@
-> **Canonical source:** `memory/README.md`
+> **Canonical source:** [`memory/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/memory/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Engineering Memory
 
@@ -77,4 +77,3 @@ bug of 2026-05-10), keep that original date.
 - Testing standards: [`../testing/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/testing/README.md)
 - SDLC artifact template: [`../docs/features/_template/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/features/_template/README.md)
 - Exceptions register: [`../docs/exceptions/EXCEPTIONS.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/exceptions/EXCEPTIONS.md)
-

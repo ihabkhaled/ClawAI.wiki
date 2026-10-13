@@ -1,4 +1,4 @@
-> **Canonical source:** `agents/README.md`
+> **Canonical source:** [`agents/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/agents/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Reviewer Roles
 
@@ -103,4 +103,3 @@ Evidence: <commands run / files cited>
 - `rules/01-planning-rules.md` … `rules/09-refactor-rules.md` — per-domain rules
 - `skills/` — operational runbooks
 - `docs/` — architecture, ADRs, QE standards
-

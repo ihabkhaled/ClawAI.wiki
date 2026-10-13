@@ -1,12 +1,14 @@
-> **Wiki source:** [`ihabkhaled/ClawAI/context/workspace-map.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/workspace-map.md) on the current `main` branch.
+> **Canonical source:** [`context/workspace-map.md`](https://github.com/ihabkhaled/ClawAI/blob/main/context/workspace-map.md) — this page is rendered from it on every publish; edit the source.
 
 # Workspace Map
+
+Review when root workspaces or service/package manifests change. Last verified: 2026-10-04.
 
 The npm-workspace inventory. Ground truth: root `package.json`
 (`"workspaces": ["packages/*", "apps/*"]`), `.ai/manifests/services.json`,
 `.ai/manifests/packages.json`, `.ai/manifests/tests.json`.
 
-**Total workspaces: 27** = 6 shared packages + 20 backend services + 1 frontend.
+**Total workspaces: <!-- count:workspaces -->27<!-- /count -->** = <!-- count:sharedPackages -->6<!-- /count --> shared packages + <!-- count:services -->20<!-- /count --> backend services + 1 frontend.
 
 ## Shared packages (`packages/`)
 
@@ -24,26 +26,28 @@ edges: `.ai/manifests/workspace-dependency-graph.json`.
 
 ## Backend services (`apps/`)
 
-| Service                      | Port            | DB       | Test files | Endpoints |
-| ---------------------------- | --------------- | -------- | ---------- | --------- |
-| claw-auth-service            | 4001            | Postgres | 36         | 45        |
-| claw-chat-service            | 4002            | Postgres | 64         | 37        |
-| claw-connector-service       | 4003            | Postgres | 16         | 13        |
-| claw-routing-service         | 4004            | Postgres | 50         | 63        |
-| claw-memory-service          | 4005            | Postgres | 12         | 46        |
-| claw-file-service            | 4006            | Postgres | 15         | 14        |
-| claw-audit-service           | 4007            | Mongo    | 15         | 7         |
-| claw-ollama-service          | 4008            | Postgres | 17         | 34        |
-| claw-health-service          | 4009            | none     | 4          | 1         |
-| claw-client-logs-service     | 4010 (env-only) | Mongo    | 6          | 5         |
-| claw-server-logs-service     | 4011 (env-only) | Mongo    | 7          | 7         |
-| claw-image-service           | 4012            | Postgres | 9          | 9         |
-| claw-file-generation-service | 4013            | Postgres | 7          | 7         |
-| claw-workspace-service       | 4014            | Postgres | 66         | 103       |
-| claw-agent-service           | 4015            | Postgres | 9          | 83        |
-| claw-research-service        | 4016            | Postgres | 14         | 16        |
-| claw-llamacpp-service        | 4017            | Postgres | 16         | 26        |
-| claw-payment-service         | 4018            | Postgres | 76         | 26        |
+| Service                        | Port            | DB       | Test files | Endpoints |
+| ------------------------------ | --------------- | -------- | ---------- | --------- |
+| claw-auth-service              | 4001            | Postgres | 36         | 45        |
+| claw-chat-service              | 4002            | Postgres | 64         | 37        |
+| claw-connector-service         | 4003            | Postgres | 16         | 13        |
+| claw-routing-service           | 4004            | Postgres | 50         | 63        |
+| claw-memory-service            | 4005            | Postgres | 12         | 46        |
+| claw-file-service              | 4006            | Postgres | 15         | 14        |
+| claw-audit-service             | 4007            | Mongo    | 15         | 7         |
+| claw-ollama-service            | 4008            | Postgres | 17         | 34        |
+| claw-health-service            | 4009            | none     | 4          | 1         |
+| claw-client-logs-service       | 4010 (env-only) | Mongo    | 6          | 5         |
+| claw-server-logs-service       | 4011 (env-only) | Mongo    | 7          | 7         |
+| claw-image-service             | 4012            | Postgres | 9          | 9         |
+| claw-file-generation-service   | 4013            | Postgres | 7          | 7         |
+| claw-workspace-service         | 4014            | Postgres | 66         | 103       |
+| claw-agent-service             | 4015            | Postgres | 9          | 83        |
+| claw-research-service          | 4016            | Postgres | 14         | 16        |
+| claw-llamacpp-service          | 4017            | Postgres | 16         | 26        |
+| claw-payment-service           | 4018            | Postgres | 76         | 26        |
+| claw-threads-service           | 4019            | none     | 2          | 1         |
+| claw-thread-generation-service | 4020            | Postgres | 2          | 1         |
 
 Counts from `.ai/manifests/services.json` + `tests.json`. The
 env-only-port note for client-logs/server-logs is expanded in
@@ -57,7 +61,8 @@ env-only-port note for client-logs/server-logs is expanded in
 
 ## Test totals
 
-678 test files across the monorepo (`.ai/manifests/tests.json`). Every backend
+<!-- count:specFiles -->2298<!-- /count --> test files across the monorepo (`.ai/manifests/tests.json`). Every backend
+
 service, shared package and the frontend uses **vitest** (ADR-099). See
 [testing-map.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/testing-map.md).
 

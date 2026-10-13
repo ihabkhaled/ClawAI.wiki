@@ -1,0 +1,62 @@
+# claw-threads-service
+
+Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE.md](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/CLAUDE.md) · guide: [service guide](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-threads.md).
+
+| Property | Value |
+| --- | --- |
+| Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
+| Port | 4019 |
+| Database | postgresql |
+| Test files | 32 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+
+## Persistence models
+
+- `ThreadDeletedAccount`
+- `ThreadPublication`
+- `ThreadPublicationChangeRequest`
+- `ThreadPublicationComment`
+- `ThreadPublicationReaction`
+- `ThreadPublicationReader`
+- `ThreadPublicationReport`
+- `ThreadPublicationRevision`
+- `ThreadPublicationView`
+
+## HTTP API (29)
+
+| Method | Route | Source |
+| --- | --- | --- |
+| GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/health/controllers/health.controller.ts) |
+| GET | `/thread-publications-moderation/reports` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
+| PATCH | `/thread-publications-moderation/reports/:reportId` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
+| DELETE | `/thread-publications/:publicationId` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/cancel-generation` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/:publicationId/change-requests` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/change-requests/:requestId` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/:publicationId/export` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/:publicationId/generation-progress` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/:publicationId/generation-state` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/publish` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/retry-generation` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/revisions` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| GET | `/thread-publications/:publicationId/revisions/:revisionId/revalidation-state` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/unpublish` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/generations` | [publication-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-generation.controller.ts) |
+| GET | `/thread-publications/mine` | [publication-list.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-list.controller.ts) |
+| GET | `/thread-publications/public/:slug` | [publication-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-public.controller.ts) |
+| POST | `/thread-publications/public/:slug/change-requests` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| GET | `/thread-publications/public/:slug/comments` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| POST | `/thread-publications/public/:slug/comments` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| DELETE | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| GET | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| POST | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| POST | `/thread-publications/public/:slug/reader-view` | [publication-views.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-views.controller.ts) |
+| POST | `/thread-publications/public/:slug/reports` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| POST | `/thread-publications/public/:slug/view` | [publication-views.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-views.controller.ts) |
+| GET | `/thread-publications/public/discover` | [publication-discovery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-discovery.controller.ts) |
+| GET | `/thread-publications/public/sitemap` | [publication-discovery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-discovery.controller.ts) |
+
+## Events (inferred from source; verify before a critical change)
+
+- Publishes: `user.notification_requested`
+- Consumes: `threads.generation_completed`, `threads.generation_failed`, `user.deleted`

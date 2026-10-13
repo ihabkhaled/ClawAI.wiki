@@ -1,4 +1,4 @@
-> **Wiki source:** [`ihabkhaled/ClawAI/agents/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/agents/README.md) on the current `main` branch.
+> **Canonical source:** [`agents/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/agents/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Reviewer Roles
 

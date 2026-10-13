@@ -1,4 +1,4 @@
-> **Wiki source:** `docs/03-architecture/model-catalog-architecture.md` on `main`. Generated for the repository Wiki; source links point back to the code repository.
+> **Canonical source:** [`docs/03-architecture/model-catalog-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/model-catalog-architecture.md) — this page is rendered from it on every publish; edit the source.
 
 # Model Catalog Architecture
 
@@ -236,8 +236,10 @@ The catalog is seeded from `apps/claw-ollama-service/prisma/seed-catalog.ts`:
 
 ```bash
 cd apps/claw-ollama-service
-npx tsx prisma/seed-catalog.ts
+npm run seed:catalog
 ```
+
+ollama-service also seeds the catalog at boot (`CatalogSeedService.onApplicationBootstrap`).
 
 This creates **170** `ModelCatalogEntry` records — the length of `CATALOG_ENTRIES`
 in `src/modules/ollama/constants/catalog-entries.constants.ts`, which the seed
@@ -306,4 +308,3 @@ it is.
 
 Doc note: the internal-API section above correctly says `/internal/ollama` is not
 exposed via nginx. That is true, and it is not the exposure that matters here.
-

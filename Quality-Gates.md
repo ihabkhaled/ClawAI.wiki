@@ -1,4 +1,4 @@
-> **Wiki source:** [`ihabkhaled/ClawAI/testing/quality-gates.md`](https://github.com/ihabkhaled/ClawAI/blob/main/testing/quality-gates.md) on the current `main` branch.
+> **Canonical source:** [`testing/quality-gates.md`](https://github.com/ihabkhaled/ClawAI/blob/main/testing/quality-gates.md) — this page is rendered from it on every publish; edit the source.
 
 # Quality gates
 
@@ -9,7 +9,10 @@ lanes exist — keep them separate; do not substitute one for the other.
 
 ```bash
 npm run affected:list
-cd <touched-workspace> && npm run typecheck && npm run lint && npm test && npm run build
+# The hooks gate the change for its type (rules/23-git-commits-hooks-and-release-gates.md, gate matrix)
+git add <explicit paths>
+git commit -m "<type>(<scope>): <subject>" -m "Docs: updated <what>"
+git push origin <branch>
 ```
 
 Runs only the workspaces your diff actually touches (plus dependents of a
@@ -57,7 +60,3 @@ one-file PR.
 
 A change is release-ready only when its affected-lane gates are green AND
 `release:preflight` is green on the branch before merge to `main`.
-
-## Cheap landing (2026-10-03)
-
-Test only what changed: `npx eslint <files>`, `npx vitest related <files>`, typecheck per touched workspace, one push, then read GitHub CI. After a pull, rebuild shared `dist` and run `prisma generate` before trusting a gate. Every CI job gated on a changed workspace must build the shared packages first. Details: [rules/48](https://github.com/ihabkhaled/ClawAI/blob/main/rules/48-lint-and-test-only-what-changed.md), [skills/run-gates-once-and-land.md](https://github.com/ihabkhaled/ClawAI/blob/main/skills/run-gates-once-and-land.md).

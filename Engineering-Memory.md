@@ -1,4 +1,4 @@
-> **Wiki source:** [`memory/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/memory/README.md) on the current `main` branch.
+> **Canonical source:** [`memory/README.md`](https://github.com/ihabkhaled/ClawAI/blob/main/memory/README.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Engineering Memory
 

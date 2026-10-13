@@ -1,4 +1,4 @@
-> **Wiki source:** [`docs/02-business-product/feature-inventory.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/feature-inventory.md) on the current `main` branch. This page mirrors the repository documentation so the Wiki stays grounded in the codebase.
+> **Canonical source:** [`docs/02-business-product/feature-inventory.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/02-business-product/feature-inventory.md) — this page is rendered from it on every publish; edit the source.
 
 # ClawAI Feature Inventory
 

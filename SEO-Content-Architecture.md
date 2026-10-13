@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/05-frontend/seo-content-architecture.md`
+> **Canonical source:** [`docs/05-frontend/seo-content-architecture.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/seo-content-architecture.md) — this page is rendered from it on every publish; edit the source.
 
 # SEO content architecture — audit and plan
 
@@ -102,6 +102,21 @@ models where the product served 170, and to Claude Opus 4 where the deployment
 ran Opus 5. See §3 for what replaced it and why the boundary objection is
 answered rather than ignored.
 
+**Update (2026-09-30).** `/supported-models` now renders the SAME live roster the home
+page uses (`ModelRosterSection`: each provider with a real model count and a sample of
+real model names, plus a dialog with the full list), read from the connector catalog
+and empty when the catalog is unavailable. It is the public "models available" page
+and is in the sitemap (`/sitemaps/en/pages-1.xml` lists `/en/supported-models`,
+checked live 2026-09-30; the registry marks it `FeedEligibility.PUBLISHABLE` and
+`AdEligibility.INELIGIBLE`, so the roster changes no ad eligibility). The private
+`/models` dashboard stays authenticated. No new route was added: every home section
+already has its own indexed page (`/pricing`, `/supported-models`, `/how-it-works`,
+`/features`, `/coding-agent`, `/features/pay-as-you-go-credit`,
+`/features/administration-and-access-control`, `/local-first-ai`), and repeating a
+section's copy on a second URL is the thin, duplicated content the AdSense
+eligibility work guards against
+([adsense-eligibility.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/03-architecture/adsense-eligibility.md)).
+
 **Batch 3 deviation, discovered at build time:** this document names the
 cluster `/models`. That path is already taken — `src/app/(portal)/models/**`
 is a private, authenticated route (the model catalog/discovery dashboard
@@ -192,6 +207,46 @@ same capability. The pre-existing 9 sections on `/features`
 `FeaturesSecuritySection`) are unchanged; the new cluster is an additional
 "go deeper" section (`FeaturesCapabilityCardsSection`) beneath them, same
 pattern as the `/use-cases` batch above.
+
+**Flagship pages added 2026-09-26** (full-AI-workspace repositioning, slogan
+"Every AI, one workspace") — 11 more capability pages on the same route and
+component: `multimodal-ai`, `files-from-chat`, `smart-attachments`,
+`narrated-research-and-web-crawling`, `orchestration-labs`,
+`conversation-power-tools`, `read-aloud`, `image-generation`, `reliability`,
+`pay-as-you-go-credit`, `administration-and-access-control`. Copy lives in
+`constants/features-flagship-content/<locale>.constants.ts` and is merged into
+`FEATURES_CLUSTER_CONTENT_BY_LOCALE` by `mergeFeaturesClusterDictionary`, so
+the original six pages' files are untouched. The flagship set has its own
+review date (`FEATURES_FLAGSHIP_REVIEW_DATE`, via
+`getFeatureCapabilityReviewDate`). Every claim was audited against shipped
+code first; the audit's "do not claim" list is binding on edits:
+
+- no public status page (none exists — observability stays admin-side);
+- no signed/expiring upload URLs — only generated files expire (1 hour, then a
+  free rebuild);
+- no OCR, captcha solving or scraper sidecars as standard (off by default);
+- the provider breaker covers exhausted-credit accounts only, not outages;
+- no team workspaces, seats, invitations, SSO/SAML or SCIM — the
+  administration page says "not yet" in every locale, and
+  `marketing.home.enterprise.point3Body` no longer mentions SSO;
+- no plan-tier promises for gated features (image generation, read aloud,
+  vision helper, labs, file-generation allowances, video length are DB rows),
+  and no prices or top-up amounts (versioned price rows only);
+- pay-as-you-go credit is off until an operator enables it; gateways are
+  PayPal and Paymob, not Stripe.
+
+"15+ providers & smart routing", Coding Agent and local-first/privacy were
+NOT given new pages: they are already covered by `/model-providers`,
+`/features/model-routing-and-orchestration`, `/coding-agent`,
+`/local-first-ai` and `/security-and-privacy`, and a second page on the same
+topic would be thin duplicate content (rule 38). The homepage gained two
+positioning bands (`HomeValueBandSection` with `MARKETING_HOME_PAYG_BAND` and
+`MARKETING_HOME_TEAMS_BAND`) and the organisations band was reframed as
+local-first; the footer gained a Features column
+(`MARKETING_FOOTER_FEATURE_PATHS`, resolved server-side). Adding the pages
+raised `RSS_GLOBAL_MAX_ITEMS` to 4,000. Guarded by
+`features-flagship-content.test.ts` (discovery, real translations, audited
+omissions) and `repositioning-slogan-keys.test.ts` (slogan keys × 13 locales).
 
 ### F5 — no topical clusters exist
 
@@ -550,13 +605,13 @@ name with a signup CTA implying that model is included in a given tier.
 
 ### 8.2 Pages that changed shape or will not be built
 
-| Was planned                                                                          | Now                                                                                                                                       | Why                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/industries/healthcare`, `/industries/financial-services`, `/industries/government` | **Not built**                                                                                                                             | An industry page addressed to a regulated buyer is an implied offer of a contractual instrument. `public-launch-content/en.constants.ts` records that ClawAI offers **no data-processing agreement**. HIPAA needs a BAA; "designed for private deployment" does not discharge one. Blocked pending `docs/business/regulated-vertical-claims.md` |
-| `/industries/*` generally                                                            | Hub over **unregulated** verticals only                                                                                                   | Same reasoning; agencies, software teams, research and education carry no implied instrument                                                                                                                                                                                                                                                    |
-| `/compare/models/gpt-vs-claude` (model vs model)                                     | `/compare/models/*` reframed: **"how ClawAI's router chooses between them"**                                                              | Comparative advertising in `de fr it es pt` must compare verifiable material features objectively (Dir. 2006/114/EC art. 4; German UWG §6 is competitor-enforced). A page comparing two products we sell neither of, with benchmarks refused, substantiates nothing. A claim about **our own routing behaviour** is substantiable               |
-| `/best-ai-model/coding`                                                              | `/model-fit/coding` — _"Choosing a model for coding"_ (see note below — **not** `/models/for/coding`, the path this row originally named) | "Best" is an unsubstantiated superlative about third-party products, and §6 refuses benchmarks, so it is unsubstantiable **by construction**. Same intent, same traffic, no superlative                                                                                                                                                         |
-| "14 **verified** connectors"                                                         | "14 connectors", copy generated from the provider registry                                                                                | 8 of 14 have `webhooks: false` (three were flipped from `true` because they were lying); Bitbucket and Jira webhook verifiers are no-op stubs returning `signatureValid: true`; both calendars support exactly one write action. "Real-time sync" and "signature-verified" are false for specific connectors                                    |
+| Was planned                                                                          | Now                                                                                                                                       | Why                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/industries/healthcare`, `/industries/financial-services`, `/industries/government` | **Not built**                                                                                                                             | An industry page addressed to a regulated buyer is an implied offer of a contractual instrument. `public-launch-content/en.constants.ts` records that ClawAI offers **no data-processing agreement**. HIPAA needs a BAA; "designed for private deployment" does not discharge one. Blocked pending a regulated-vertical claims decision in `docs/business/` (not written yet) |
+| `/industries/*` generally                                                            | Hub over **unregulated** verticals only                                                                                                   | Same reasoning; agencies, software teams, research and education carry no implied instrument                                                                                                                                                                                                                                                                                  |
+| `/compare/models/gpt-vs-claude` (model vs model)                                     | `/compare/models/*` reframed: **"how ClawAI's router chooses between them"**                                                              | Comparative advertising in `de fr it es pt` must compare verifiable material features objectively (Dir. 2006/114/EC art. 4; German UWG §6 is competitor-enforced). A page comparing two products we sell neither of, with benchmarks refused, substantiates nothing. A claim about **our own routing behaviour** is substantiable                                             |
+| `/best-ai-model/coding`                                                              | `/model-fit/coding` — _"Choosing a model for coding"_ (see note below — **not** `/models/for/coding`, the path this row originally named) | "Best" is an unsubstantiated superlative about third-party products, and §6 refuses benchmarks, so it is unsubstantiable **by construction**. Same intent, same traffic, no superlative                                                                                                                                                                                       |
+| "14 **verified** connectors"                                                         | "14 connectors", copy generated from the provider registry                                                                                | 8 of 14 have `webhooks: false` (three were flipped from `true` because they were lying); Bitbucket and Jira webhook verifiers are no-op stubs returning `signatureValid: true`; both calendars support exactly one write action. "Real-time sync" and "signature-verified" are false for specific connectors                                                                  |
 
 **`/model-fit` route note (batch 5, built 2026-09-09), the "see note below" this
 table points to.** The row above originally read `/models/for/coding`. That
@@ -695,7 +750,7 @@ in one place.
 | 5     | `/best-ai-model` (or `/models/for/*`)                                                   | `/best-ai-model`   | **`/model-fit`** — `/models/for/*` and `/models-for/*` were both considered and rejected: both start with the literal string `/models`, so `PRIVATE_ROUTE_PREFIXES`'s `path.startsWith(prefix)` match blocks them exactly as hard as `/models` itself (§8.2 route note) | hub + 5 task pages (`coding`, `complex-reasoning`, `writing-and-editing`, `research-with-sources`, `private-local-workloads`) | `62feb4aeb`                                             | DONE          |
 | 6     | `/features`                                                                             | `/features`        | `/features` (unchanged URL, converted single page → hub)                                                                                                                                                                                                                | hub + 6 capability pages                                                                                                      | `3350f5c5b`                                             | DONE          |
 | 8     | `/prompts`                                                                              | `/prompts`         | `/prompts` (unchanged) — ad/feed eligibility decided explicitly in §8.2 (`ELIGIBLE` / `PUBLISHABLE`, same reasoning as `/learn/*`)                                                                                                                                      | hub + 7 prompt-writing guides                                                                                                 | `a9ecd6cd2`                                             | DONE          |
-| 7     | `/solutions`, `/industries`                                                             | —                  | **Not built** — `/industries/*` blocked pending `docs/business/regulated-vertical-claims.md` (§8.2); `/solutions` has no commit in this project's history                                                                                                               | —                                                                                                                             | —                                                       | **NOT BUILT** |
+| 7     | `/solutions`, `/industries`                                                             | —                  | **Not built** — `/industries/*` blocked pending a regulated-vertical claims decision in `docs/business/`, not written yet (§8.2); `/solutions` has no commit in this project's history                                                                                  | —                                                                                                                             | —                                                       | **NOT BUILT** |
 | 8     | `/tools`                                                                                | `/tools`           | **Not built** — no commit in this project's history                                                                                                                                                                                                                     | —                                                                                                                             | —                                                       | **NOT BUILT** |
 | 9     | Internal-link sweep, nav/footer clusters, final verification                            | —                  | —                                                                                                                                                                                                                                                                       | —                                                                                                                             | (this verification pass; no code changes were required) | DONE          |
 
@@ -803,4 +858,3 @@ today — registered in the content registry, sitemap, `llms.txt` and
 Lighthouse CI — and every pair page cross-links out to `/model-providers/*`,
 `/model-fit`, and `/learn/*`. Trigger to revisit: if search-console data
 shows `/compare/models` under-discovered relative to its sibling clusters.
-

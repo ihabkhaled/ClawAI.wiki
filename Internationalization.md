@@ -1,4 +1,4 @@
-> **Canonical source:** `docs/05-frontend/i18n-implementation.md`
+> **Canonical source:** [`docs/05-frontend/i18n-implementation.md`](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/i18n-implementation.md) — this page is rendered from it on every publish; edit the source.
 
 # Internationalization (i18n) Implementation
 
@@ -283,4 +283,3 @@ same keys and interpolation placeholders as English. This prevents missing or
 structurally incompatible translations from reaching production.
 
 The test iterates over all keys in `en.ts` and asserts they exist in every other locale file.
-
