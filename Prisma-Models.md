@@ -229,6 +229,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-threads-service
 
+- `ThreadBoardWord`
 - `ThreadDeletedAccount`
 - `ThreadPublication`
 - `ThreadPublicationChangeRequest`
