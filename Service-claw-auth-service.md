@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 196 (vitest) |
+| Test files | 198 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -47,7 +47,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (147)
+## HTTP API (149)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -172,6 +172,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/users/:id/entitlements` | [entitlements-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/entitlements-internal.controller.ts) |
 | GET | `/internal/users/:id/identity` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/internal/users/:id/speech-preferences` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
+| GET | `/internal/users/by-username/:username` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
+| POST | `/internal/users/public-profiles` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/notifications` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |
 | POST | `/notifications/:id/read` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |
 | GET | `/notifications/preferences` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |

@@ -237,6 +237,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadPublication`
 - `ThreadPublicationChangeRequest`
 - `ThreadPublicationComment`
+- `ThreadPublicationCommentMention`
+- `ThreadPublicationCommentReaction`
 - `ThreadPublicationReaction`
 - `ThreadPublicationReader`
 - `ThreadPublicationReport`

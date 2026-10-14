@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 88 (vitest) |
+| Test files | 101 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -17,6 +17,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublication`
 - `ThreadPublicationChangeRequest`
 - `ThreadPublicationComment`
+- `ThreadPublicationCommentMention`
+- `ThreadPublicationCommentReaction`
 - `ThreadPublicationReaction`
 - `ThreadPublicationReader`
 - `ThreadPublicationReport`
@@ -24,7 +26,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationView`
 
-## HTTP API (36)
+## HTTP API (39)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -53,6 +55,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/thread-publications/public/:slug/change-requests` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | GET | `/thread-publications/public/:slug/comments` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | POST | `/thread-publications/public/:slug/comments` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| DELETE | `/thread-publications/public/:slug/comments/:commentId/reaction` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| PUT | `/thread-publications/public/:slug/comments/:commentId/reaction` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| GET | `/thread-publications/public/:slug/comments/:rootId/replies` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | DELETE | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | GET | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | POST | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
