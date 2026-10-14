@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 101 (vitest) |
+| Test files | 105 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
