@@ -70,6 +70,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/plans/[id]/prices` | [(portal)/admin/plans/[id]/prices/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plans/[id]/prices/page.tsx) |
 | `/admin/plans/new` | [(portal)/admin/plans/new/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plans/new/page.tsx) |
 | `/admin/plans` | [(portal)/admin/plans/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plans/page.tsx) |
+| `/admin/plugins/curation` | [(portal)/admin/plugins/curation/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plugins/curation/page.tsx) |
 | `/admin/plugins` | [(portal)/admin/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plugins/page.tsx) |
 | `/admin/refunds` | [(portal)/admin/refunds/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/refunds/page.tsx) |
 | `/admin/roles/[id]` | [(portal)/admin/roles/[id]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/roles/[id]/page.tsx) |
@@ -137,6 +138,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/observability/users` | [(portal)/observability/users/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/observability/users/page.tsx) |
 | `/plan` | [(portal)/plan/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plan/page.tsx) |
 | `/plugins/[slug]` | [(portal)/plugins/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/[slug]/page.tsx) |
+| `/plugins/import` | [(portal)/plugins/import/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/import/page.tsx) |
 | `/plugins/installed` | [(portal)/plugins/installed/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/installed/page.tsx) |
 | `/plugins` | [(portal)/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/page.tsx) |
 | `/plugins/servers` | [(portal)/plugins/servers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/servers/page.tsx) |

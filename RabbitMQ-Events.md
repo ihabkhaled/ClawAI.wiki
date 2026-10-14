@@ -158,7 +158,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `user.deleted` | claw-auth-service | claw-plugin-service, claw-thread-generation-service, claw-threads-service |
 | `user.login` | claw-auth-service | claw-audit-service |
 | `user.logout` | claw-auth-service | claw-audit-service |
-| `user.notification_requested` | claw-threads-service | claw-auth-service |
+| `user.notification_requested` | claw-plugin-service, claw-threads-service | claw-auth-service |
 | `user.reactivated` | claw-auth-service | — |
 | `user.role_changed` | claw-auth-service | — |
 | `user.temporary_password_issued` | claw-auth-service | claw-audit-service |

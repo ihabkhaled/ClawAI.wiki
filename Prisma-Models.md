@@ -166,11 +166,19 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-plugin-service
 
+- `ImportedPlugin`
+- `ImportedPluginFile`
 - `McpServer`
 - `McpServerCredential`
 - `McpServerTool`
+- `PluginAdminAudit`
 - `PluginCatalogEntry`
+- `PluginChatConsent`
+- `PluginConsentRequest`
 - `PluginCredential`
+- `PluginHostRule`
+- `PluginImportAudit`
+- `PluginImportDraft`
 - `PluginInstall`
 - `PluginInvocation`
 - `PluginSetting`
