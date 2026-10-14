@@ -54,6 +54,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/supported-models` | [(marketing)/supported-models/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/supported-models/page.tsx) |
 | `/terms` | [(marketing)/terms/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/terms/page.tsx) |
 | `/threads/[slug]` | [(marketing)/threads/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/threads/[slug]/page.tsx) |
+| `/threads/board` | [(marketing)/threads/board/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/threads/board/page.tsx) |
 | `/threads/discover` | [(marketing)/threads/discover/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/threads/discover/page.tsx) |
 | `/use-cases/[task]` | [(marketing)/use-cases/[task]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/use-cases/[task]/page.tsx) |
 | `/use-cases` | [(marketing)/use-cases/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/use-cases/page.tsx) |
@@ -138,6 +139,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/plugins/[slug]` | [(portal)/plugins/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/[slug]/page.tsx) |
 | `/plugins/installed` | [(portal)/plugins/installed/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/installed/page.tsx) |
 | `/plugins` | [(portal)/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/page.tsx) |
+| `/plugins/servers` | [(portal)/plugins/servers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/servers/page.tsx) |
 | `/profile` | [(portal)/profile/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/profile/page.tsx) |
 | `/research/providers` | [(portal)/research/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/providers/page.tsx) |
 | `/research/runs` | [(portal)/research/runs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/runs/page.tsx) |

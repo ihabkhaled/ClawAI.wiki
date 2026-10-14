@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 74 (vitest) |
+| Test files | 84 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -24,7 +24,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationView`
 
-## HTTP API (33)
+## HTTP API (36)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -59,8 +59,11 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/thread-publications/public/:slug/reader-view` | [publication-views.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-views.controller.ts) |
 | POST | `/thread-publications/public/:slug/reports` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | POST | `/thread-publications/public/:slug/view` | [publication-views.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-views.controller.ts) |
+| GET | `/thread-publications/public/board` | [board-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board-public.controller.ts) |
+| GET | `/thread-publications/public/board/suggest` | [board-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board-public.controller.ts) |
 | GET | `/thread-publications/public/discover` | [publication-discovery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-discovery.controller.ts) |
 | GET | `/thread-publications/public/sitemap` | [publication-discovery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-discovery.controller.ts) |
+| GET | `/thread-publications/recommended-team` | [publication-recommended-team.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-recommended-team.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
