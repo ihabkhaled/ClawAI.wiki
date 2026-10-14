@@ -26,7 +26,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationView`
 
-## HTTP API (39)
+## HTTP API (40)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | DELETE | `/thread-publications/public/:slug/comments/:commentId/reaction` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | PUT | `/thread-publications/public/:slug/comments/:commentId/reaction` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | GET | `/thread-publications/public/:slug/comments/:rootId/replies` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
+| GET | `/thread-publications/public/:slug/comments/by-id/:commentId` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | DELETE | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | GET | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | POST | `/thread-publications/public/:slug/reactions` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
