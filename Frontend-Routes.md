@@ -156,6 +156,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/settings/devices/[deviceId]` | [(portal)/settings/devices/[deviceId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/settings/devices/[deviceId]/page.tsx) |
 | `/settings/devices` | [(portal)/settings/devices/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/settings/devices/page.tsx) |
 | `/settings` | [(portal)/settings/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/settings/page.tsx) |
+| `/threads/my/suggestions` | [(portal)/threads/my/suggestions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/threads/my/suggestions/page.tsx) |
 | `/threads` | [(portal)/threads/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/threads/page.tsx) |
 | `/threads/review/[publicationId]` | [(portal)/threads/review/[publicationId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/threads/review/[publicationId]/page.tsx) |
 | `/usage` | [(portal)/usage/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/usage/page.tsx) |
