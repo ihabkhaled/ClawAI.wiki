@@ -58,6 +58,7 @@ bug of 2026-05-10), keep that original date.
 
 ## Index
 
+- [Thread generation recovery](https://github.com/ihabkhaled/ClawAI/blob/main/memory/2026-10-27-thread-generation-recovery.md) — production retry and fallback lessons.
 - [Known Pitfalls](https://github.com/ihabkhaled/ClawAI/blob/main/memory/known-pitfalls.md) — the recurring traps (SSE, polling-on-error,
   authed SSE, i18n, FE/BE type mirroring, `localeCompare`).
 - [Architecture Decisions](https://github.com/ihabkhaled/ClawAI/blob/main/memory/architecture-decisions.md)
