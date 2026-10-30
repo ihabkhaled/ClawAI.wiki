@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 348 (vitest) |
+| Test files | 349 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -22,7 +22,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `MessageAttachment`
 - `PromptTemplate`
 
-## HTTP API (73)
+## HTTP API (74)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -48,6 +48,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/chat-messages/cost-ensemble` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | POST | `/chat-messages/decompose` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | POST | `/chat-messages/escalation-chain` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
+| POST | `/chat-messages/model-access` | [model-access.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/model-access.controller.ts) |
 | POST | `/chat-messages/parallel` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | POST | `/chat-messages/pipeline` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | POST | `/chat-messages/repair` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |

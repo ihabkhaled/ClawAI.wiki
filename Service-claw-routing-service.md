@@ -38,7 +38,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SeedExecution`
 - `TaxonomyRole`
 
-## HTTP API (75)
+## HTTP API (76)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -46,6 +46,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/assistant-models/:role/candidates` | [assistant-models-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/assistant-models/controllers/assistant-models-internal.controller.ts) |
 | GET | `/internal/router-models/context-window/:provider/:model` | [model-context-window-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-context-window-internal.controller.ts) |
 | GET | `/internal/router-models/costs/:provider/:model` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
+| POST | `/internal/router-models/costs/classes` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
 | GET | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | POST | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | GET | `/router-models/costs/:provider/:model` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
