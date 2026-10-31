@@ -40,6 +40,7 @@ sources and should be re-derived when they drift.
 | [generated-file-map.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/generated-file-map.md)                   | What under `.ai/` is generated vs local; never hand-edit.                                                                                      |
 | [glossary-connector-vs-local.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/glossary-connector-vs-local.md) | Owner vocabulary: "connector" = the cloud connector (`OLLAMA_CLOUD`), never local Ollama.                                                      |
 | [akinator-station-map.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/akinator-station-map.md)               | Ported Akinator method: station → what it asks → where its output lands in this repo.                                                          |
+| [akinator-always-on.md](https://github.com/ihabkhaled/ClawAI/blob/main/context/akinator-always-on.md)                   | Where the always-on Akinator pass triggers (tool by tool), what the in-repo copy contains and what it deliberately does not.                   |
 
 ## Authority hierarchy (higher wins on conflict)
 
