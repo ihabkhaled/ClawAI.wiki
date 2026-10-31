@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 125 (vitest) |
+| Test files | 134 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -27,7 +27,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationView`
 
-## HTTP API (44)
+## HTTP API (45)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/thread-publications/change-requests/mine` | [publication-list.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-list.controller.ts) |
 | POST | `/thread-publications/generations` | [publication-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-generation.controller.ts) |
 | GET | `/thread-publications/mine` | [publication-list.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-list.controller.ts) |
+| GET | `/thread-publications/mine/page` | [publication-list.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-list.controller.ts) |
 | GET | `/thread-publications/public/:slug` | [publication-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-public.controller.ts) |
 | POST | `/thread-publications/public/:slug/change-requests` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |
 | GET | `/thread-publications/public/:slug/change-requests/credits` | [publication-community.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-community.controller.ts) |

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 203 (vitest) |
+| Test files | 227 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -35,6 +35,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `RolePermission`
 - `SeedExecution`
 - `Session`
+- `SessionAdminAudit`
 - `SystemSetting`
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
@@ -47,7 +48,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (149)
+## HTTP API (162)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -133,6 +134,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/auth/password-reset/request` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
 | POST | `/auth/refresh` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
 | POST | `/auth/register` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
+| POST | `/auth/session-security/challenge` | [session-global.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-global.controller.ts) |
+| POST | `/auth/session-security/clear-logs` | [session-global.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-global.controller.ts) |
+| POST | `/auth/session-security/terminate-all` | [session-global.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-global.controller.ts) |
 | POST | `/auth/vscode/authorize/approve` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
 | POST | `/auth/vscode/authorize/details` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
 | POST | `/auth/vscode/authorize/exchange` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
@@ -188,9 +192,17 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/users/:id` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/:id` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/:id/activate` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| POST | `/users/:id/ban` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| POST | `/users/:id/password` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/:id/reactivate` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/:id/role` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| GET | `/users/:id/sessions` | [session-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-admin.controller.ts) |
+| DELETE | `/users/:id/sessions/:familyId/log` | [session-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-admin.controller.ts) |
+| POST | `/users/:id/sessions/:familyId/terminate` | [session-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-admin.controller.ts) |
+| DELETE | `/users/:id/sessions/logs` | [session-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-admin.controller.ts) |
+| POST | `/users/:id/sessions/terminate-all` | [session-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/sessions/controllers/session-admin.controller.ts) |
 | POST | `/users/:id/temporary-password` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| POST | `/users/:id/unban` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | DELETE | `/users/me` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/me` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | DELETE | `/users/me/email-change` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
@@ -198,8 +210,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/users/me/email-change` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | POST | `/users/me/email-change/resend` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | POST | `/users/me/email-change/verify-current` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| POST | `/users/me/heartbeat` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/me/password` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 | PATCH | `/users/me/preferences` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
+| GET | `/users/presence-summary` | [users.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 

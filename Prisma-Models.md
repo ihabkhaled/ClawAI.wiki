@@ -53,6 +53,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `RolePermission`
 - `SeedExecution`
 - `Session`
+- `SessionAdminAudit`
 - `SystemSetting`
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
