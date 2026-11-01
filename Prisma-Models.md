@@ -100,6 +100,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-image-service
 
+- `AudioGeneration`
+- `AudioGenerationAsset`
 - `ImageGeneration`
 - `ImageGenerationAsset`
 - `ImageGenerationEvent`

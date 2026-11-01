@@ -7,34 +7,45 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-image-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service) |
 | Port | 4012 |
 | Database | postgresql |
-| Test files | 48 (vitest) |
+| Test files | 56 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
+- `AudioGeneration`
+- `AudioGenerationAsset`
 - `ImageGeneration`
 - `ImageGenerationAsset`
 - `ImageGenerationEvent`
 - `VideoGeneration`
 - `VideoGenerationAsset`
 
-## HTTP API (18)
+## HTTP API (27)
 
 | Method | Route | Source |
 | --- | --- | --- |
+| GET | `/audio/:id` | [audio-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/audio-generation.controller.ts) |
+| POST | `/audio/:id/cancel` | [audio-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/audio-generation.controller.ts) |
+| POST | `/audio/:id/retry` | [audio-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/audio-generation.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/health/controllers/health.controller.ts) |
 | GET | `/images` | [image-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/image-generation.controller.ts) |
 | GET | `/images/:id` | [image-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/image-generation.controller.ts) |
 | POST | `/images/:id/cancel` | [image-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/image-generation.controller.ts) |
 | POST | `/images/:id/retry` | [image-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/image-generation.controller.ts) |
 | POST | `/images/:id/retry-alternate` | [image-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/image-generation.controller.ts) |
+| GET | `/internal/audio/:id` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
+| POST | `/internal/audio/:id/assistant-message` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
+| POST | `/internal/audio/:id/cancel` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
+| POST | `/internal/audio/generate` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
 | GET | `/internal/images/:generationId` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/:generationId/assistant-message` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
+| POST | `/internal/images/:generationId/cancel` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/:generationId/retry` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/:generationId/retry-alternate` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/generate` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | GET | `/internal/videos/:generationId` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
 | POST | `/internal/videos/:generationId/assistant-message` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
+| POST | `/internal/videos/:generationId/cancel` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
 | POST | `/internal/videos/generate` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
 | GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/videos/:id` | [video-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/video-generation.controller.ts) |
