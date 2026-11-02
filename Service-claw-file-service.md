@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service) |
 | Port | 4006 |
 | Database | postgresql |
-| Test files | 85 (vitest) |
+| Test files | 86 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,7 +16,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FileChunk`
 - `PublishedArtifact`
 
-## HTTP API (35)
+## HTTP API (36)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/files/:id/processing/cancel` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
 | GET | `/files/download/:id` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
 | POST | `/files/extract-text` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
+| POST | `/files/transcribe-text` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
 | POST | `/files/upload` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
 | DELETE | `/files/upload/chunked/:uploadId` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
 | POST | `/files/upload/chunked/:uploadId/chunks/:index` | [files.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files.controller.ts) |
