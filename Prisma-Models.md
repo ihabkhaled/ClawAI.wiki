@@ -256,6 +256,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadPublicationReport`
 - `ThreadPublicationRevision`
 - `ThreadPublicationSearchDoc`
+- `ThreadPublicationTranslation`
 - `ThreadPublicationView`
 
 ## claw-workspace-service
