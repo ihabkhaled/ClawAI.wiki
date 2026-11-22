@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-routing-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service) |
 | Port | 4004 |
 | Database | postgresql |
-| Test files | 126 (vitest) |
+| Test files | 127 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -38,7 +38,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SeedExecution`
 - `TaxonomyRole`
 
-## HTTP API (76)
+## HTTP API (77)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -47,6 +47,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/router-models/context-window/:provider/:model` | [model-context-window-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-context-window-internal.controller.ts) |
 | GET | `/internal/router-models/costs/:provider/:model` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
 | POST | `/internal/router-models/costs/classes` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
+| GET | `/internal/router-models/visibility` | [model-visibility-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-visibility-internal.controller.ts) |
 | GET | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | POST | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | GET | `/router-models/costs/:provider/:model` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
