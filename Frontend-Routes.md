@@ -33,6 +33,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/delivery-shipping` | [(marketing)/delivery-shipping/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/delivery-shipping/page.tsx) |
 | `/faq` | [(marketing)/faq/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/faq/page.tsx) |
 | `/features/[capability]` | [(marketing)/features/[capability]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/[capability]/page.tsx) |
+| `/features/live-intelligence` | [(marketing)/features/live-intelligence/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/live-intelligence/page.tsx) |
 | `/features` | [(marketing)/features/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/page.tsx) |
 | `/features/threads` | [(marketing)/features/threads/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/threads/page.tsx) |
 | `/how-it-works` | [(marketing)/how-it-works/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-it-works/page.tsx) |
@@ -65,6 +66,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/billing` | [(portal)/admin/billing/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/billing/page.tsx) |
 | `/admin/deployment` | [(portal)/admin/deployment/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/deployment/page.tsx) |
 | `/admin/feedback` | [(portal)/admin/feedback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/feedback/page.tsx) |
+| `/admin/live` | [(portal)/admin/live/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/live/page.tsx) |
 | `/admin` | [(portal)/admin/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/page.tsx) |
 | `/admin/payment-gateways` | [(portal)/admin/payment-gateways/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/payment-gateways/page.tsx) |
 | `/admin/plans/[id]/edit` | [(portal)/admin/plans/[id]/edit/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/plans/[id]/edit/page.tsx) |
@@ -122,6 +124,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/context` | [(portal)/context/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/context/page.tsx) |
 | `/dashboard` | [(portal)/dashboard/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/dashboard/page.tsx) |
 | `/files` | [(portal)/files/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/files/page.tsx) |
+| `/live` | [(portal)/live/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/live/page.tsx) |
 | `/logs` | [(portal)/logs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/logs/page.tsx) |
 | `/memory` | [(portal)/memory/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/memory/page.tsx) |
 | `/models/catalog` | [(portal)/models/catalog/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/models/catalog/page.tsx) |

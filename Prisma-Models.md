@@ -108,6 +108,25 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `VideoGeneration`
 - `VideoGenerationAsset`
 
+## claw-live-service
+
+- `LiveBillingState`
+- `LiveEnhancement`
+- `LiveFeedEvent`
+- `LiveFeedEventVersion`
+- `LiveMemorySnapshot`
+- `LivePolicyVersion`
+- `LiveProcessingRun`
+- `LiveProviderCost`
+- `LiveRunTombstone`
+- `LiveSessionCoverage`
+- `LiveStream`
+- `LiveTranscriptSegment`
+- `LiveTranslation`
+- `LiveUsageCharge`
+- `LiveUsageMonth`
+- `LiveViewerSession`
+
 ## claw-llamacpp-service
 
 - `BinaryRelease`

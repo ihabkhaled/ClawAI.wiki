@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service) |
 | Port | 4006 |
 | Database | postgresql |
-| Test files | 86 (vitest) |
+| Test files | 88 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,7 +16,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FileChunk`
 - `PublishedArtifact`
 
-## HTTP API (36)
+## HTTP API (37)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -53,6 +53,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/files/store-generated-audio` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/store-generated-video` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/store-image` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
+| POST | `/internal/files/transcribe-chunk` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/upload-internal` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/public/artifacts/:publicId` | [public-artifacts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/artifacts/controllers/public-artifacts.controller.ts) |

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-generation-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-generation-service) |
 | Port | 4013 |
 | Database | postgresql |
-| Test files | 20 (vitest) |
+| Test files | 21 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,7 +16,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FileGenerationAsset`
 - `FileGenerationEvent`
 
-## HTTP API (10)
+## HTTP API (11)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/file-generations/:generationId` | [internal-file-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-generation-service/src/modules/file-generation/controllers/internal-file-generation.controller.ts) |
 | POST | `/internal/file-generations/:generationId/retry` | [internal-file-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-generation-service/src/modules/file-generation/controllers/internal-file-generation.controller.ts) |
 | POST | `/internal/file-generations/generate` | [internal-file-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-generation-service/src/modules/file-generation/controllers/internal-file-generation.controller.ts) |
+| POST | `/internal/file-generations/render-pdf` | [internal-file-generation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-generation-service/src/modules/file-generation/controllers/internal-file-generation.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 

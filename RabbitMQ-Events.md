@@ -109,6 +109,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `health.check` | — | — |
 | `image.failed` | claw-image-service | — |
 | `image.generated` | — | — |
+| `live.run_ended` | claw-live-service | — |
 | `llamacpp.binary.installed` | claw-llamacpp-service | claw-audit-service |
 | `llamacpp.binary.updated` | claw-llamacpp-service | claw-audit-service |
 | `llamacpp.model.crashed` | claw-llamacpp-service | claw-audit-service, claw-routing-service |
@@ -155,7 +156,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `user.activated` | claw-auth-service | claw-audit-service |
 | `user.created` | claw-auth-service | — |
 | `user.deactivated` | claw-auth-service | — |
-| `user.deleted` | claw-auth-service | claw-plugin-service, claw-thread-generation-service, claw-threads-service |
+| `user.deleted` | claw-auth-service | claw-live-service, claw-plugin-service, claw-thread-generation-service, claw-threads-service |
 | `user.login` | claw-auth-service | claw-audit-service |
 | `user.logout` | claw-auth-service | claw-audit-service |
 | `user.notification_requested` | claw-plugin-service, claw-threads-service | claw-auth-service |

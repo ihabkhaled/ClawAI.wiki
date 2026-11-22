@@ -1,0 +1,65 @@
+# claw-live-service
+
+Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE.md](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/CLAUDE.md) · guide: [service guide](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-live.md).
+
+| Property | Value |
+| --- | --- |
+| Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
+| Port | 4022 |
+| Database | postgresql |
+| Test files | 76 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+
+## Persistence models
+
+- `LiveBillingState`
+- `LiveEnhancement`
+- `LiveFeedEvent`
+- `LiveFeedEventVersion`
+- `LiveMemorySnapshot`
+- `LivePolicyVersion`
+- `LiveProcessingRun`
+- `LiveProviderCost`
+- `LiveRunTombstone`
+- `LiveSessionCoverage`
+- `LiveStream`
+- `LiveTranscriptSegment`
+- `LiveTranslation`
+- `LiveUsageCharge`
+- `LiveUsageMonth`
+- `LiveViewerSession`
+
+## HTTP API (25)
+
+| Method | Route | Source |
+| --- | --- | --- |
+| GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/health/controllers/health.controller.ts) |
+| GET | `/live/admin/overview` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
+| GET | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
+| PUT | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
+| POST | `/live/admin/policy/rollback` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
+| POST | `/live/admin/runs/:runId/stop` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
+| POST | `/live/events/:eventId/enhance` | [enhance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/enhance/controllers/enhance.controller.ts) |
+| GET | `/live/events/:eventId/versions` | [history.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/history/controllers/history.controller.ts) |
+| DELETE | `/live/history` | [deletion.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/deletion/controllers/deletion.controller.ts) |
+| GET | `/live/history` | [history.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/history/controllers/history.controller.ts) |
+| DELETE | `/live/history/:sessionId` | [deletion.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/deletion/controllers/deletion.controller.ts) |
+| GET | `/live/history/:sessionId/events` | [history.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/history/controllers/history.controller.ts) |
+| POST | `/live/history/:sessionId/export` | [history.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/history/controllers/history.controller.ts) |
+| POST | `/live/sessions` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| DELETE | `/live/sessions/:sessionId` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| PATCH | `/live/sessions/:sessionId` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| POST | `/live/sessions/:sessionId/approve-credits` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| POST | `/live/sessions/:sessionId/audio` | [live-capture.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-capture.controller.ts) |
+| POST | `/live/sessions/:sessionId/close` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| POST | `/live/sessions/:sessionId/heartbeat` | [live-sessions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sessions.controller.ts) |
+| GET | `/live/sessions/:sessionId/stream` | [live-stream.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/realtime/controllers/live-stream.controller.ts) |
+| POST | `/live/sources/resolve` | [live-sources.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-sources.controller.ts) |
+| GET | `/live/streams/:streamId/hls/:file` | [hls-proxy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sources/controllers/hls-proxy.controller.ts) |
+| GET | `/live/streams/:streamId/hls/p` | [hls-proxy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sources/controllers/hls-proxy.controller.ts) |
+| GET | `/live/usage` | [live-usage.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-usage.controller.ts) |
+
+## Events (inferred from source; verify before a critical change)
+
+- Publishes: `live.run_ended`
+- Consumes: `user.deleted`
