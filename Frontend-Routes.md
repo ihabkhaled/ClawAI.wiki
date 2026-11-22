@@ -30,6 +30,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/compare/qwen` | [(marketing)/compare/qwen/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/compare/qwen/page.tsx) |
 | `/contact` | [(marketing)/contact/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/contact/page.tsx) |
 | `/cookies` | [(marketing)/cookies/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/cookies/page.tsx) |
+| `/delivery-shipping` | [(marketing)/delivery-shipping/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/delivery-shipping/page.tsx) |
 | `/faq` | [(marketing)/faq/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/faq/page.tsx) |
 | `/features/[capability]` | [(marketing)/features/[capability]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/[capability]/page.tsx) |
 | `/features` | [(marketing)/features/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/page.tsx) |
@@ -49,6 +50,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/privacy` | [(marketing)/privacy/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/privacy/page.tsx) |
 | `/prompts/[topic]` | [(marketing)/prompts/[topic]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/prompts/[topic]/page.tsx) |
 | `/prompts` | [(marketing)/prompts/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/prompts/page.tsx) |
+| `/refund-cancellation` | [(marketing)/refund-cancellation/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/refund-cancellation/page.tsx) |
 | `/security-and-privacy` | [(marketing)/security-and-privacy/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/security-and-privacy/page.tsx) |
 | `/share/chat/[publicShareId]` | [(marketing)/share/chat/[publicShareId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/share/chat/[publicShareId]/page.tsx) |
 | `/supported-models` | [(marketing)/supported-models/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/supported-models/page.tsx) |
