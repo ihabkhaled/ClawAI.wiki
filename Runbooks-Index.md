@@ -122,3 +122,4 @@
 - [runbook-video-generation-failure.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-video-generation-failure.md) — a video job stuck, timed out or failed
 - [runbook-video-generation-failure.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-video-generation-failure.md)
 - [runbook-stale-shared-dist-after-pull.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-stale-shared-dist-after-pull.md)
+- [runbook-smart-app-control-blocks-native-binaries.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-smart-app-control-blocks-native-binaries.md) — local tests fail with "An Application Control policy has blocked this file"
