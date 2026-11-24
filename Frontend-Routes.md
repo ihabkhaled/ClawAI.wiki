@@ -34,6 +34,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/faq` | [(marketing)/faq/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/faq/page.tsx) |
 | `/features/[capability]` | [(marketing)/features/[capability]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/[capability]/page.tsx) |
 | `/features/live-intelligence` | [(marketing)/features/live-intelligence/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/live-intelligence/page.tsx) |
+| `/features/live-intelligence/platforms` | [(marketing)/features/live-intelligence/platforms/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/live-intelligence/platforms/page.tsx) |
 | `/features` | [(marketing)/features/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/page.tsx) |
 | `/features/threads` | [(marketing)/features/threads/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/threads/page.tsx) |
 | `/how-it-works` | [(marketing)/how-it-works/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-it-works/page.tsx) |
