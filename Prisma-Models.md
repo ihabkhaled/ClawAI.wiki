@@ -61,6 +61,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `User`
 - `UserCreditWallet`
 - `UserDeletionOutboxEvent`
+- `UserDevice`
 - `UserNotification`
 - `UserNotificationPreference`
 - `UserPlanAssignment`

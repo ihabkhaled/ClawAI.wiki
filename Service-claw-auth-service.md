@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 228 (vitest) |
+| Test files | 252 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -43,12 +43,13 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `User`
 - `UserCreditWallet`
 - `UserDeletionOutboxEvent`
+- `UserDevice`
 - `UserNotification`
 - `UserNotificationPreference`
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (162)
+## HTTP API (165)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -115,9 +116,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/admin/usage-explorer/users/:userId` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
 | GET | `/admin/usage-explorer/users/:userId/requests` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
 | GET | `/admin/usage-explorer/users/export` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
+| GET | `/admin/users/:userId/linked-accounts` | [admin-linked-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/anti-abuse/controllers/admin-linked-accounts.controller.ts) |
 | GET | `/admin/users/:userId/plan-overview` | [admin-user-statistics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-user-statistics.controller.ts) |
 | GET | `/admin/users/:userId/usage-breakdown` | [admin-user-statistics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-user-statistics.controller.ts) |
 | GET | `/admin/users/:userId/usage-statistics` | [admin-user-statistics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-user-statistics.controller.ts) |
+| POST | `/auth/bot-check/challenge` | [bot-check.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/bot-check.controller.ts) |
+| GET | `/auth/bot-check/config` | [bot-check.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/bot-check.controller.ts) |
 | POST | `/auth/email-change/confirm` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
 | POST | `/auth/email-verification/confirm` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
 | POST | `/auth/email-verification/resend` | [auth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/auth.controller.ts) |
