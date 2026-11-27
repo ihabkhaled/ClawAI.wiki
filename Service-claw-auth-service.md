@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 252 (vitest) |
+| Test files | 253 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -49,7 +49,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (165)
+## HTTP API (167)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -106,6 +106,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | PATCH | `/admin/roles/:id` | [roles.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/roles/controllers/roles.controller.ts) |
 | PUT | `/admin/roles/:id/permissions` | [roles.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/roles/controllers/roles.controller.ts) |
 | GET | `/admin/roles/permissions` | [roles.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/roles/controllers/roles.controller.ts) |
+| GET | `/admin/security/sign-up/email-check` | [admin-signup-protection.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/anti-abuse/controllers/admin-signup-protection.controller.ts) |
+| GET | `/admin/security/sign-up/status` | [admin-signup-protection.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/anti-abuse/controllers/admin-signup-protection.controller.ts) |
 | GET | `/admin/settings` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
 | GET | `/admin/settings/:key` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
 | PUT | `/admin/settings/:key` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
