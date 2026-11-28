@@ -81,6 +81,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/roles/[id]` | [(portal)/admin/roles/[id]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/roles/[id]/page.tsx) |
 | `/admin/roles` | [(portal)/admin/roles/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/roles/page.tsx) |
 | `/admin/runtime-progress` | [(portal)/admin/runtime-progress/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/runtime-progress/page.tsx) |
+| `/admin/security/abuse` | [(portal)/admin/security/abuse/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/abuse/page.tsx) |
 | `/admin/security/sessions` | [(portal)/admin/security/sessions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/sessions/page.tsx) |
 | `/admin/security/sign-up` | [(portal)/admin/security/sign-up/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/sign-up/page.tsx) |
 | `/admin/smart-router/model-costs` | [(portal)/admin/smart-router/model-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/model-costs/page.tsx) |
