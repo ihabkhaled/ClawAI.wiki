@@ -216,7 +216,9 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchPlatform`
 - `ResearchRun`
+- `ResearchSource`
 - `RuntimeCrawlConfig`
 - `RuntimeCrawlPage`
 - `RuntimeCrawlRun`

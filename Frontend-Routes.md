@@ -152,6 +152,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/plugins` | [(portal)/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/page.tsx) |
 | `/plugins/servers` | [(portal)/plugins/servers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/servers/page.tsx) |
 | `/profile` | [(portal)/profile/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/profile/page.tsx) |
+| `/research/platforms` | [(portal)/research/platforms/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/platforms/page.tsx) |
 | `/research/providers` | [(portal)/research/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/providers/page.tsx) |
 | `/research/runs` | [(portal)/research/runs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/runs/page.tsx) |
 | `/routing/adaptive-insights` | [(portal)/routing/adaptive-insights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/routing/adaptive-insights/page.tsx) |

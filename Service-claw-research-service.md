@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 75 (vitest) |
+| Test files | 89 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,14 +16,16 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchPlatform`
 - `ResearchRun`
+- `ResearchSource`
 - `RuntimeCrawlConfig`
 - `RuntimeCrawlPage`
 - `RuntimeCrawlRun`
 - `SearchProvider`
 - `SearchRun`
 
-## HTTP API (26)
+## HTTP API (32)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -39,6 +41,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | PATCH | `/research/fetch-strategies/:kind` | [fetch-strategy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch-strategy.controller.ts) |
 | GET | `/research/fetch/jobs` | [fetch.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch.controller.ts) |
 | GET | `/research/fetch/jobs/:id` | [fetch.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch.controller.ts) |
+| GET | `/research/platforms` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
+| POST | `/research/platforms` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
+| DELETE | `/research/platforms/:id` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
+| GET | `/research/platforms/:id` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
+| PATCH | `/research/platforms/:id` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
+| POST | `/research/platforms/:id/test` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
 | GET | `/research/runs` | [research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research.controller.ts) |
 | POST | `/research/runs` | [research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research.controller.ts) |
 | GET | `/research/runs/:id` | [research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research.controller.ts) |
