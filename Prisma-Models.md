@@ -30,6 +30,9 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-auth-service
 
+- `AbuseSignal`
+- `AbuseSuspension`
+- `BannedDeviceMark`
 - `CreditFreeAllowanceUsage`
 - `CreditLedgerEntry`
 - `CreditPackage`

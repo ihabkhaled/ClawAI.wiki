@@ -7,11 +7,14 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 254 (vitest) |
+| Test files | 267 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
+- `AbuseSignal`
+- `AbuseSuspension`
+- `BannedDeviceMark`
 - `CreditFreeAllowanceUsage`
 - `CreditLedgerEntry`
 - `CreditPackage`
@@ -49,7 +52,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (167)
+## HTTP API (169)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -118,6 +121,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/admin/usage-explorer/users/:userId` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
 | GET | `/admin/usage-explorer/users/:userId/requests` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
 | GET | `/admin/usage-explorer/users/export` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
+| GET | `/admin/users/:userId/abuse` | [admin-abuse.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/abuse-defense/controllers/admin-abuse.controller.ts) |
 | GET | `/admin/users/:userId/linked-accounts` | [admin-linked-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/anti-abuse/controllers/admin-linked-accounts.controller.ts) |
 | GET | `/admin/users/:userId/plan-overview` | [admin-user-statistics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-user-statistics.controller.ts) |
 | GET | `/admin/users/:userId/usage-breakdown` | [admin-user-statistics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-user-statistics.controller.ts) |
@@ -151,6 +155,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/credit/me/ledger` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/credit/packages` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/health/controllers/health.controller.ts) |
+| POST | `/internal/abuse/signals` | [abuse-signals-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/abuse-defense/controllers/abuse-signals-internal.controller.ts) |
 | GET | `/internal/billing-metrics/provider-costs` | [provider-cost-metrics-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/provider-cost-metrics-internal.controller.ts) |
 | POST | `/internal/credit/finalize` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | GET | `/internal/credit/packages` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |

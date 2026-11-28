@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-routing-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service) |
 | Port | 4004 |
 | Database | postgresql |
-| Test files | 128 (vitest) |
+| Test files | 135 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -38,7 +38,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SeedExecution`
 - `TaxonomyRole`
 
-## HTTP API (77)
+## HTTP API (78)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -88,6 +88,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/routing/evaluate-v2` | [route-evaluator.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/route-evaluator/controllers/route-evaluator.controller.ts) |
 | POST | `/routing/learning-loop/feedback` | [learning-loop.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/learning-loop/controllers/learning-loop.controller.ts) |
 | GET | `/routing/learning-loop/profile/:profileKey` | [learning-loop.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/learning-loop/controllers/learning-loop.controller.ts) |
+| GET | `/routing/model-sizes` | [model-size.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-size.controller.ts) |
 | GET | `/routing/models` | [router-models.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/router-models.controller.ts) |
 | POST | `/routing/models` | [router-models.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/router-models.controller.ts) |
 | DELETE | `/routing/models/:id` | [router-models.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/router-models.controller.ts) |
