@@ -442,3 +442,10 @@ is wired is [skills/add-a-new-service.md](https://github.com/ihabkhaled/ClawAI/b
 - Runbook: [runbook-plugin-admin](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-plugin-admin.md) (ADR-187)
 - Runbooks: [add-a-catalog-plugin](https://github.com/ihabkhaled/ClawAI/blob/main/skills/add-a-catalog-plugin.md), [register-an-mcp-server-safely](https://github.com/ihabkhaled/ClawAI/blob/main/skills/register-an-mcp-server-safely.md)
 - Service rules: [apps/claw-plugin-service/CLAUDE.md](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/CLAUDE.md)
+
+## Tool names are trimmed with a loop (2026-11-29)
+
+`toLocalToolName` (the `plugin_<slug>_<tool>` local name of a server's tool) trims leading and trailing underscores
+with a loop instead of `/^_+|_+$/g`, which was quadratic on a long run of underscores (200,000: 16 s). The result is
+the same for every input (compared on 20,000 generated names); the name is cut to `LOCAL_TOOL_NAME_MAX` first, so
+the loop is a safeguard.

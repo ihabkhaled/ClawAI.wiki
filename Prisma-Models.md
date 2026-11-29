@@ -115,6 +115,31 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-live-service
 
+- `HighlightAsset`
+- `HighlightCandidate`
+- `HighlightClip`
+- `HighlightJob`
+- `HighlightJobModel`
+- `HighlightModelCall`
+- `HighlightOauthState`
+- `HighlightObservation`
+- `HighlightPolicyVersion`
+- `HighlightProviderCost`
+- `HighlightPublication`
+- `HighlightRendition`
+- `HighlightResearchNote`
+- `HighlightRightsAttestation`
+- `HighlightSignalBucket`
+- `HighlightStageRun`
+- `HighlightTombstone`
+- `HighlightTranscriptSegment`
+- `HighlightUsageCharge`
+- `HighlightVote`
+- `HighlightWorkUnit`
+- `HighlightYoutubeAccount`
+- `HighlightYoutubeAppConfig`
+- `HighlightYoutubeQuotaDay`
+- `HighlightYoutubeUserQuotaDay`
 - `LiveBillingState`
 - `LiveEnhancement`
 - `LiveFeedEvent`
