@@ -67,6 +67,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/billing` | [(portal)/admin/billing/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/billing/page.tsx) |
 | `/admin/deployment` | [(portal)/admin/deployment/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/deployment/page.tsx) |
 | `/admin/feedback` | [(portal)/admin/feedback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/feedback/page.tsx) |
+| `/admin/highlights` | [(portal)/admin/highlights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/highlights/page.tsx) |
 | `/admin/live` | [(portal)/admin/live/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/live/page.tsx) |
 | `/admin` | [(portal)/admin/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/page.tsx) |
 | `/admin/payment-gateways` | [(portal)/admin/payment-gateways/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/payment-gateways/page.tsx) |
@@ -127,6 +128,10 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/context` | [(portal)/context/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/context/page.tsx) |
 | `/dashboard` | [(portal)/dashboard/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/dashboard/page.tsx) |
 | `/files` | [(portal)/files/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/files/page.tsx) |
+| `/highlights/[jobId]` | [(portal)/highlights/[jobId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/[jobId]/page.tsx) |
+| `/highlights/new` | [(portal)/highlights/new/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/new/page.tsx) |
+| `/highlights` | [(portal)/highlights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/page.tsx) |
+| `/highlights/youtube/callback` | [(portal)/highlights/youtube/callback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/youtube/callback/page.tsx) |
 | `/live` | [(portal)/live/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/live/page.tsx) |
 | `/logs` | [(portal)/logs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/logs/page.tsx) |
 | `/memory` | [(portal)/memory/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/memory/page.tsx) |

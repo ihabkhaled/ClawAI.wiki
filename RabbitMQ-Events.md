@@ -107,8 +107,8 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `file.video_process_requested` | claw-file-service | claw-audit-service |
 | `file_generation.failed` | — | — |
 | `health.check` | — | — |
-| `highlight.job_finished` | — | — |
-| `highlight.publication_finished` | — | — |
+| `highlight.job_finished` | claw-live-service | — |
+| `highlight.publication_finished` | claw-live-service | — |
 | `image.failed` | claw-image-service | — |
 | `image.generated` | — | — |
 | `live.run_ended` | claw-live-service | — |
@@ -161,7 +161,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `user.deleted` | claw-auth-service | claw-live-service, claw-plugin-service, claw-thread-generation-service, claw-threads-service |
 | `user.login` | claw-auth-service | claw-audit-service |
 | `user.logout` | claw-auth-service | claw-audit-service |
-| `user.notification_requested` | claw-plugin-service, claw-threads-service | claw-auth-service |
+| `user.notification_requested` | claw-live-service, claw-plugin-service, claw-threads-service | claw-auth-service |
 | `user.reactivated` | claw-auth-service | — |
 | `user.role_changed` | claw-auth-service | — |
 | `user.temporary_password_issued` | claw-auth-service | claw-audit-service |

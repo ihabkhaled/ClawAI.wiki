@@ -130,6 +130,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightResearchNote`
 - `HighlightRightsAttestation`
 - `HighlightSignalBucket`
+- `HighlightSpendReservation`
 - `HighlightStageRun`
 - `HighlightTombstone`
 - `HighlightTranscriptSegment`
