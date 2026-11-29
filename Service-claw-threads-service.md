@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 140 (vitest) |
+| Test files | 142 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -28,7 +28,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationTranslation`
 - `ThreadPublicationView`
 
-## HTTP API (45)
+## HTTP API (46)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -49,6 +49,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/thread-publications/:publicationId/retry-generation` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | POST | `/thread-publications/:publicationId/revisions` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | GET | `/thread-publications/:publicationId/revisions/:revisionId/revalidation-state` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
+| POST | `/thread-publications/:publicationId/safety-resolution` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | POST | `/thread-publications/:publicationId/unpublish` | [publication-owner.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-owner.controller.ts) |
 | GET | `/thread-publications/board` | [board.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board.controller.ts) |
 | GET | `/thread-publications/board/suggest` | [board.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/board/controllers/board.controller.ts) |
