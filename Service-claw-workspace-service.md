@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-workspace-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service) |
 | Port | 4014 |
 | Database | postgresql |
-| Test files | 125 (vitest) |
+| Test files | 126 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models

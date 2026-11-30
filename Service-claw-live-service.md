@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 192 (vitest) |
+| Test files | 201 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -55,7 +55,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (69)
+## HTTP API (72)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -76,6 +76,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/admin/policy` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
 | PUT | `/highlights/admin/policy` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
 | POST | `/highlights/admin/policy/rollback` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
+| GET | `/highlights/admin/users/:userId/usage` | [highlight-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-admin.controller.ts) |
 | GET | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
 | PUT | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
 | DELETE | `/highlights/clips/:id` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
@@ -109,6 +110,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | PUT | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
 | POST | `/live/admin/policy/rollback` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
 | POST | `/live/admin/runs/:runId/stop` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
+| GET | `/live/admin/users/:userId/usage` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
+| GET | `/live/config` | [live-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/access/controllers/live-config.controller.ts) |
 | POST | `/live/events/:eventId/enhance` | [enhance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/enhance/controllers/enhance.controller.ts) |
 | GET | `/live/events/:eventId/versions` | [history.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/history/controllers/history.controller.ts) |
 | DELETE | `/live/history` | [deletion.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/deletion/controllers/deletion.controller.ts) |
