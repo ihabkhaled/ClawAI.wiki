@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 176 (vitest) |
+| Test files | 181 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -55,10 +55,20 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (58)
+## HTTP API (68)
 
 | Method | Route | Source |
 | --- | --- | --- |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/health/controllers/health.controller.ts) |
 | GET | `/highlights/admin/jobs` | [highlight-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-admin.controller.ts) |
 | POST | `/highlights/admin/jobs/:id/stop` | [highlight-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-admin.controller.ts) |
