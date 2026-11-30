@@ -73,6 +73,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-chat-service
 
+- `ChatDailyUsage`
 - `ChatMessage`
 - `ChatMessageContextReceipt`
 - `ChatShare`
