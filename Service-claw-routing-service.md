@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-routing-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service) |
 | Port | 4004 |
 | Database | postgresql |
-| Test files | 141 (vitest) |
+| Test files | 142 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models

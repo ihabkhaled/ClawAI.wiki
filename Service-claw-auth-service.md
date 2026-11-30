@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 272 (vitest) |
+| Test files | 281 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -44,6 +44,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadJobBudgetCall`
 - `TokenUsageLedger`
 - `User`
+- `UserClientPresence`
 - `UserCreditWallet`
 - `UserDeletionOutboxEvent`
 - `UserDevice`
@@ -52,7 +53,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (169)
+## HTTP API (171)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -68,6 +69,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/admin/deployment/reset` | [deployment-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deployment/controllers/deployment-admin.controller.ts) |
 | GET | `/admin/deployment/run` | [deployment-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deployment/controllers/deployment-admin.controller.ts) |
 | POST | `/admin/deployment/trigger` | [deployment-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deployment/controllers/deployment-admin.controller.ts) |
+| GET | `/admin/observability/clients` | [admin-observability.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-observability.controller.ts) |
 | GET | `/admin/observability/filter-options` | [admin-observability.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-observability.controller.ts) |
 | GET | `/admin/observability/health` | [admin-observability.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-observability.controller.ts) |
 | GET | `/admin/observability/models` | [admin-observability.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-observability.controller.ts) |
@@ -189,6 +191,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/users/:id/speech-preferences` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/internal/users/by-username/:username` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | POST | `/internal/users/public-profiles` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/notifications` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |
 | POST | `/notifications/:id/read` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |
 | GET | `/notifications/preferences` | [notifications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/notifications/controllers/notifications.controller.ts) |

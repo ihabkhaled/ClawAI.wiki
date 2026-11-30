@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-audit-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service) |
 | Port | 4007 |
 | Database | mongodb |
-| Test files | 42 (vitest) |
+| Test files | 43 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
