@@ -104,6 +104,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `File`
 - `FileChunk`
 - `PublishedArtifact`
+- `TranscriptionPlatformCost`
 
 ## claw-image-service
 

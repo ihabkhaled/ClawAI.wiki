@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 433 (vitest) |
+| Test files | 434 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -23,7 +23,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `MessageAttachment`
 - `PromptTemplate`
 
-## HTTP API (75)
+## HTTP API (76)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -96,6 +96,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/chat-shares/sitemap-feed` | [chat-shares-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-shares/controllers/chat-shares-internal.controller.ts) |
 | POST | `/internal/chat/generate` | [chat-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-internal.controller.ts) |
 | POST | `/internal/chat/generate-stream` | [chat-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-internal.controller.ts) |
+| POST | `/internal/chat/generate/settle` | [chat-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-internal.controller.ts) |
 | GET | `/internal/chat/model-authorization-metrics` | [chat-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-internal.controller.ts) |
 | POST | `/internal/chat/threads/seeded` | [chat-threads-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-threads/controllers/chat-threads-internal.controller.ts) |
 | POST | `/internal/thread-snapshots/:threadId` | [thread-snapshot-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-threads/controllers/thread-snapshot-internal.controller.ts) |
