@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 115 (vitest) |
+| Test files | 127 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,6 +16,11 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchClaim`
+- `ResearchClaimEvidence`
+- `ResearchCostEntry`
+- `ResearchGovernanceConfig`
+- `ResearchPlanLimit`
 - `ResearchPlatform`
 - `ResearchRun`
 - `ResearchSource`
@@ -25,13 +30,15 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SearchProvider`
 - `SearchRun`
 
-## HTTP API (32)
+## HTTP API (40)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/health/health.controller.ts) |
+| POST | `/internal/research/citations/verify` | [citations-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/validation/controllers/citations-internal.controller.ts) |
 | POST | `/internal/research/fetch` | [fetch-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch-internal.controller.ts) |
 | POST | `/internal/research/runs` | [research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/research/crawl/runs` | [runtime-crawl.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/runtime-crawl/controllers/runtime-crawl.controller.ts) |
 | POST | `/research/crawl/runs` | [runtime-crawl.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/runtime-crawl/controllers/runtime-crawl.controller.ts) |
 | GET | `/research/crawl/runs/:id` | [runtime-crawl.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/runtime-crawl/controllers/runtime-crawl.controller.ts) |
@@ -41,6 +48,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | PATCH | `/research/fetch-strategies/:kind` | [fetch-strategy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch-strategy.controller.ts) |
 | GET | `/research/fetch/jobs` | [fetch.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch.controller.ts) |
 | GET | `/research/fetch/jobs/:id` | [fetch.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch.controller.ts) |
+| GET | `/research/governance` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
+| PATCH | `/research/governance` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
+| GET | `/research/governance/costs` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
+| DELETE | `/research/governance/plans/:planSlug` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
+| PUT | `/research/governance/plans/:planSlug` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
+| GET | `/research/governance/provider-health` | [research-governance.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/governance/controllers/research-governance.controller.ts) |
 | GET | `/research/platforms` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
 | POST | `/research/platforms` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
 | DELETE | `/research/platforms/:id` | [research-platform.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platforms/controllers/research-platform.controller.ts) |
