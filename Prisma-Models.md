@@ -252,6 +252,11 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ResearchClaimEvidence`
 - `ResearchCostEntry`
 - `ResearchGovernanceConfig`
+- `ResearchJob`
+- `ResearchJobConfig`
+- `ResearchJobPlanLimit`
+- `ResearchJobSource`
+- `ResearchMediaTranscription`
 - `ResearchPlanLimit`
 - `ResearchPlatform`
 - `ResearchRun`

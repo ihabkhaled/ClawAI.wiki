@@ -88,6 +88,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/security/sign-up` | [(portal)/admin/security/sign-up/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/sign-up/page.tsx) |
 | `/admin/smart-router/model-costs` | [(portal)/admin/smart-router/model-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/model-costs/page.tsx) |
 | `/admin/smart-router` | [(portal)/admin/smart-router/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/page.tsx) |
+| `/admin/speech-costs` | [(portal)/admin/speech-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/speech-costs/page.tsx) |
 | `/admin/suggestion-rules` | [(portal)/admin/suggestion-rules/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/suggestion-rules/page.tsx) |
 | `/admin/users/[id]/sessions` | [(portal)/admin/users/[id]/sessions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/users/[id]/sessions/page.tsx) |
 | `/admin/users` | [(portal)/admin/users/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/users/page.tsx) |
@@ -128,6 +129,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/connectors/providers` | [(portal)/connectors/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/connectors/providers/page.tsx) |
 | `/context` | [(portal)/context/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/context/page.tsx) |
 | `/dashboard` | [(portal)/dashboard/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/dashboard/page.tsx) |
+| `/deep-research` | [(portal)/deep-research/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/deep-research/page.tsx) |
 | `/files` | [(portal)/files/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/files/page.tsx) |
 | `/highlights/[jobId]` | [(portal)/highlights/[jobId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/[jobId]/page.tsx) |
 | `/highlights/new` | [(portal)/highlights/new/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/new/page.tsx) |
