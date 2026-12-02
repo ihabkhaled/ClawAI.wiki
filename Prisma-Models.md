@@ -126,6 +126,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightModelCall`
 - `HighlightOauthState`
 - `HighlightObservation`
+- `HighlightPickReplacement`
 - `HighlightPolicyVersion`
 - `HighlightProviderCost`
 - `HighlightPublication`
@@ -137,6 +138,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightStageRun`
 - `HighlightTombstone`
 - `HighlightTranscriptSegment`
+- `HighlightUpload`
 - `HighlightUsageCharge`
 - `HighlightVote`
 - `HighlightWorkUnit`

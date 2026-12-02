@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 224 (vitest) |
+| Test files | 244 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -20,6 +20,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightModelCall`
 - `HighlightOauthState`
 - `HighlightObservation`
+- `HighlightPickReplacement`
 - `HighlightPolicyVersion`
 - `HighlightProviderCost`
 - `HighlightPublication`
@@ -31,6 +32,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightStageRun`
 - `HighlightTombstone`
 - `HighlightTranscriptSegment`
+- `HighlightUpload`
 - `HighlightUsageCharge`
 - `HighlightVote`
 - `HighlightWorkUnit`
@@ -55,7 +57,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (72)
+## HTTP API (78)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -97,10 +99,16 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/jobs/:id/stream` | [highlight-stream.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/realtime/controllers/highlight-stream.controller.ts) |
 | GET | `/highlights/media/:token` | [highlight-media.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/delivery/controllers/highlight-media.controller.ts) |
 | POST | `/highlights/models/eligibility` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
+| GET | `/highlights/plans` | [highlight-plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/policy/controllers/highlight-plans.controller.ts) |
 | POST | `/highlights/publications/:id/cancel` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/publications/:id/retry` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/publications/:id/visibility` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/sources/probe` | [highlight-source-probe.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/media/controllers/highlight-source-probe.controller.ts) |
+| POST | `/highlights/uploads` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
+| DELETE | `/highlights/uploads/:id` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
+| GET | `/highlights/uploads/:id` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
+| POST | `/highlights/uploads/:id/chunks/:index` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
+| POST | `/highlights/uploads/:id/complete` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
 | GET | `/highlights/youtube/accounts` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
 | DELETE | `/highlights/youtube/accounts/:id` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
 | POST | `/highlights/youtube/oauth/complete` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
