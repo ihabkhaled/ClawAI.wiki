@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service) |
 | Port | 4006 |
 | Database | postgresql |
-| Test files | 109 (vitest) |
+| Test files | 128 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -17,7 +17,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `PublishedArtifact`
 - `TranscriptionPlatformCost`
 
-## HTTP API (39)
+## HTTP API (41)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -52,6 +52,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/files/metadata-internal/:id` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/publish-copy` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | DELETE | `/internal/files/published-copy/:id` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
+| POST | `/internal/files/scan` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
+| POST | `/internal/files/scan-stream` | [files-scan-stream.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-scan-stream.controller.ts) |
 | POST | `/internal/files/store-generated-audio` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/store-generated-video` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/store-image` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |

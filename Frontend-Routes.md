@@ -99,6 +99,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/agent/connect` | [(portal)/agent/connect/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/connect/page.tsx) |
 | `/agent/marketplace` | [(portal)/agent/marketplace/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/marketplace/page.tsx) |
 | `/agent` | [(portal)/agent/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/page.tsx) |
+| `/agent/pair` | [(portal)/agent/pair/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/pair/page.tsx) |
 | `/agent/recipe-runs/[runId]` | [(portal)/agent/recipe-runs/[runId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/recipe-runs/[runId]/page.tsx) |
 | `/agent/recipes` | [(portal)/agent/recipes/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/recipes/page.tsx) |
 | `/agent/repos` | [(portal)/agent/repos/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/agent/repos/page.tsx) |
