@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 295 (vitest) |
+| Test files | 299 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -43,6 +43,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
 - `TokenUsageLedger`
+- `UnbilledThinkingRecord`
 - `User`
 - `UserClientPresence`
 - `UserCreditWallet`
@@ -53,7 +54,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (172)
+## HTTP API (174)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -179,6 +180,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/quota/finalize` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/quota/release` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/quota/reserve` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
+| POST | `/internal/quota/unbilled-thinking` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/runtime/admissions` | [runtime-admission-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/runtime-admission-internal.controller.ts) |
 | POST | `/internal/runtime/admissions/release` | [runtime-admission-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/runtime-admission-internal.controller.ts) |
 | POST | `/internal/threads/budgets/calls/finalize` | [thread-job-budget-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/thread-job-budget-internal.controller.ts) |
@@ -190,6 +192,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/users/:id/entitlements` | [entitlements-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/entitlements-internal.controller.ts) |
 | GET | `/internal/users/:id/identity` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/internal/users/:id/speech-preferences` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
+| POST | `/internal/users/blocked` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/internal/users/by-username/:username` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | POST | `/internal/users/public-profiles` | [users-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/users/controllers/users-internal.controller.ts) |
 | GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/metrics/controllers/metrics.controller.ts) |

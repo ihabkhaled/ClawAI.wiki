@@ -61,6 +61,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
 - `TokenUsageLedger`
+- `UnbilledThinkingRecord`
 - `User`
 - `UserClientPresence`
 - `UserCreditWallet`
@@ -101,6 +102,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-file-service
 
+- `DeletedAccount`
 - `File`
 - `FileChunk`
 - `PublishedArtifact`

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-health-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-health-service) |
 | Port | 4009 |
 | Database | none |
-| Test files | 15 (vitest) |
+| Test files | 18 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models

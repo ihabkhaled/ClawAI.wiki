@@ -7,11 +7,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service) |
 | Port | 4006 |
 | Database | postgresql |
-| Test files | 132 (vitest) |
+| Test files | 139 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
+- `DeletedAccount`
 - `File`
 - `FileChunk`
 - `PublishedArtifact`
@@ -66,4 +67,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `file.archive_expanded`, `file.chunked`, `file.deleted`, `file.downloaded`, `file.extraction_failed`, `file.failed`, `file.ocr_completed`, `file.ocr_failed`, `file.ocr_started`, `file.retention_expired`, `file.transcribe_completed`, `file.transcribe_failed`, `file.transcribe_requested`, `file.upload_completed`, `file.upload_started`, `file.uploaded`, `file.video_process_completed`, `file.video_process_failed`, `file.video_process_requested`, `log.server`
-- Consumes: none found
+- Consumes: `user.deleted`
