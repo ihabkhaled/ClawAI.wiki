@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 281 (vitest) |
+| Test files | 285 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -59,7 +59,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (79)
+## HTTP API (82)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -97,6 +97,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/jobs/:id/clips` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
 | POST | `/highlights/jobs/:id/publications` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/jobs/:id/resume` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
+| GET | `/highlights/jobs/:id/retry-draft` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | POST | `/highlights/jobs/:id/rights` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | GET | `/highlights/jobs/:id/stream` | [highlight-stream.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/realtime/controllers/highlight-stream.controller.ts) |
 | GET | `/highlights/media/:token` | [highlight-media.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/delivery/controllers/highlight-media.controller.ts) |
@@ -116,6 +117,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/highlights/youtube/oauth/complete` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
 | POST | `/highlights/youtube/oauth/start` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
 | GET | `/highlights/youtube/videos` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
+| POST | `/internal/media-links/describe` | [media-links-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/media-links/controllers/media-links-internal.controller.ts) |
+| POST | `/internal/media-links/fetch` | [media-links-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/media-links/controllers/media-links-internal.controller.ts) |
 | GET | `/live/admin/overview` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
 | GET | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
 | PUT | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
