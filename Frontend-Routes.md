@@ -66,6 +66,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/billing/payment-window` | [(payment)/billing/payment-window/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(payment)/billing/payment-window/page.tsx) |
 | `/admin/ai-action-policies` | [(portal)/admin/ai-action-policies/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/ai-action-policies/page.tsx) |
 | `/admin/billing` | [(portal)/admin/billing/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/billing/page.tsx) |
+| `/admin/credit` | [(portal)/admin/credit/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/credit/page.tsx) |
 | `/admin/deployment` | [(portal)/admin/deployment/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/deployment/page.tsx) |
 | `/admin/feedback` | [(portal)/admin/feedback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/feedback/page.tsx) |
 | `/admin/highlights` | [(portal)/admin/highlights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/highlights/page.tsx) |
