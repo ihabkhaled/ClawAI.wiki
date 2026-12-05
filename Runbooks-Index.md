@@ -62,6 +62,7 @@
 - [runbook-service-crash.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-service-crash.md)
 - [runbook-plugin-admin.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-plugin-admin.md) — curate the plugin catalog, approve or reject users' servers, rules, audit
 - [add-a-service-to-production.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/add-a-service-to-production.md) — a release adds a service with a database or secret
+- [runbook-security-watchdog-setup.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-security-watchdog-setup.md) — stand up `claw-security-watchdog` fresh: Mongo credentials, env vars, the offsite archive, the external heartbeat watcher
 - [runbook-clamav-unreachable.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-clamav-unreachable.md)
 - [runbook-upload-scan-proof.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-upload-scan-proof.md) — the dynamic proof (EICAR through every upload entry point, then scanner down) before an upload change is called done
 - [runbook-scraper-sidecar-down.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-scraper-sidecar-down.md)
