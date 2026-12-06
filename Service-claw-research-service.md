@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 157 (vitest) |
+| Test files | 177 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -35,11 +35,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SearchProvider`
 - `SearchRun`
 
-## HTTP API (50)
+## HTTP API (51)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/health/health.controller.ts) |
+| POST | `/internal/platform-content/read` | [platform-content-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platform-content/controllers/platform-content-internal.controller.ts) |
 | POST | `/internal/research/citations/verify` | [citations-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/validation/controllers/citations-internal.controller.ts) |
 | POST | `/internal/research/fetch` | [fetch-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch-internal.controller.ts) |
 | POST | `/internal/research/runs` | [research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research-internal.controller.ts) |
