@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 299 (vitest) |
+| Test files | 300 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -54,7 +54,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (174)
+## HTTP API (175)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -183,6 +183,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/quota/unbilled-thinking` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/runtime/admissions` | [runtime-admission-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/runtime-admission-internal.controller.ts) |
 | POST | `/internal/runtime/admissions/release` | [runtime-admission-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/runtime-admission-internal.controller.ts) |
+| GET | `/internal/sessions/:sessionId/state` | [session-state-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/session-state-internal.controller.ts) |
 | POST | `/internal/threads/budgets/calls/finalize` | [thread-job-budget-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/thread-job-budget-internal.controller.ts) |
 | POST | `/internal/threads/budgets/calls/release` | [thread-job-budget-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/thread-job-budget-internal.controller.ts) |
 | POST | `/internal/threads/budgets/calls/reserve` | [thread-job-budget-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/entitlements/controllers/thread-job-budget-internal.controller.ts) |
