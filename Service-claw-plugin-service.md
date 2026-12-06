@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-plugin-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service) |
 | Port | 4021 |
 | Database | postgresql |
-| Test files | 98 (vitest) |
+| Test files | 99 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -32,11 +32,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `PluginToolConsent`
 - `PluginVersion`
 
-## HTTP API (59)
+## HTTP API (60)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/health/controllers/health.controller.ts) |
+| GET | `/internal/plugins/activity-feed` | [activity-feed.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/activity-feed/controllers/activity-feed.controller.ts) |
 | POST | `/internal/plugins/consent-requests/:id/wait` | [internal-consent-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/consent-requests/controllers/internal-consent-requests.controller.ts) |
 | POST | `/internal/plugins/invoke` | [plugin-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/runtime/controllers/plugin-internal.controller.ts) |
 | POST | `/internal/plugins/resolve` | [plugin-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/runtime/controllers/plugin-internal.controller.ts) |
