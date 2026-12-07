@@ -87,6 +87,11 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/security/abuse` | [(portal)/admin/security/abuse/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/abuse/page.tsx) |
 | `/admin/security/sessions` | [(portal)/admin/security/sessions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/sessions/page.tsx) |
 | `/admin/security/sign-up` | [(portal)/admin/security/sign-up/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/sign-up/page.tsx) |
+| `/admin/security/watchdog/actions` | [(portal)/admin/security/watchdog/actions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/actions/page.tsx) |
+| `/admin/security/watchdog/alerts` | [(portal)/admin/security/watchdog/alerts/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/alerts/page.tsx) |
+| `/admin/security/watchdog/events` | [(portal)/admin/security/watchdog/events/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/events/page.tsx) |
+| `/admin/security/watchdog/heartbeats` | [(portal)/admin/security/watchdog/heartbeats/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/heartbeats/page.tsx) |
+| `/admin/security/watchdog/insights` | [(portal)/admin/security/watchdog/insights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/insights/page.tsx) |
 | `/admin/security/watchdog` | [(portal)/admin/security/watchdog/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/page.tsx) |
 | `/admin/smart-router/model-costs` | [(portal)/admin/smart-router/model-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/model-costs/page.tsx) |
 | `/admin/smart-router` | [(portal)/admin/smart-router/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/page.tsx) |
