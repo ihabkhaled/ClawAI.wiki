@@ -155,6 +155,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `LiveFeedEvent`
 - `LiveFeedEventVersion`
 - `LiveMemorySnapshot`
+- `LiveOwedCharge`
 - `LivePolicyVersion`
 - `LiveProcessingRun`
 - `LiveProviderCost`
@@ -243,6 +244,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `PluginImportDraft`
 - `PluginInstall`
 - `PluginInvocation`
+- `PluginOAuthState`
 - `PluginSetting`
 - `PluginTool`
 - `PluginToolConsent`

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 300 (vitest) |
+| Test files | 303 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -54,7 +54,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (175)
+## HTTP API (177)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -154,6 +154,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/auth/vscode/authorize/details` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
 | POST | `/auth/vscode/authorize/exchange` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
 | POST | `/auth/vscode/authorize/init` | [vscode-authorization.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/vscode-authorization.controller.ts) |
+| POST | `/auth/web-session/logout` | [web-session.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/web-session.controller.ts) |
+| POST | `/auth/web-session/refresh` | [web-session.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/web-session.controller.ts) |
 | GET | `/credit/me` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/credit/me/ledger` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/credit/packages` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-plugin-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service) |
 | Port | 4021 |
 | Database | postgresql |
-| Test files | 99 (vitest) |
+| Test files | 106 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -27,12 +27,13 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `PluginImportDraft`
 - `PluginInstall`
 - `PluginInvocation`
+- `PluginOAuthState`
 - `PluginSetting`
 - `PluginTool`
 - `PluginToolConsent`
 - `PluginVersion`
 
-## HTTP API (60)
+## HTTP API (63)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -84,9 +85,11 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | DELETE | `/plugins/installs/:id/consent/:toolName` | [plugin-installs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/installs/controllers/plugin-installs.controller.ts) |
 | DELETE | `/plugins/installs/:id/credential` | [plugin-installs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/installs/controllers/plugin-installs.controller.ts) |
 | PUT | `/plugins/installs/:id/credential` | [plugin-installs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/installs/controllers/plugin-installs.controller.ts) |
+| POST | `/plugins/installs/:id/oauth/start` | [oauth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth/controllers/oauth.controller.ts) |
 | GET | `/plugins/installs/mentions` | [plugin-installs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/installs/controllers/plugin-installs.controller.ts) |
 | POST | `/plugins/invoke` | [plugin-invoke.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/runtime/controllers/plugin-invoke.controller.ts) |
 | GET | `/plugins/mentions` | [plugin-mentions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/own-servers-chat/controllers/plugin-mentions.controller.ts) |
+| GET | `/plugins/oauth/callback` | [oauth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth/controllers/oauth.controller.ts) |
 | GET | `/plugins/servers` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
 | POST | `/plugins/servers` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
 | DELETE | `/plugins/servers/:id` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
@@ -95,6 +98,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/plugins/servers/:id/approve-changes` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
 | DELETE | `/plugins/servers/:id/credential` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
 | PUT | `/plugins/servers/:id/credential` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
+| POST | `/plugins/servers/:id/oauth/start` | [oauth.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth/controllers/oauth.controller.ts) |
 | POST | `/plugins/servers/:id/refresh` | [plugin-servers.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/mcp-servers/controllers/plugin-servers.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)

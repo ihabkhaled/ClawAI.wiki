@@ -76,6 +76,7 @@
 - [runbook-auth-rate-limits.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-auth-rate-limits.md)
 - [runbook-server-overloaded-by-builds.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-server-overloaded-by-builds.md)
 - [runbook-high-latency.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-high-latency.md)
+- [runbook-backups.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-backups.md) — nightly encrypted backups to Google Drive, install, restore, and the outside uptime check
 - [runbook-database-recovery.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-database-recovery.md)
 - [troubleshoot-tls.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/troubleshoot-tls.md)
 
