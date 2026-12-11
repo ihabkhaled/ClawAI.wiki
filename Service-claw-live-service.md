@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 298 (vitest) |
+| Test files | 304 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -15,8 +15,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightAsset`
 - `HighlightCandidate`
 - `HighlightClip`
+- `HighlightClipEdit`
 - `HighlightJob`
 - `HighlightJobModel`
+- `HighlightJobRefund`
 - `HighlightModelCall`
 - `HighlightOauthState`
 - `HighlightObservation`
@@ -60,7 +62,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (83)
+## HTTP API (84)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -86,6 +88,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | PUT | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
 | DELETE | `/highlights/clips/:id` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
 | PATCH | `/highlights/clips/:id` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
+| POST | `/highlights/clips/:id/edits` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
 | POST | `/highlights/clips/:id/media-tokens` | [highlight-media-token.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/delivery/controllers/highlight-media-token.controller.ts) |
 | POST | `/highlights/clips/:id/publications` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | GET | `/highlights/config` | [highlight-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-config.controller.ts) |

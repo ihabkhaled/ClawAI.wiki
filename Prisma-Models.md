@@ -74,6 +74,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 
 ## claw-chat-service
 
+- `BackgroundRun`
 - `ChatDailyUsage`
 - `ChatMessage`
 - `ChatMessageContextReceipt`
@@ -84,6 +85,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FileDeliveryRecord`
 - `MessageAttachment`
 - `PromptTemplate`
+- `TurnCharge`
 
 ## claw-connector-service
 
@@ -123,8 +125,10 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightAsset`
 - `HighlightCandidate`
 - `HighlightClip`
+- `HighlightClipEdit`
 - `HighlightJob`
 - `HighlightJobModel`
+- `HighlightJobRefund`
 - `HighlightModelCall`
 - `HighlightOauthState`
 - `HighlightObservation`

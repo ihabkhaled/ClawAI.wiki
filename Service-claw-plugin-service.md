@@ -103,5 +103,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `user.notification_requested`
+- Publishes: `plugin.installed`, `plugin.invoked`, `plugin.server.needs_review`, `plugin.server.registered`, `plugin.uninstalled`, `user.notification_requested`
 - Consumes: `user.deleted`

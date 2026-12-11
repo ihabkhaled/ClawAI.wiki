@@ -139,6 +139,11 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `message.routed` | claw-routing-service | claw-chat-service |
 | `model.deleted` | — | claw-routing-service |
 | `model.pulled` | — | claw-routing-service |
+| `plugin.installed` | claw-plugin-service | claw-audit-service |
+| `plugin.invoked` | claw-plugin-service | claw-audit-service |
+| `plugin.server.needs_review` | claw-plugin-service | claw-audit-service |
+| `plugin.server.registered` | claw-plugin-service | claw-audit-service |
+| `plugin.uninstalled` | claw-plugin-service | claw-audit-service |
 | `router.trace.emitted` | claw-routing-service | claw-chat-service |
 | `routing.circuit_breaker.closed` | — | claw-audit-service, claw-routing-service |
 | `routing.circuit_breaker.half_open` | — | claw-audit-service |
@@ -161,7 +166,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `user.deleted` | claw-auth-service | claw-file-service, claw-live-service, claw-plugin-service, claw-thread-generation-service, claw-threads-service |
 | `user.login` | claw-auth-service | claw-audit-service |
 | `user.logout` | claw-auth-service | claw-audit-service |
-| `user.notification_requested` | claw-live-service, claw-plugin-service, claw-threads-service | claw-auth-service |
+| `user.notification_requested` | claw-live-service, claw-plugin-service, claw-research-service, claw-threads-service | claw-auth-service |
 | `user.reactivated` | claw-auth-service | — |
 | `user.role_changed` | claw-auth-service | — |
 | `user.temporary_password_issued` | claw-auth-service | claw-audit-service |
