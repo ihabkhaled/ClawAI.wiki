@@ -3,7 +3,7 @@
 # ClawAI Testing Standards
 
 The prescriptive testing standards for the ClawAI monorepo (<!-- count:services -->22<!-- /count --> NestJS services +
-Next.js frontend + <!-- count:sharedPackages -->6<!-- /count --> shared packages). These documents say _what good testing is_
+Next.js frontend + <!-- count:sharedPackages -->7<!-- /count --> shared packages). These documents say _what good testing is_
 here; the _why_ (post-mortem lessons) lives in
 [`../memory/testing-strategy.md`](https://github.com/ihabkhaled/ClawAI/blob/main/memory/testing-strategy.md).
 
