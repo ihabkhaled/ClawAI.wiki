@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-payment-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service) |
 | Port | 4018 |
 | Database | postgresql |
-| Test files | 120 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 137 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -31,9 +31,11 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `Refund`
 - `SeedExecution`
 - `Subscription`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `WebhookEvent`
 
-## HTTP API (39)
+## HTTP API (44)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -42,6 +44,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/admin/billing/reconciliation` | [reconciliation-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/reconciliation/controllers/reconciliation-admin.controller.ts) |
 | POST | `/admin/billing/refunds` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
 | GET | `/admin/billing/refunds/refundable-transactions` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
+| GET | `/admin/billing/tunable-settings` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| DELETE | `/admin/billing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| PUT | `/admin/billing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| GET | `/admin/billing/tunable-settings/:key/history` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 | GET | `/admin/billing/users/:userId/subscription` | [admin-user-billing.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/admin-user-billing/controllers/admin-user-billing.controller.ts) |
 | GET | `/admin/payment-gateways` | [admin-gateway-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/gateway-config/controllers/admin-gateway-config.controller.ts) |
 | PUT | `/admin/payment-gateways/:gateway` | [admin-gateway-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/gateway-config/controllers/admin-gateway-config.controller.ts) |
@@ -72,6 +78,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/payments/subscriptions/:id/status` | [internal-payments.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/internal-payments/controllers/internal-payments.controller.ts) |
 | GET | `/internal/payments/transactions/:id/status` | [internal-payments.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/internal-payments/controllers/internal-payments.controller.ts) |
 | GET | `/internal/payments/users/:userId/entitlement` | [internal-payments.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/internal-payments/controllers/internal-payments.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | POST | `/payments/webhooks/paymob` | [paymob-webhook.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/webhooks/controllers/paymob-webhook.controller.ts) |
 | POST | `/payments/webhooks/paymob/card-token` | [paymob-webhook.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/webhooks/controllers/paymob-webhook.controller.ts) |
 | POST | `/payments/webhooks/paymob/transaction` | [paymob-webhook.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/webhooks/controllers/paymob-webhook.controller.ts) |
