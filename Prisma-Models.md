@@ -87,6 +87,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FileDeliveryRecord`
 - `MessageAttachment`
 - `PromptTemplate`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `TurnCharge`
 
 ## claw-connector-service
@@ -310,6 +312,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `RoutingPolicy`
 - `SeedExecution`
 - `TaxonomyRole`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-thread-generation-service
 

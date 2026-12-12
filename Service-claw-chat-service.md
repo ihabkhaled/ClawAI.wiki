@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 487 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 503 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -23,12 +23,18 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FileDeliveryRecord`
 - `MessageAttachment`
 - `PromptTemplate`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `TurnCharge`
 
-## HTTP API (76)
+## HTTP API (80)
 
 | Method | Route | Source |
 | --- | --- | --- |
+| GET | `/admin/chat/tunable-settings` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| DELETE | `/admin/chat/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| PUT | `/admin/chat/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| GET | `/admin/chat/tunable-settings/:key/history` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 | POST | `/chat-messages` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | GET | `/chat-messages/:id` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
 | GET | `/chat-messages/:id` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |

@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-routing-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service) |
 | Port | 4004 |
 | Database | postgresql |
-| Test files | 154 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 168 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -37,8 +37,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `RoutingPolicy`
 - `SeedExecution`
 - `TaxonomyRole`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (78)
+## HTTP API (83)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -48,6 +50,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/router-models/costs/:provider/:model` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
 | POST | `/internal/router-models/costs/classes` | [model-cost-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost-internal.controller.ts) |
 | GET | `/internal/router-models/visibility` | [model-visibility-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-visibility-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | POST | `/router-models/costs` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
 | GET | `/router-models/costs/:provider/:model` | [model-cost.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/router-models/controllers/model-cost.controller.ts) |
@@ -120,6 +123,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/routing/taxonomy/roles` | [taxonomy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/taxonomy/controllers/taxonomy.controller.ts) |
 | POST | `/routing/taxonomy/roles` | [taxonomy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/taxonomy/controllers/taxonomy.controller.ts) |
 | GET | `/routing/taxonomy/roles/:id` | [taxonomy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/taxonomy/controllers/taxonomy.controller.ts) |
+| GET | `/routing/tunable-settings` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| DELETE | `/routing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| PUT | `/routing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| GET | `/routing/tunable-settings/:key/history` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
