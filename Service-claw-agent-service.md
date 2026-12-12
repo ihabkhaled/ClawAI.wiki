@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-agent-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service) |
 | Port | 4015 |
 | Database | postgresql |
-| Test files | 87 (vitest) |
+| Test files | 94 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -167,4 +167,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `agent.capability.approved`, `agent.capability.auto_approved`, `agent.capability.cancelled`, `agent.capability.denied`, `agent.capability.executed`, `agent.capability.expired`, `agent.capability.failed`, `agent.capability.policy_matched`, `agent.capability.proposed`, `agent.capability.rejected`, `agent.capability.rolled_back`, `agent.command_approved`, `agent.command_cancelled`, `agent.command_completed`, `agent.command_rejected`, `agent.command_requested`, `agent.device_paired`, `agent.device_revoked`, `agent.mobile_action`, `agent.policy_violated`, `agent.session_connected`, `agent.session_disconnected`, `agent.token_reuse_detected`, `agent.token_rotated`, `log.server`
-- Consumes: `agent.capability.executing`
+- Consumes: `agent.capability.executing`, `user.deleted`

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-memory-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-memory-service) |
 | Port | 4005 |
 | Database | postgresql |
-| Test files | 38 (vitest) |
+| Test files | 42 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -84,4 +84,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `context_pack.version_created`, `context_pack.version_reverted`, `log.server`, `memory.approved`, `memory.extracted`, `memory.forgotten`, `memory.redacted`, `memory.rejected`, `memory.suggested`
-- Consumes: `message.completed`
+- Consumes: `message.completed`, `user.deleted`

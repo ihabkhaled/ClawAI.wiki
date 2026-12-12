@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-workspace-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service) |
 | Port | 4014 |
 | Database | postgresql |
-| Test files | 136 (vitest) |
+| Test files | 141 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -157,4 +157,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `ai_action.approved`, `ai_action.auto_approved`, `ai_action.denied`, `ai_action.edited`, `ai_action.expired`, `ai_action.pending_approval`, `ai_action.policy.created`, `ai_action.policy.deleted`, `ai_action.policy.updated`, `ai_action.rejected`, `ai_action.suggestion_created`, `log.server`, `memory.preference.upserted`, `workspace.auto_suggest.tick.completed`, `workspace.auto_suggest.tick.failed`, `workspace.auto_suggest.tick.started`, `workspace.event.ingested`, `workspace.suggestion.factory_processed`, `workspace.sync.dlq_sent`, `workspace.sync.manual_triggered`, `workspace.sync.paused`, `workspace.sync.resumed`, `workspace.sync.run_completed`, `workspace.sync.run_failed`, `workspace.sync.run_started`, `workspace.sync.stale_detected`, `workspace.webhook.received`, `workspace.webhook.rejected`, `workspace.webhook.replayed`, `workspace_action.approved`, `workspace_action.bulk_approved`, `workspace_action.drafted`, `workspace_action.edited`, `workspace_action.executed`, `workspace_action.failed`, `workspace_action.rejected`, `workspace_action.stale_blocked`, `workspace_connector.created`, `workspace_connector.deleted`, `workspace_connector.updated`, `workspace_object.synced`
-- Consumes: none found
+- Consumes: `user.deleted`

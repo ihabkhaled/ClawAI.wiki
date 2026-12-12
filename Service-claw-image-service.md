@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-image-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service) |
 | Port | 4012 |
 | Database | postgresql |
-| Test files | 63 (vitest) |
+| Test files | 67 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -55,4 +55,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `image.failed`, `log.server`
-- Consumes: none found
+- Consumes: `user.deleted`

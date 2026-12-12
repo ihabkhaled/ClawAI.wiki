@@ -163,7 +163,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `user.activated` | claw-auth-service | claw-audit-service |
 | `user.created` | claw-auth-service | — |
 | `user.deactivated` | claw-auth-service | — |
-| `user.deleted` | claw-auth-service | claw-file-service, claw-live-service, claw-plugin-service, claw-thread-generation-service, claw-threads-service |
+| `user.deleted` | claw-auth-service | claw-agent-service, claw-audit-service, claw-chat-service, claw-client-logs-service, claw-connector-service, claw-file-generation-service, claw-file-service, claw-image-service, claw-live-service, claw-memory-service, claw-payment-service, claw-plugin-service, claw-research-service, claw-routing-service, claw-server-logs-service, claw-thread-generation-service, claw-threads-service, claw-workspace-service |
 | `user.login` | claw-auth-service | claw-audit-service |
 | `user.logout` | claw-auth-service | claw-audit-service |
 | `user.notification_requested` | claw-live-service, claw-plugin-service, claw-research-service, claw-threads-service | claw-auth-service |

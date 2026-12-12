@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-routing-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-routing-service) |
 | Port | 4004 |
 | Database | postgresql |
-| Test files | 151 (vitest) |
+| Test files | 154 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -124,4 +124,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `log.server`, `message.routed`, `router.trace.emitted`, `routing.model_cost.published`, `routing.models.synced`
-- Consumes: `connector.health_checked`, `connector.synced`, `llamacpp.model.crashed`, `llamacpp.model.loaded`, `llamacpp.model.unloaded`, `message.completed`, `message.created`, `model.deleted`, `model.pulled`, `routing.circuit_breaker.closed`, `routing.circuit_breaker.opened`, `routing.learned_score.updated`, `routing.profile.created`, `routing.profile.lifecycle_changed`, `routing.profile.updated`
+- Consumes: `connector.health_checked`, `connector.synced`, `llamacpp.model.crashed`, `llamacpp.model.loaded`, `llamacpp.model.unloaded`, `message.completed`, `message.created`, `model.deleted`, `model.pulled`, `routing.circuit_breaker.closed`, `routing.circuit_breaker.opened`, `routing.learned_score.updated`, `routing.profile.created`, `routing.profile.lifecycle_changed`, `routing.profile.updated`, `user.deleted`

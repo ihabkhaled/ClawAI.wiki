@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-payment-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service) |
 | Port | 4018 |
 | Database | postgresql |
-| Test files | 113 (vitest) |
+| Test files | 120 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -80,4 +80,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `log.server`
-- Consumes: `billing.credit.topup_reversed`, `billing.credit.topup_succeeded`, `billing.payment.chargeback`, `billing.payment.refunded`, `billing.subscription.activated`, `billing.subscription.cancelled`, `billing.subscription.downgrade_scheduled`, `billing.subscription.downgraded`, `billing.subscription.expired`, `billing.subscription.past_due`, `billing.subscription.suspended`, `billing.subscription.upgraded`
+- Consumes: `billing.credit.topup_reversed`, `billing.credit.topup_succeeded`, `billing.payment.chargeback`, `billing.payment.refunded`, `billing.subscription.activated`, `billing.subscription.cancelled`, `billing.subscription.downgrade_scheduled`, `billing.subscription.downgraded`, `billing.subscription.expired`, `billing.subscription.past_due`, `billing.subscription.suspended`, `billing.subscription.upgraded`, `user.deleted`

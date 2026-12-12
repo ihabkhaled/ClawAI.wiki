@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 473 (vitest) |
+| Test files | 485 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -109,4 +109,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `chat_thread.context_toggled`, `chat_thread.memory_toggled`, `context.receipt_written`, `log.server`, `message.completed`, `message.created`, `message.feedback_set`
-- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `message.routed`, `router.trace.emitted`
+- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `message.routed`, `router.trace.emitted`, `user.deleted`

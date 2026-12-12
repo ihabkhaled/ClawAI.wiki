@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-client-logs-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-client-logs-service) |
 | Port | env only |
 | Database | mongodb |
-| Test files | 7 (vitest) |
+| Test files | 10 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -28,4 +28,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `log.server`
-- Consumes: none found
+- Consumes: `user.deleted`
