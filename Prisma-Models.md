@@ -61,6 +61,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
 - `TokenUsageLedger`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `UnbilledThinkingRecord`
 - `User`
 - `UserClientPresence`

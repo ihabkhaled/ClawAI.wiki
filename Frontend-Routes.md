@@ -101,6 +101,8 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/admin/security/watchdog/posture` | [(portal)/admin/security/watchdog/posture/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/posture/page.tsx) |
 | `/admin/security/watchdog/signals` | [(portal)/admin/security/watchdog/signals/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/signals/page.tsx) |
 | `/admin/security/watchdog/suppressions` | [(portal)/admin/security/watchdog/suppressions/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/security/watchdog/suppressions/page.tsx) |
+| `/admin/settings/[scope]` | [(portal)/admin/settings/[scope]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/settings/[scope]/page.tsx) |
+| `/admin/settings` | [(portal)/admin/settings/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/settings/page.tsx) |
 | `/admin/smart-router/model-costs` | [(portal)/admin/smart-router/model-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/model-costs/page.tsx) |
 | `/admin/smart-router` | [(portal)/admin/smart-router/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/smart-router/page.tsx) |
 | `/admin/speech-costs` | [(portal)/admin/speech-costs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/admin/speech-costs/page.tsx) |

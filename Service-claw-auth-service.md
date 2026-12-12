@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 310 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 318 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -43,6 +43,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
 - `TokenUsageLedger`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `UnbilledThinkingRecord`
 - `User`
 - `UserClientPresence`
@@ -54,7 +56,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (179)
+## HTTP API (183)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -117,6 +119,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/admin/settings` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
 | GET | `/admin/settings/:key` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
 | PUT | `/admin/settings/:key` | [admin-system-setting.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/system-settings/controllers/admin-system-setting.controller.ts) |
+| GET | `/admin/tunable-settings` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| DELETE | `/admin/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| PUT | `/admin/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
+| GET | `/admin/tunable-settings/:key/history` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 | GET | `/admin/usage-analytics` | [admin-usage-analytics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-analytics.controller.ts) |
 | GET | `/admin/usage-explorer/leaderboard` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
 | GET | `/admin/usage-explorer/timeseries` | [admin-usage-explorer.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/admin-statistics/controllers/admin-usage-explorer.controller.ts) |
