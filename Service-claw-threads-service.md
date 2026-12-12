@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-threads-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service) |
 | Port | 4019 |
 | Database | postgresql |
-| Test files | 154 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 160 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -27,12 +27,15 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationTranslation`
 - `ThreadPublicationView`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (46)
+## HTTP API (47)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/health/controllers/health.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | POST | `/thread-publications-moderation/orphan-generations/repair` | [publication-generation-repair.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-generation-repair.controller.ts) |
 | POST | `/thread-publications-moderation/publications/:id/revoke` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |
 | GET | `/thread-publications-moderation/reports` | [publication-moderation.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-threads-service/src/modules/publications/controllers/publication-moderation.controller.ts) |

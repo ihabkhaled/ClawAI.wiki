@@ -113,6 +113,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FileChunk`
 - `PublishedArtifact`
 - `TranscriptionPlatformCost`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-image-service
 
@@ -284,6 +286,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `RuntimeCrawlRun`
 - `SearchProvider`
 - `SearchRun`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-routing-service
 
@@ -325,6 +329,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadGenerationWorkerSlot`
 - `ThreadModelCommunication`
 - `ThreadRevisionDraft`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-threads-service
 
@@ -343,6 +349,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ThreadPublicationSearchDoc`
 - `ThreadPublicationTranslation`
 - `ThreadPublicationView`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-workspace-service
 

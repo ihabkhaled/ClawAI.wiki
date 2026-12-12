@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-thread-generation-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-thread-generation-service) |
 | Port | 4020 |
 | Database | postgresql |
-| Test files | 113 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 120 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -20,8 +20,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ThreadGenerationWorkerSlot`
 - `ThreadModelCommunication`
 - `ThreadRevisionDraft`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (10)
+## HTTP API (11)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -35,6 +37,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/threads/generations/:jobId/retry` | [generation-jobs-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-thread-generation-service/src/modules/generation/controllers/generation-jobs-internal.controller.ts) |
 | GET | `/internal/threads/generations/model-health` | [generation-jobs-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-thread-generation-service/src/modules/generation/controllers/generation-jobs-internal.controller.ts) |
 | POST | `/internal/threads/generations/revision-reviews` | [generation-jobs-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-thread-generation-service/src/modules/generation/controllers/generation-jobs-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-thread-generation-service/src/modules/metrics/controllers/metrics.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
