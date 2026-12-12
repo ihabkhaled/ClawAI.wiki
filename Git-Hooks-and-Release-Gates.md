@@ -153,7 +153,8 @@ CI job by job, and how a red job blocks release:
    number of fixes; after **3 identical failures** change the approach. What GitHub would fail must be caught before the
    push: `npm run gates:receipt` includes `ci:parity`, which runs every workflow job that has no dependency-install step
    in a clean `git archive` export (no `node_modules`), the case the Linux receipt cannot see because it installs first
-   ([skill](https://github.com/ihabkhaled/ClawAI/blob/main/skills/never-push-a-red-github-check.md)).
+   ([skill](https://github.com/ihabkhaled/ClawAI/blob/main/skills/never-push-a-red-github-check.md)). A tool a no-install job loads (such as `tools/affected/index.mjs`)
+   imports no package statically: `ci:parity` walks the imports of every `node <file>` a multi-line step starts.
 
 ## Prohibited patterns
 
