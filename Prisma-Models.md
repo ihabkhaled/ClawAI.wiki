@@ -147,6 +147,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightRightsAttestation`
 - `HighlightScannerHealth`
 - `HighlightSignalBucket`
+- `HighlightSourceFetchConfig`
+- `HighlightSourceFetchDay`
 - `HighlightSpendReservation`
 - `HighlightStageRun`
 - `HighlightTokenHold`

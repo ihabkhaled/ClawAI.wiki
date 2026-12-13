@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 305 (vitest) |
+| Test files | 322 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -31,6 +31,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightRightsAttestation`
 - `HighlightScannerHealth`
 - `HighlightSignalBucket`
+- `HighlightSourceFetchConfig`
+- `HighlightSourceFetchDay`
 - `HighlightSpendReservation`
 - `HighlightStageRun`
 - `HighlightTokenHold`
@@ -62,10 +64,12 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (84)
+## HTTP API (89)
 
 | Method | Route | Source |
 | --- | --- | --- |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
+| POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
 | POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
 | POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
 | POST | `/` | [highlight-worker-gateway-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/gateway/controllers/highlight-worker-gateway-internal.controller.ts) |
@@ -83,6 +87,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/admin/policy` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
 | PUT | `/highlights/admin/policy` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
 | POST | `/highlights/admin/policy/rollback` | [highlight-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-policy-admin.controller.ts) |
+| GET | `/highlights/admin/source-fetch` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
+| PUT | `/highlights/admin/source-fetch` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
+| POST | `/highlights/admin/source-fetch/test` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
 | GET | `/highlights/admin/users/:userId/usage` | [highlight-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-admin.controller.ts) |
 | GET | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
 | PUT | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
