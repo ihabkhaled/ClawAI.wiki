@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 322 (vitest) |
+| Test files | 325 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -17,6 +17,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightClip`
 - `HighlightClipEdit`
 - `HighlightJob`
+- `HighlightJobContinue`
 - `HighlightJobModel`
 - `HighlightJobRefund`
 - `HighlightModelCall`
@@ -64,7 +65,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (89)
+## HTTP API (90)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -106,6 +107,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/jobs/:id` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | POST | `/highlights/jobs/:id/cancel` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | GET | `/highlights/jobs/:id/clips` | [highlight-clips.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-clips.controller.ts) |
+| POST | `/highlights/jobs/:id/continue` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | POST | `/highlights/jobs/:id/publications` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/jobs/:id/resume` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | GET | `/highlights/jobs/:id/retry-draft` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |

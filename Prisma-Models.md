@@ -133,6 +133,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightClip`
 - `HighlightClipEdit`
 - `HighlightJob`
+- `HighlightJobContinue`
 - `HighlightJobModel`
 - `HighlightJobRefund`
 - `HighlightModelCall`
