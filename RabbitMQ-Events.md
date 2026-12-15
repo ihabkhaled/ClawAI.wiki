@@ -107,6 +107,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `file.video_process_requested` | claw-file-service | claw-audit-service |
 | `file_generation.failed` | — | — |
 | `health.check` | — | — |
+| `highlight.job_failed` | claw-live-service | claw-audit-service |
 | `highlight.job_finished` | claw-live-service | — |
 | `highlight.publication_finished` | claw-live-service | — |
 | `image.failed` | claw-image-service | — |

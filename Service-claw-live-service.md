@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 342 (vitest) |
+| Test files | 344 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -164,5 +164,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `highlight.job_finished`, `highlight.publication_finished`, `live.run_ended`, `user.notification_requested`
+- Publishes: `highlight.job_failed`, `highlight.job_finished`, `highlight.publication_finished`, `live.run_ended`, `user.notification_requested`
 - Consumes: `user.deleted`
