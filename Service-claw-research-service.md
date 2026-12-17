@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 227 (vitest) |
+| Test files | 239 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -40,7 +40,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSetting`
 - `TunableSettingHistory`
 
-## HTTP API (51)
+## HTTP API (62)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -87,16 +87,27 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/research/runtime-crawl/config` | [runtime-crawl-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/runtime-crawl/controllers/runtime-crawl-config.controller.ts) |
 | PATCH | `/research/runtime-crawl/config` | [runtime-crawl-config.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/runtime-crawl/controllers/runtime-crawl-config.controller.ts) |
 | POST | `/research/search` | [search.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search.controller.ts) |
+| GET | `/research/search-provider-templates` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
 | GET | `/research/search-providers` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
 | POST | `/research/search-providers` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
 | DELETE | `/research/search-providers/:id` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
 | GET | `/research/search-providers/:id` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
 | PATCH | `/research/search-providers/:id` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| POST | `/research/search-providers/:id/archive` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
+| POST | `/research/search-providers/:id/clear-credit` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
+| POST | `/research/search-providers/:id/duplicate` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
 | POST | `/research/search-providers/:id/test` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| POST | `/research/search-providers/:id/try` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| GET | `/research/search-providers/:id/usage` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
+| GET | `/research/search-providers/choices` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| POST | `/research/search-providers/from-template` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
+| GET | `/research/search-providers/kinds` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| GET | `/research/search-providers/kinds/details` | [search-provider.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider.controller.ts) |
+| POST | `/research/search-providers/vendor-key` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
 | GET | `/research/search/runs` | [search.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search.controller.ts) |
 | GET | `/research/search/runs/:id` | [search.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `log.server`, `user.notification_requested`
+- Publishes: `audit.event`, `log.server`, `user.notification_requested`
 - Consumes: `user.deleted`
