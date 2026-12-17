@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 239 (vitest) |
+| Test files | 257 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -40,13 +40,17 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSetting`
 - `TunableSettingHistory`
 
-## HTTP API (62)
+## HTTP API (67)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/health/health.controller.ts) |
 | POST | `/internal/platform-content/read` | [platform-content-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platform-content/controllers/platform-content-internal.controller.ts) |
 | POST | `/internal/research/citations/verify` | [citations-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/validation/controllers/citations-internal.controller.ts) |
+| POST | `/internal/research/deep/jobs` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research-internal.controller.ts) |
+| POST | `/internal/research/deep/jobs/:id/cancel` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research-internal.controller.ts) |
+| GET | `/internal/research/deep/jobs/:id/evidence` | [deep-research-evidence.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research-evidence.controller.ts) |
+| POST | `/internal/research/deep/jobs/:id/report` | [deep-research-evidence.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research-evidence.controller.ts) |
 | POST | `/internal/research/fetch` | [fetch-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/fetch/controllers/fetch-internal.controller.ts) |
 | POST | `/internal/research/runs` | [research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/research/controllers/research-internal.controller.ts) |
 | GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/metrics/controllers/metrics.controller.ts) |
@@ -61,6 +65,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/research/deep/eligibility` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
 | GET | `/research/deep/jobs` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
 | POST | `/research/deep/jobs` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
+| DELETE | `/research/deep/jobs/:id` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
 | GET | `/research/deep/jobs/:id` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
 | POST | `/research/deep/jobs/:id/cancel` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
 | POST | `/research/deep/jobs/:id/chat` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research.controller.ts) |
@@ -109,5 +114,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `audit.event`, `log.server`, `user.notification_requested`
-- Consumes: `user.deleted`
+- Publishes: `audit.event`, `log.server`, `research.deep_job.sources_ready`, `user.notification_requested`
+- Consumes: `research.deep_job.finished`, `user.deleted`
