@@ -147,6 +147,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/connectors/providers` | [(portal)/connectors/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/connectors/providers/page.tsx) |
 | `/context` | [(portal)/context/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/context/page.tsx) |
 | `/dashboard` | [(portal)/dashboard/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/dashboard/page.tsx) |
+| `/deep-research/[jobId]` | [(portal)/deep-research/[jobId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/deep-research/[jobId]/page.tsx) |
 | `/deep-research` | [(portal)/deep-research/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/deep-research/page.tsx) |
 | `/files` | [(portal)/files/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/files/page.tsx) |
 | `/highlights/[jobId]` | [(portal)/highlights/[jobId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/[jobId]/page.tsx) |
