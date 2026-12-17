@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 324 (vitest) |
+| Test files | 330 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -19,6 +19,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `CreditLedgerEntry`
 - `CreditPackage`
 - `CreditPackageVersion`
+- `DeepResearchAdmission`
 - `DeploymentCredential`
 - `DeviceAuthorizationGrant`
 - `EmailChangeRequest`
@@ -56,7 +57,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (183)
+## HTTP API (186)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -176,6 +177,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/credit/release` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/reserve` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | GET | `/internal/credit/wallet/:userId` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
+| POST | `/internal/deep-research/admit` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deep-research-allowance/controllers/deep-research-internal.controller.ts) |
+| GET | `/internal/deep-research/allowance/:userId` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deep-research-allowance/controllers/deep-research-internal.controller.ts) |
+| POST | `/internal/deep-research/settle` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deep-research-allowance/controllers/deep-research-internal.controller.ts) |
 | POST | `/internal/deployment/notify` | [deployment-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deployment/controllers/deployment-internal.controller.ts) |
 | POST | `/internal/ops-tokens/verify` | [ops-token-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/ops-tokens/controllers/ops-token-internal.controller.ts) |
 | GET | `/internal/plans/catalog` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |

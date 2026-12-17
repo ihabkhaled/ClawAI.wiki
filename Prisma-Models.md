@@ -37,6 +37,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `CreditLedgerEntry`
 - `CreditPackage`
 - `CreditPackageVersion`
+- `DeepResearchAdmission`
 - `DeploymentCredential`
 - `DeviceAuthorizationGrant`
 - `EmailChangeRequest`
