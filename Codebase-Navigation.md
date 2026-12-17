@@ -79,7 +79,7 @@ apps/claw-<service>/
   tsconfig.json
   tsconfig.build.json
   nest-cli.json
-  eslint.config.mjs
+  oxlint.config.mts
 ```
 
 ### Service-Specific Variations
@@ -184,7 +184,7 @@ apps/claw-frontend/
   next.config.ts
   tailwind.config.ts
   tsconfig.json
-  eslint.config.mjs
+  .oxlintrc.json
   vitest.config.ts
 ```
 

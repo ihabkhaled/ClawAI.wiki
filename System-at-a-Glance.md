@@ -137,7 +137,7 @@ ClawAI ("Every AI, one workspace" — see [product vision](https://github.com/ih
 | Containerization   | Docker Compose                            | v2                    |
 | Reverse proxy      | Nginx                                     | Latest                |
 | Security scanning  | ClamAV                                    | Stable                |
-| Linting            | ESLint 9 (flat config)                    | v9                    |
+| Linting            | Oxlint                                    | -                     |
 | Testing            | Vitest (all workspaces), Playwright (E2E) | Latest                |
 
 ---

@@ -75,7 +75,7 @@ Evidence: <commands run / files cited>
 | [backend-architect](https://github.com/ihabkhaled/ClawAI/blob/main/agents/backend-architect.md)                           | NestJS layering & module design                             |
 | [frontend-architect](https://github.com/ihabkhaled/ClawAI/blob/main/agents/frontend-architect.md)                         | Next.js page→hook→repository architecture                   |
 | [microservice-boundary-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/microservice-boundary-reviewer.md) | Service ownership, no cross-DB, HTTP/RabbitMQ seams         |
-| [backend-code-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/backend-code-reviewer.md)                   | Backend code quality, ESLint, method size, extraction       |
+| [backend-code-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/backend-code-reviewer.md)                   | Backend code quality, Oxlint, method size, extraction       |
 | [frontend-code-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/frontend-code-reviewer.md)                 | TSX render-only, shadcn/ui, hook rules                      |
 | [security-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/security-reviewer.md)                           | Secrets, encryption, input validation, OWASP                |
 | [authentication-reviewer](https://github.com/ihabkhaled/ClawAI/blob/main/agents/authentication-reviewer.md)               | JWT, refresh rotation, argon2, sessions                     |
