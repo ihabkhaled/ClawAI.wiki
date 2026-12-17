@@ -183,6 +183,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/plugins/servers` | [(portal)/plugins/servers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/servers/page.tsx) |
 | `/profile` | [(portal)/profile/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/profile/page.tsx) |
 | `/research/deep-dashboard` | [(portal)/research/deep-dashboard/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/deep-dashboard/page.tsx) |
+| `/research/deep-settings` | [(portal)/research/deep-settings/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/deep-settings/page.tsx) |
 | `/research/governance` | [(portal)/research/governance/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/governance/page.tsx) |
 | `/research/platforms` | [(portal)/research/platforms/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/platforms/page.tsx) |
 | `/research/providers` | [(portal)/research/providers/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/research/providers/page.tsx) |
