@@ -271,6 +271,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchCatalogProbe`
+- `ResearchCatalogSource`
 - `ResearchClaim`
 - `ResearchClaimEvidence`
 - `ResearchCostEntry`
@@ -288,6 +290,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `RuntimeCrawlPage`
 - `RuntimeCrawlRun`
 - `SearchProvider`
+- `SearchProviderTemplate`
 - `SearchRun`
 - `TunableSetting`
 - `TunableSettingHistory`

@@ -16,6 +16,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchCatalogProbe`
+- `ResearchCatalogSource`
 - `ResearchClaim`
 - `ResearchClaimEvidence`
 - `ResearchCostEntry`
@@ -33,6 +35,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `RuntimeCrawlPage`
 - `RuntimeCrawlRun`
 - `SearchProvider`
+- `SearchProviderTemplate`
 - `SearchRun`
 - `TunableSetting`
 - `TunableSettingHistory`

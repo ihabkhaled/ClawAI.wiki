@@ -145,6 +145,8 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `plugin.server.needs_review` | claw-plugin-service | claw-audit-service |
 | `plugin.server.registered` | claw-plugin-service | claw-audit-service |
 | `plugin.uninstalled` | claw-plugin-service | claw-audit-service |
+| `research.deep_job.finished` | — | — |
+| `research.deep_job.sources_ready` | — | — |
 | `router.trace.emitted` | claw-routing-service | claw-chat-service |
 | `routing.circuit_breaker.closed` | — | claw-audit-service, claw-routing-service |
 | `routing.circuit_breaker.half_open` | — | claw-audit-service |
