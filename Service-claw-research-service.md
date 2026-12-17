@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 257 (vitest) |
+| Test files | 266 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -40,11 +40,20 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSetting`
 - `TunableSettingHistory`
 
-## HTTP API (67)
+## HTTP API (77)
 
 | Method | Route | Source |
 | --- | --- | --- |
+| GET | `/` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| POST | `/` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| DELETE | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| GET | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| PATCH | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| POST | `/:id/probe` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| GET | `/:id/probes` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| GET | `/candidates` | [catalog-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-internal.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/health/health.controller.ts) |
+| POST | `/import` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
 | POST | `/internal/platform-content/read` | [platform-content-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/platform-content/controllers/platform-content-internal.controller.ts) |
 | POST | `/internal/research/citations/verify` | [citations-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/validation/controllers/citations-internal.controller.ts) |
 | POST | `/internal/research/deep/jobs` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/deep-research/controllers/deep-research-internal.controller.ts) |
@@ -111,6 +120,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/research/search-providers/vendor-key` | [search-provider-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search-provider-admin.controller.ts) |
 | GET | `/research/search/runs` | [search.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search.controller.ts) |
 | GET | `/research/search/runs/:id` | [search.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/search/controllers/search.controller.ts) |
+| GET | `/sources` | [catalog-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-internal.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
