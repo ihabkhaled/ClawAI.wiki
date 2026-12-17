@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 507 (vitest) |
+| Test files | 532 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -27,7 +27,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSettingHistory`
 - `TurnCharge`
 
-## HTTP API (80)
+## HTTP API (84)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -98,6 +98,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/chat-threads/:threadId/share/regenerate-url` | [chat-shares.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-shares/controllers/chat-shares.controller.ts) |
 | GET | `/coding-agent-chats` | [coding-agent-chats.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/coding-agent-chats/controllers/coding-agent-chats.controller.ts) |
 | GET | `/coding-agent-chats/:id/messages` | [coding-agent-chats.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/coding-agent-chats/controllers/coding-agent-chats.controller.ts) |
+| POST | `/deep-research/messages/:id/stop` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/deep-research.controller.ts) |
+| POST | `/deep-research/messages/:id/summary` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/deep-research.controller.ts) |
+| POST | `/deep-research/preflight` | [deep-research.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/deep-research.controller.ts) |
+| POST | `/deep-research/surfaces/preflight` | [deep-research-surface.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/deep-research-surface.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/health/controllers/health.controller.ts) |
 | GET | `/internal/chat-shares/rss-feed` | [chat-shares-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-shares/controllers/chat-shares-internal.controller.ts) |
 | GET | `/internal/chat-shares/sitemap-count` | [chat-shares-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-shares/controllers/chat-shares-internal.controller.ts) |
@@ -115,4 +119,4 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 ## Events (inferred from source; verify before a critical change)
 
 - Publishes: `chat_thread.context_toggled`, `chat_thread.memory_toggled`, `context.receipt_written`, `log.server`, `message.completed`, `message.created`, `message.feedback_set`
-- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `message.routed`, `router.trace.emitted`, `user.deleted`
+- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `message.routed`, `research.deep_job.sources_ready`, `router.trace.emitted`, `user.deleted`
