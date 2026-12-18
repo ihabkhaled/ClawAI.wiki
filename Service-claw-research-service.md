@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-research-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service) |
 | Port | 4016 |
 | Database | postgresql |
-| Test files | 333 (vitest) |
+| Test files | 340 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -16,7 +16,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchBlockedDomain`
 - `ResearchCatalogProbe`
+- `ResearchCatalogProbeRun`
 - `ResearchCatalogSource`
 - `ResearchClaim`
 - `ResearchClaimEvidence`
@@ -40,15 +42,22 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSetting`
 - `TunableSettingHistory`
 
-## HTTP API (81)
+## HTTP API (88)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| GET | `/` | [catalog-probe-run.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-probe-run.controller.ts) |
+| GET | `/` | [reading-block.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/reading-block.controller.ts) |
 | POST | `/` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| POST | `/` | [catalog-probe-run.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-probe-run.controller.ts) |
+| POST | `/` | [reading-block.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/reading-block.controller.ts) |
 | DELETE | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| DELETE | `/:id` | [reading-block.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/reading-block.controller.ts) |
 | GET | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| GET | `/:id` | [catalog-probe-run.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-probe-run.controller.ts) |
 | PATCH | `/:id` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
+| POST | `/:id/cancel` | [catalog-probe-run.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-probe-run.controller.ts) |
 | POST | `/:id/probe` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
 | GET | `/:id/probes` | [catalog-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-admin.controller.ts) |
 | GET | `/candidates` | [catalog-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-research-service/src/modules/catalog/controllers/catalog-internal.controller.ts) |

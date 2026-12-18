@@ -272,7 +272,9 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FetchStrategyConfig`
 - `HostStrategyMemory`
 - `PageCache`
+- `ResearchBlockedDomain`
 - `ResearchCatalogProbe`
+- `ResearchCatalogProbeRun`
 - `ResearchCatalogSource`
 - `ResearchClaim`
 - `ResearchClaimEvidence`
