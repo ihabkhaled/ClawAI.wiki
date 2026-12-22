@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-file-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service) |
 | Port | 4006 |
 | Database | postgresql |
-| Test files | 161 (vitest) |
+| Test files | 169 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -20,7 +20,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSetting`
 - `TunableSettingHistory`
 
-## HTTP API (43)
+## HTTP API (44)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/files/:id/content` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | GET | `/internal/files/:id/ingestion-state` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | POST | `/internal/files/:id/video-frames` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
+| POST | `/internal/files/deliver` | [files-link-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-link-internal.controller.ts) |
 | GET | `/internal/files/download-internal/:id` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | GET | `/internal/files/download/:id` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
 | GET | `/internal/files/metadata-internal/:id` | [files-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-file-service/src/modules/files/controllers/files-internal.controller.ts) |
