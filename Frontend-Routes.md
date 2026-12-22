@@ -155,6 +155,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/highlights/[jobId]` | [(portal)/highlights/[jobId]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/[jobId]/page.tsx) |
 | `/highlights/new` | [(portal)/highlights/new/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/new/page.tsx) |
 | `/highlights` | [(portal)/highlights/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/page.tsx) |
+| `/highlights/tiktok/callback` | [(portal)/highlights/tiktok/callback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/tiktok/callback/page.tsx) |
 | `/highlights/youtube/callback` | [(portal)/highlights/youtube/callback/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/highlights/youtube/callback/page.tsx) |
 | `/live` | [(portal)/live/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/live/page.tsx) |
 | `/logs` | [(portal)/logs/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/logs/page.tsx) |

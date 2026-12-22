@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 346 (vitest) |
+| Test files | 350 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -36,6 +36,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `HighlightSourceFetchDay`
 - `HighlightSpendReservation`
 - `HighlightStageRun`
+- `HighlightTiktokAccount`
+- `HighlightTiktokAppConfig`
+- `HighlightTiktokPost`
+- `HighlightTiktokSend`
 - `HighlightTokenHold`
 - `HighlightTombstone`
 - `HighlightTranscriptSegment`
@@ -65,7 +69,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageMonth`
 - `LiveViewerSession`
 
-## HTTP API (92)
+## HTTP API (102)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -91,6 +95,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/admin/source-fetch` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
 | PUT | `/highlights/admin/source-fetch` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
 | POST | `/highlights/admin/source-fetch/test` | [highlight-source-fetch-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/source-fetch/controllers/highlight-source-fetch-admin.controller.ts) |
+| GET | `/highlights/admin/tiktok-app` | [highlight-tiktok-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-app.controller.ts) |
+| PUT | `/highlights/admin/tiktok-app` | [highlight-tiktok-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-app.controller.ts) |
 | GET | `/highlights/admin/users/:userId/usage` | [highlight-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/admin/controllers/highlight-admin.controller.ts) |
 | GET | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
 | PUT | `/highlights/admin/youtube-app` | [highlight-youtube-app.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-app.controller.ts) |
@@ -115,6 +121,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/jobs/:id/retry-draft` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | POST | `/highlights/jobs/:id/rights` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | GET | `/highlights/jobs/:id/stream` | [highlight-stream.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/realtime/controllers/highlight-stream.controller.ts) |
+| POST | `/highlights/jobs/:id/tiktok/posts` | [highlight-tiktok-posts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-posts.controller.ts) |
 | GET | `/highlights/media/:token` | [highlight-media.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/delivery/controllers/highlight-media.controller.ts) |
 | POST | `/highlights/models/eligibility` | [highlight-jobs.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/jobs/controllers/highlight-jobs.controller.ts) |
 | GET | `/highlights/plans` | [highlight-plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/policy/controllers/highlight-plans.controller.ts) |
@@ -122,6 +129,13 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/highlights/publications/:id/retry` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/publications/:id/visibility` | [highlight-publications.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-publications.controller.ts) |
 | POST | `/highlights/sources/probe` | [highlight-source-probe.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/media/controllers/highlight-source-probe.controller.ts) |
+| GET | `/highlights/tiktok/accounts` | [highlight-tiktok-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-accounts.controller.ts) |
+| DELETE | `/highlights/tiktok/accounts/:id` | [highlight-tiktok-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-accounts.controller.ts) |
+| GET | `/highlights/tiktok/accounts/:id/creator-info` | [highlight-tiktok-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-accounts.controller.ts) |
+| POST | `/highlights/tiktok/oauth/complete` | [highlight-tiktok-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-accounts.controller.ts) |
+| POST | `/highlights/tiktok/oauth/start` | [highlight-tiktok-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-accounts.controller.ts) |
+| GET | `/highlights/tiktok/posts` | [highlight-tiktok-posts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-posts.controller.ts) |
+| POST | `/highlights/tiktok/posts/:id/cancel` | [highlight-tiktok-posts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/tiktok/controllers/highlight-tiktok-posts.controller.ts) |
 | POST | `/highlights/uploads` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
 | DELETE | `/highlights/uploads/:id` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |
 | GET | `/highlights/uploads/:id` | [highlight-upload.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/upload/controllers/highlight-upload.controller.ts) |

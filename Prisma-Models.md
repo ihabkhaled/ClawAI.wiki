@@ -153,6 +153,10 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `HighlightSourceFetchDay`
 - `HighlightSpendReservation`
 - `HighlightStageRun`
+- `HighlightTiktokAccount`
+- `HighlightTiktokAppConfig`
+- `HighlightTiktokPost`
+- `HighlightTiktokSend`
 - `HighlightTokenHold`
 - `HighlightTombstone`
 - `HighlightTranscriptSegment`
