@@ -130,6 +130,17 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `VideoGeneration`
 - `VideoGenerationAsset`
 
+## claw-incident-service
+
+- `Incident`
+- `IncidentAudit`
+- `IncidentConfig`
+- `IncidentCounter`
+- `IncidentEvent`
+- `InstallationKey`
+- `TunableSetting`
+- `TunableSettingHistory`
+
 ## claw-live-service
 
 - `HighlightAsset`
