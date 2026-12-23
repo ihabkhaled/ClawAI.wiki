@@ -61,6 +61,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `SystemSetting`
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
+- `TokenCallCharge`
 - `TokenUsageLedger`
 - `TunableSetting`
 - `TunableSettingHistory`
@@ -106,6 +107,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `FileGeneration`
 - `FileGenerationAsset`
 - `FileGenerationEvent`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-file-service
 
@@ -185,6 +188,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `LiveUsageCharge`
 - `LiveUsageMonth`
 - `LiveViewerSession`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-llamacpp-service
 
@@ -371,10 +376,13 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `AiActionPolicy`
 - `AutoSuggestRun`
 - `DigestSnapshot`
+- `FileDeliveryReceipt`
 - `ImplPromptHandoff`
 - `SuggestionDeduplication`
 - `SuggestionTriggerRule`
 - `SyncCadenceDefault`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `UserAutomationPreference`
 - `UserDigestPreference`
 - `UserEmailSignature`

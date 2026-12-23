@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-workspace-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service) |
 | Port | 4014 |
 | Database | postgresql |
-| Test files | 141 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 147 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -16,10 +16,13 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `AiActionPolicy`
 - `AutoSuggestRun`
 - `DigestSnapshot`
+- `FileDeliveryReceipt`
 - `ImplPromptHandoff`
 - `SuggestionDeduplication`
 - `SuggestionTriggerRule`
 - `SyncCadenceDefault`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `UserAutomationPreference`
 - `UserDigestPreference`
 - `UserEmailSignature`
@@ -41,13 +44,14 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `WorkspaceProviderDefinition`
 - `WorkspaceSyncRun`
 
-## HTTP API (108)
+## HTTP API (113)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/health/health.controller.ts) |
 | POST | `/internal/workspace/search` | [workspace-search-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/workspace/controllers/workspace-search-internal.controller.ts) |
 | GET | `/internal/workspace/sync/health` | [sync-health-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/workspace/controllers/sync-health-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/metrics/controllers/metrics.controller.ts) |
 | GET | `/workspace/actions` | [workspace-action.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/actions/controllers/workspace-action.controller.ts) |
 | POST | `/workspace/actions` | [workspace-action.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/actions/controllers/workspace-action.controller.ts) |
 | GET | `/workspace/actions/:id` | [workspace-action.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/actions/controllers/workspace-action.controller.ts) |
@@ -103,6 +107,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/workspace/connectors/:id/sync-runs` | [workspace-connector.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/workspace/controllers/workspace-connector.controller.ts) |
 | GET | `/workspace/connectors/shared-with-me` | [connector-grant-inbox.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/connector-access/controllers/connector-grant-inbox.controller.ts) |
 | POST | `/workspace/decompose-fanout/queue/:queueId` | [decompose-fanout.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/ticket-planning/controllers/decompose-fanout.controller.ts) |
+| POST | `/workspace/deliveries` | [delivery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/delivery/controllers/delivery.controller.ts) |
+| DELETE | `/workspace/deliveries/:id` | [delivery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/delivery/controllers/delivery.controller.ts) |
+| POST | `/workspace/deliveries/:id/confirm` | [delivery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/delivery/controllers/delivery.controller.ts) |
+| GET | `/workspace/deliveries/requests/:requestId` | [delivery.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/delivery/controllers/delivery.controller.ts) |
 | GET | `/workspace/digests` | [digest.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/digest/controllers/digest.controller.ts) |
 | GET | `/workspace/digests/:id` | [digest.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/digest/controllers/digest.controller.ts) |
 | GET | `/workspace/digests/preferences` | [digest.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-workspace-service/src/modules/digest/controllers/digest.controller.ts) |
@@ -156,5 +164,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `ai_action.approved`, `ai_action.auto_approved`, `ai_action.denied`, `ai_action.edited`, `ai_action.expired`, `ai_action.pending_approval`, `ai_action.policy.created`, `ai_action.policy.deleted`, `ai_action.policy.updated`, `ai_action.rejected`, `ai_action.suggestion_created`, `log.server`, `memory.preference.upserted`, `workspace.auto_suggest.tick.completed`, `workspace.auto_suggest.tick.failed`, `workspace.auto_suggest.tick.started`, `workspace.event.ingested`, `workspace.suggestion.factory_processed`, `workspace.sync.dlq_sent`, `workspace.sync.manual_triggered`, `workspace.sync.paused`, `workspace.sync.resumed`, `workspace.sync.run_completed`, `workspace.sync.run_failed`, `workspace.sync.run_started`, `workspace.sync.stale_detected`, `workspace.webhook.received`, `workspace.webhook.rejected`, `workspace.webhook.replayed`, `workspace_action.approved`, `workspace_action.bulk_approved`, `workspace_action.drafted`, `workspace_action.edited`, `workspace_action.executed`, `workspace_action.failed`, `workspace_action.rejected`, `workspace_action.stale_blocked`, `workspace_connector.created`, `workspace_connector.deleted`, `workspace_connector.updated`, `workspace_object.synced`
+- Publishes: `ai_action.approved`, `ai_action.auto_approved`, `ai_action.denied`, `ai_action.edited`, `ai_action.expired`, `ai_action.pending_approval`, `ai_action.policy.created`, `ai_action.policy.deleted`, `ai_action.policy.updated`, `ai_action.rejected`, `ai_action.suggestion_created`, `audit.event`, `log.server`, `memory.preference.upserted`, `workspace.auto_suggest.tick.completed`, `workspace.auto_suggest.tick.failed`, `workspace.auto_suggest.tick.started`, `workspace.event.ingested`, `workspace.suggestion.factory_processed`, `workspace.sync.dlq_sent`, `workspace.sync.manual_triggered`, `workspace.sync.paused`, `workspace.sync.resumed`, `workspace.sync.run_completed`, `workspace.sync.run_failed`, `workspace.sync.run_started`, `workspace.sync.stale_detected`, `workspace.webhook.received`, `workspace.webhook.rejected`, `workspace.webhook.replayed`, `workspace_action.approved`, `workspace_action.bulk_approved`, `workspace_action.drafted`, `workspace_action.edited`, `workspace_action.executed`, `workspace_action.failed`, `workspace_action.rejected`, `workspace_action.stale_blocked`, `workspace_connector.created`, `workspace_connector.deleted`, `workspace_connector.updated`, `workspace_object.synced`
 - Consumes: `user.deleted`

@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-live-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service) |
 | Port | 4022 |
 | Database | postgresql |
-| Test files | 350 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 355 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -68,8 +68,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `LiveUsageCharge`
 - `LiveUsageMonth`
 - `LiveViewerSession`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (102)
+## HTTP API (104)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -149,6 +151,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/highlights/youtube/videos` | [highlight-youtube-accounts.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/highlights/youtube/controllers/highlight-youtube-accounts.controller.ts) |
 | POST | `/internal/media-links/describe` | [media-links-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/media-links/controllers/media-links-internal.controller.ts) |
 | POST | `/internal/media-links/fetch` | [media-links-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/media-links/controllers/media-links-internal.controller.ts) |
+| POST | `/internal/platform-media/deliver` | [platform-media-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/platform-media/controllers/platform-media-internal.controller.ts) |
 | GET | `/live/admin/overview` | [admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/admin/controllers/admin.controller.ts) |
 | GET | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
 | PUT | `/live/admin/policy` | [live-policy-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/policy/controllers/live-policy-admin.controller.ts) |
@@ -175,6 +178,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/live/streams/:streamId/hls/:file` | [hls-proxy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sources/controllers/hls-proxy.controller.ts) |
 | GET | `/live/streams/:streamId/hls/p` | [hls-proxy.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sources/controllers/hls-proxy.controller.ts) |
 | GET | `/live/usage` | [live-usage.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/sessions/controllers/live-usage.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-live-service/src/modules/metrics/controllers/metrics.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 

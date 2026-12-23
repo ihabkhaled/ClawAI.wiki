@@ -42,7 +42,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `ai_action.policy.updated` | claw-workspace-service | claw-audit-service |
 | `ai_action.rejected` | claw-workspace-service | claw-audit-service |
 | `ai_action.suggestion_created` | claw-workspace-service | claw-audit-service |
-| `audit.event` | claw-research-service | — |
+| `audit.event` | claw-research-service, claw-workspace-service | claw-audit-service |
 | `billing.credit.topup_reversed` | — | claw-audit-service, claw-auth-service, claw-payment-service |
 | `billing.credit.topup_succeeded` | — | claw-audit-service, claw-auth-service, claw-payment-service |
 | `billing.entitlement.reconcile_requested` | — | claw-audit-service, claw-auth-service |
@@ -137,7 +137,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `message.completed` | claw-chat-service | claw-audit-service, claw-memory-service, claw-routing-service |
 | `message.created` | claw-chat-service | claw-routing-service |
 | `message.feedback_set` | claw-chat-service | — |
-| `message.routed` | claw-routing-service | claw-chat-service |
+| `message.routed` | claw-chat-service, claw-routing-service | — |
 | `model.deleted` | — | claw-routing-service |
 | `model.pulled` | — | claw-routing-service |
 | `plugin.installed` | claw-plugin-service | claw-audit-service |

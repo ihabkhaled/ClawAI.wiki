@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 336 (vitest) |
+| Test files | 352 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -43,6 +43,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `SystemSetting`
 - `ThreadJobBudget`
 - `ThreadJobBudgetCall`
+- `TokenCallCharge`
 - `TokenUsageLedger`
 - `TunableSetting`
 - `TunableSettingHistory`
@@ -57,7 +58,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (186)
+## HTTP API (188)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -188,6 +189,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/plans/retirement-migrations/:id/outcome` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
 | GET | `/internal/plans/retirement-migrations/pending` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
 | POST | `/internal/quota/features/consume` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
+| POST | `/internal/quota/features/refund-try` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
+| POST | `/internal/quota/features/renew` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/quota/features/reserve` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/quota/features/settle` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |
 | POST | `/internal/quota/finalize` | [quota-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/quota/controllers/quota-internal.controller.ts) |

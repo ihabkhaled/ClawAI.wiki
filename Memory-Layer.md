@@ -60,15 +60,15 @@ bug of 2026-05-10), keep that original date.
 
 - [Thread generation recovery](https://github.com/ihabkhaled/ClawAI/blob/main/memory/2026-10-27-thread-generation-recovery.md) — production retry and fallback lessons.
 - [Known Pitfalls](https://github.com/ihabkhaled/ClawAI/blob/main/memory/known-pitfalls.md) — the recurring traps (SSE, polling-on-error,
-  authed SSE, i18n, FE/BE type mirroring, `localeCompare`).
+  authed SSE, i18n, FE/BE type mirroring, `localeCompare`, two copies of one library).
 - [Architecture Decisions](https://github.com/ihabkhaled/ClawAI/blob/main/memory/architecture-decisions.md)
-- [Testing Strategy](https://github.com/ihabkhaled/ClawAI/blob/main/memory/testing-strategy.md)
+- [Testing Strategy](https://github.com/ihabkhaled/ClawAI/blob/main/memory/testing-strategy.md) — includes the contract test between real services (2026-12-22).
 - [Frontend Patterns](https://github.com/ihabkhaled/ClawAI/blob/main/memory/frontend-patterns.md)
 - [Backend Patterns](https://github.com/ihabkhaled/ClawAI/blob/main/memory/backend-patterns.md)
 - [Authentication Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/authentication-lessons.md)
 - [Authorization Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/authorization-lessons.md)
 - [RabbitMQ Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/rabbitmq-lessons.md)
-- [Database Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/database-lessons.md)
+- [Database Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/database-lessons.md) — includes why a new enum value blocks a rollback (2026-12-22).
 - [Deployment Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/deployment-lessons.md)
 - [Observability Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/observability-lessons.md)
 - [Documentation Lessons](https://github.com/ihabkhaled/ClawAI/blob/main/memory/documentation-lessons.md)

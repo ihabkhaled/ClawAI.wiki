@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-chat-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service) |
 | Port | 4002 |
 | Database | postgresql |
-| Test files | 556 (vitest) |
+| Test files | 618 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -27,7 +27,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `TunableSettingHistory`
 - `TurnCharge`
 
-## HTTP API (85)
+## HTTP API (86)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -50,6 +50,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/chat-messages/:id/speech` | [chat-speech.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-speech.controller.ts) |
 | POST | `/chat-messages/:id/speech` | [chat-speech.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-speech.controller.ts) |
 | POST | `/chat-messages/:id/speech/cancel` | [chat-speech.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-speech.controller.ts) |
+| POST | `/chat-messages/:messageId/file-delete` | [file-turn.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/file-turn/controllers/file-turn.controller.ts) |
 | GET | `/chat-messages/admin/provider-breakers` | [provider-breaker-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/provider-breaker-admin.controller.ts) |
 | DELETE | `/chat-messages/admin/provider-breakers/:provider` | [provider-breaker-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/provider-breaker-admin.controller.ts) |
 | POST | `/chat-messages/best-of-n` | [chat-messages.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-chat-service/src/modules/chat-messages/controllers/chat-messages.controller.ts) |
@@ -119,5 +120,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `chat_thread.context_toggled`, `chat_thread.memory_toggled`, `context.receipt_written`, `log.server`, `message.completed`, `message.created`, `message.feedback_set`
-- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `message.routed`, `research.deep_job.sources_ready`, `router.trace.emitted`, `user.deleted`
+- Publishes: `chat_thread.context_toggled`, `chat_thread.memory_toggled`, `context.receipt_written`, `log.server`, `message.completed`, `message.created`, `message.feedback_set`, `message.routed`
+- Consumes: `chat.share.published`, `chat.share.revoked`, `chat.share.safety_rejected`, `chat.share.updated`, `chat.share.url_regenerated`, `chat.share.visibility_changed`, `connector.model_exposure_changed`, `research.deep_job.sources_ready`, `router.trace.emitted`, `user.deleted`
