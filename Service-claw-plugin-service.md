@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-plugin-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service) |
 | Port | 4021 |
 | Database | postgresql |
-| Test files | 107 (vitest) |
+| Test files | 157 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -20,27 +20,37 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `PluginAdminAudit`
 - `PluginCatalogEntry`
 - `PluginChatConsent`
+- `PluginConnectRequest`
 - `PluginConsentRequest`
 - `PluginCredential`
 - `PluginHostRule`
 - `PluginImportAudit`
 - `PluginImportDraft`
 - `PluginInstall`
+- `PluginInstallTool`
 - `PluginInvocation`
+- `PluginOAuthApp`
+- `PluginOAuthAppSlug`
+- `PluginOAuthDiscovery`
 - `PluginOAuthState`
+- `PluginRunClaim`
 - `PluginSetting`
 - `PluginTool`
 - `PluginToolConsent`
+- `PluginToolPermission`
 - `PluginVersion`
 
-## HTTP API (63)
+## HTTP API (79)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/health/controllers/health.controller.ts) |
 | GET | `/internal/plugins/activity-feed` | [activity-feed.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/activity-feed/controllers/activity-feed.controller.ts) |
+| POST | `/internal/plugins/connect-requests` | [internal-connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/internal-connect-requests.controller.ts) |
+| POST | `/internal/plugins/connect-requests/:id/wait` | [internal-connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/internal-connect-requests.controller.ts) |
 | POST | `/internal/plugins/consent-requests/:id/wait` | [internal-consent-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/consent-requests/controllers/internal-consent-requests.controller.ts) |
 | POST | `/internal/plugins/invoke` | [plugin-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/runtime/controllers/plugin-internal.controller.ts) |
+| POST | `/internal/plugins/platforms/candidates` | [internal-connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/internal-connect-requests.controller.ts) |
 | POST | `/internal/plugins/resolve` | [plugin-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/runtime/controllers/plugin-internal.controller.ts) |
 | GET | `/plugins/admin/audit` | [host-rules-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/host-rules-admin.controller.ts) |
 | GET | `/plugins/admin/catalog` | [plugin-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin/controllers/plugin-admin.controller.ts) |
@@ -54,6 +64,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/plugins/admin/curated/:slug/health-check` | [curated-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/curated-catalog.controller.ts) |
 | PATCH | `/plugins/admin/curated/:slug/state` | [curated-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/curated-catalog.controller.ts) |
 | POST | `/plugins/admin/curated/preview` | [curated-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/curated-catalog.controller.ts) |
+| POST | `/plugins/admin/curated/publish-ready` | [curated-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/curated-catalog.controller.ts) |
+| GET | `/plugins/admin/oauth-apps` | [oauth-apps-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth-apps/controllers/oauth-apps-admin.controller.ts) |
+| DELETE | `/plugins/admin/oauth-apps/:name` | [oauth-apps-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth-apps/controllers/oauth-apps-admin.controller.ts) |
+| PUT | `/plugins/admin/oauth-apps/:name` | [oauth-apps-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/oauth-apps/controllers/oauth-apps-admin.controller.ts) |
 | GET | `/plugins/admin/rules` | [host-rules-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/host-rules-admin.controller.ts) |
 | POST | `/plugins/admin/rules` | [host-rules-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/host-rules-admin.controller.ts) |
 | DELETE | `/plugins/admin/rules/:id` | [host-rules-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/host-rules-admin.controller.ts) |
@@ -63,8 +77,17 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/plugins/admin/servers/:id/reject` | [server-approval.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin-curation/controllers/server-approval.controller.ts) |
 | GET | `/plugins/admin/settings` | [plugin-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin/controllers/plugin-admin.controller.ts) |
 | PATCH | `/plugins/admin/settings` | [plugin-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/admin/controllers/plugin-admin.controller.ts) |
+| GET | `/plugins/agent-tools` | [agent-tools.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/agent-tools/controllers/agent-tools.controller.ts) |
 | GET | `/plugins/catalog` | [plugin-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/catalog/controllers/plugin-catalog.controller.ts) |
 | GET | `/plugins/catalog/:slug` | [plugin-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/catalog/controllers/plugin-catalog.controller.ts) |
+| GET | `/plugins/connect-requests` | [connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/connect-requests.controller.ts) |
+| GET | `/plugins/connect-requests/:id` | [connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/connect-requests.controller.ts) |
+| POST | `/plugins/connect-requests/:id/decision` | [connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/connect-requests.controller.ts) |
+| GET | `/plugins/connect-requests/timing` | [connect-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/connect-requests/controllers/connect-requests.controller.ts) |
+| GET | `/plugins/connections` | [platform-connections.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/platform-connections/controllers/platform-connections.controller.ts) |
+| DELETE | `/plugins/connections/:slug` | [platform-connections.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/platform-connections/controllers/platform-connections.controller.ts) |
+| PATCH | `/plugins/connections/:slug/permissions` | [platform-connections.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/platform-connections/controllers/platform-connections.controller.ts) |
+| POST | `/plugins/connections/:slug/refresh-tools` | [platform-connections.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/platform-connections/controllers/platform-connections.controller.ts) |
 | GET | `/plugins/consent-requests` | [consent-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/consent-requests/controllers/consent-requests.controller.ts) |
 | GET | `/plugins/consent-requests` | [consent-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/consent-requests/controllers/consent-requests.controller.ts) |
 | DELETE | `/plugins/consent-requests/:id` | [consent-requests.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-plugin-service/src/modules/consent-requests/controllers/consent-requests.controller.ts) |

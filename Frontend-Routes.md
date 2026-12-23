@@ -38,6 +38,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/features/live-intelligence` | [(marketing)/features/live-intelligence/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/live-intelligence/page.tsx) |
 | `/features/live-intelligence/platforms` | [(marketing)/features/live-intelligence/platforms/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/live-intelligence/platforms/page.tsx) |
 | `/features` | [(marketing)/features/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/page.tsx) |
+| `/features/platform-connections` | [(marketing)/features/platform-connections/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/platform-connections/page.tsx) |
 | `/features/threads` | [(marketing)/features/threads/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/threads/page.tsx) |
 | `/how-it-works` | [(marketing)/how-it-works/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-it-works/page.tsx) |
 | `/how-we-read-the-web` | [(marketing)/how-we-read-the-web/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-we-read-the-web/page.tsx) |
@@ -178,6 +179,8 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/observability/users` | [(portal)/observability/users/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/observability/users/page.tsx) |
 | `/plan` | [(portal)/plan/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plan/page.tsx) |
 | `/plugins/[slug]` | [(portal)/plugins/[slug]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/[slug]/page.tsx) |
+| `/plugins/connected` | [(portal)/plugins/connected/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/connected/page.tsx) |
+| `/plugins/connections` | [(portal)/plugins/connections/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/connections/page.tsx) |
 | `/plugins/import` | [(portal)/plugins/import/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/import/page.tsx) |
 | `/plugins/installed` | [(portal)/plugins/installed/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/installed/page.tsx) |
 | `/plugins` | [(portal)/plugins/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(portal)/plugins/page.tsx) |

@@ -273,17 +273,24 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `PluginAdminAudit`
 - `PluginCatalogEntry`
 - `PluginChatConsent`
+- `PluginConnectRequest`
 - `PluginConsentRequest`
 - `PluginCredential`
 - `PluginHostRule`
 - `PluginImportAudit`
 - `PluginImportDraft`
 - `PluginInstall`
+- `PluginInstallTool`
 - `PluginInvocation`
+- `PluginOAuthApp`
+- `PluginOAuthAppSlug`
+- `PluginOAuthDiscovery`
 - `PluginOAuthState`
+- `PluginRunClaim`
 - `PluginSetting`
 - `PluginTool`
 - `PluginToolConsent`
+- `PluginToolPermission`
 - `PluginVersion`
 
 ## claw-research-service
