@@ -34,6 +34,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `AbuseSuspension`
 - `BannedDeviceMark`
 - `CreditFreeAllowanceUsage`
+- `CreditLateSettle`
 - `CreditLedgerEntry`
 - `CreditPackage`
 - `CreditPackageVersion`
@@ -88,6 +89,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ChatThread`
 - `FileDeliveryRecord`
 - `MessageAttachment`
+- `PaygPendingFinalize`
 - `PromptTemplate`
 - `TunableSetting`
 - `TunableSettingHistory`
@@ -115,6 +117,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `DeletedAccount`
 - `File`
 - `FileChunk`
+- `PaygPendingFinalize`
 - `PublishedArtifact`
 - `TranscriptionPlatformCost`
 - `TunableSetting`
@@ -127,8 +130,13 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ImageGeneration`
 - `ImageGenerationAsset`
 - `ImageGenerationEvent`
+- `PaygPendingFinalize`
+- `TunableSetting`
+- `TunableSettingHistory`
 - `VideoGeneration`
 - `VideoGenerationAsset`
+- `VideoProject`
+- `VideoShot`
 
 ## claw-incident-service
 

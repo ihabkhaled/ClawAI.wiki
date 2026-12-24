@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-connector-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service) |
 | Port | 4003 |
 | Database | postgresql |
-| Test files | 77 (vitest) |
+| Test files | 80 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -19,13 +19,14 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ConnectorProviderDefinition`
 - `ModelSyncRun`
 
-## HTTP API (31)
+## HTTP API (33)
 
 | Method | Route | Source |
 | --- | --- | --- |
 | GET | `/connectors` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | POST | `/connectors` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | DELETE | `/connectors/:id` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
+| GET | `/connectors/:id` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/:id` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/:id` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/:id` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
@@ -38,6 +39,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/connectors/:id/test` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/available-models` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/model-visibility` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
+| GET | `/connectors/models-by-kind` | [connectors.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors.controller.ts) |
 | GET | `/connectors/provider-definitions` | [provider-definitions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/provider-definitions.controller.ts) |
 | POST | `/connectors/provider-definitions` | [provider-definitions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/provider-definitions.controller.ts) |
 | DELETE | `/connectors/provider-definitions/:id` | [provider-definitions.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/provider-definitions.controller.ts) |

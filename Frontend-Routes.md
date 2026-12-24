@@ -40,6 +40,7 @@ Rendered from `.ai/manifests/frontend-routes.json` on every publish.
 | `/features` | [(marketing)/features/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/page.tsx) |
 | `/features/platform-connections` | [(marketing)/features/platform-connections/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/platform-connections/page.tsx) |
 | `/features/threads` | [(marketing)/features/threads/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/threads/page.tsx) |
+| `/features/video-in-chat` | [(marketing)/features/video-in-chat/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/features/video-in-chat/page.tsx) |
 | `/how-it-works` | [(marketing)/how-it-works/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-it-works/page.tsx) |
 | `/how-we-read-the-web` | [(marketing)/how-we-read-the-web/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/how-we-read-the-web/page.tsx) |
 | `/integrations/[topic]` | [(marketing)/integrations/[topic]/page.tsx](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-frontend/src/app/(marketing)/integrations/[topic]/page.tsx) |
