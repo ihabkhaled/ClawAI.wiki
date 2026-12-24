@@ -135,6 +135,7 @@ navigation skills above:
 - [`04-debug-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/04-debug-toolkit.md)
 - [`05-qa-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/05-qa-toolkit.md)
 - [`06-docker-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/06-docker-toolkit.md)
+- [`bump-the-node-version.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/bump-the-node-version.md)
 - [`07-database-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/07-database-toolkit.md)
 - [`08-event-bus-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/08-event-bus-toolkit.md)
 - [`09-refactor-toolkit.md`](https://github.com/ihabkhaled/ClawAI/blob/main/skills/09-refactor-toolkit.md)
