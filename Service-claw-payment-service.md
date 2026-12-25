@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-payment-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service) |
 | Port | 4018 |
 | Database | postgresql |
-| Test files | 137 (vitest) |
+| Test files | 138 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models

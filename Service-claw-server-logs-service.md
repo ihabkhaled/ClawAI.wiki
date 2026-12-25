@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-server-logs-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-server-logs-service) |
 | Port | env only |
 | Database | mongodb |
-| Test files | 16 (vitest) |
+| Test files | 17 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
