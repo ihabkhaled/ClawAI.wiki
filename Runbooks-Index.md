@@ -149,6 +149,7 @@
 - [runbook-billing-reconciliation.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-billing-reconciliation.md)
 - [runbook-display-fx-outage.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-display-fx-outage.md)
 - [runbook-failed-billing-sweep.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-failed-billing-sweep.md)
+- [runbook-price-change-notice.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-price-change-notice.md): switch the price change email on, read it, stop it
 - [runbook-payg-credit.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-payg-credit.md) — deploying, verifying and killing PAYG connector credit
 - [runbook-video-generation-failure.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-video-generation-failure.md) — a video job stuck, timed out or failed
 - [runbook-media-job-stuck-or-vendor-down.md](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-media-job-stuck-or-vendor-down.md) — a multi-scene video, voice, music or picture job stuck, a vendor down, where the money hold is, switches, migration order

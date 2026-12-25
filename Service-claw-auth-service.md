@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 380 (vitest) |
+| Test files | 397 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -35,6 +35,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `PlanPriceVersion`
 - `PlanRetirementMigration`
 - `PlanTrialRedemption`
+- `PriceChangeNotice`
 - `PushSubscription`
 - `Role`
 - `RolePermission`
@@ -59,7 +60,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (192)
+## HTTP API (194)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -108,6 +109,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/admin/plans/:id/set-popular` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
 | GET | `/admin/plans/:id/users` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
 | DELETE | `/admin/plans/popular` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
+| GET | `/admin/plans/price-change-notice/status` | [price-change-notice.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/price-change-notice/controllers/price-change-notice.controller.ts) |
 | POST | `/admin/plans/reorder` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
 | POST | `/admin/plans/users/:userId/assign` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
 | POST | `/admin/plans/users/:userId/trial-days` | [plans.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans.controller.ts) |
@@ -168,6 +170,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/auth/web-session/refresh` | [web-session.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/auth/controllers/web-session.controller.ts) |
 | GET | `/credit/me` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/credit/me/ledger` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
+| GET | `/credit/notice` | [credit-notice.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-notice.controller.ts) |
 | GET | `/credit/packages` | [credit.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit.controller.ts) |
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/health/controllers/health.controller.ts) |
 | POST | `/internal/abuse/signals` | [abuse-signals-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/abuse-defense/controllers/abuse-signals-internal.controller.ts) |

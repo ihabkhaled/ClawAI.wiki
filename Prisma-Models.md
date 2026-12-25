@@ -55,6 +55,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `PlanPriceVersion`
 - `PlanRetirementMigration`
 - `PlanTrialRedemption`
+- `PriceChangeNotice`
 - `PushSubscription`
 - `Role`
 - `RolePermission`
@@ -96,6 +97,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `TunableSetting`
 - `TunableSettingHistory`
 - `TurnCharge`
+- `VideoStoryRefund`
 
 ## claw-connector-service
 
@@ -105,6 +107,8 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ConnectorModelEvent`
 - `ConnectorProviderDefinition`
 - `ModelSyncRun`
+- `TunableSetting`
+- `TunableSettingHistory`
 
 ## claw-file-generation-service
 
@@ -269,6 +273,7 @@ Rendered from `.ai/manifests/prisma-models.json` on every publish. Each service 
 - `ReconciliationDivergence`
 - `ReconciliationRun`
 - `Refund`
+- `RefundResolution`
 - `SeedExecution`
 - `Subscription`
 - `TunableSetting`

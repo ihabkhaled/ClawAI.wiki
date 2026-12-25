@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-connector-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service) |
 | Port | 4003 |
 | Database | postgresql |
-| Test files | 83 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 87 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -18,8 +18,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ConnectorModelEvent`
 - `ConnectorProviderDefinition`
 - `ModelSyncRun`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (33)
+## HTTP API (34)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -56,6 +58,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/connectors/models/validate-exposed` | [connectors-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors-internal.controller.ts) |
 | GET | `/internal/connectors/payg-policy` | [connectors-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/connectors-internal.controller.ts) |
 | GET | `/internal/connectors/public-catalog` | [public-model-catalog.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/connectors/controllers/public-model-catalog.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-connector-service/src/modules/metrics/controllers/metrics.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 

@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-image-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service) |
 | Port | 4012 |
 | Database | postgresql |
-| Test files | 132 (vitest) |
+| Test files | 134 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-convert, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -25,7 +25,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `VideoProject`
 - `VideoShot`
 
-## HTTP API (43)
+## HTTP API (45)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -55,7 +55,9 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/video-projects` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
 | GET | `/internal/video-projects/:id` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
 | POST | `/internal/video-projects/:id/assistant-message` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
+| GET | `/internal/video-projects/by-key` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
 | GET | `/internal/video-projects/director-limits` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
+| POST | `/internal/video-projects/preflight` | [internal-video-project.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-project/controllers/internal-video-project.controller.ts) |
 | GET | `/internal/videos/:generationId` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
 | POST | `/internal/videos/:generationId/assistant-message` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |
 | POST | `/internal/videos/:generationId/cancel` | [internal-video.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/video-generation/controllers/internal-video.controller.ts) |

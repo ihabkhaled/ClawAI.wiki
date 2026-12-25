@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-payment-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service) |
 | Port | 4018 |
 | Database | postgresql |
-| Test files | 138 (vitest) |
+| Test files | 155 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -29,13 +29,14 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `ReconciliationDivergence`
 - `ReconciliationRun`
 - `Refund`
+- `RefundResolution`
 - `SeedExecution`
 - `Subscription`
 - `TunableSetting`
 - `TunableSettingHistory`
 - `WebhookEvent`
 
-## HTTP API (44)
+## HTTP API (47)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -43,7 +44,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/admin/billing/dashboard/price-version-counts` | [billing-dashboard.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/billing-dashboard/controllers/billing-dashboard.controller.ts) |
 | POST | `/admin/billing/reconciliation` | [reconciliation-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/reconciliation/controllers/reconciliation-admin.controller.ts) |
 | POST | `/admin/billing/refunds` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
+| GET | `/admin/billing/refunds/:refundId/gateway-state` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
+| POST | `/admin/billing/refunds/:refundId/resolution` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
 | GET | `/admin/billing/refunds/refundable-transactions` | [refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/refund.controller.ts) |
+| GET | `/admin/billing/refunds/topup-transactions` | [topup-refund.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/refunds/controllers/topup-refund.controller.ts) |
 | GET | `/admin/billing/tunable-settings` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 | DELETE | `/admin/billing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
 | PUT | `/admin/billing/tunable-settings/:key` | [admin-tunable-settings.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-payment-service/src/modules/tunable-settings/controllers/admin-tunable-settings.controller.ts) |
@@ -86,5 +90,5 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 
 ## Events (inferred from source; verify before a critical change)
 
-- Publishes: `log.server`
-- Consumes: `billing.credit.topup_reversed`, `billing.credit.topup_succeeded`, `billing.payment.chargeback`, `billing.payment.refunded`, `billing.subscription.activated`, `billing.subscription.cancelled`, `billing.subscription.downgrade_scheduled`, `billing.subscription.downgraded`, `billing.subscription.expired`, `billing.subscription.past_due`, `billing.subscription.suspended`, `billing.subscription.upgraded`, `user.deleted`
+- Publishes: `billing.credit.topup_reversed`, `log.server`
+- Consumes: `billing.credit.topup_succeeded`, `billing.payment.chargeback`, `billing.payment.refunded`, `billing.subscription.activated`, `billing.subscription.cancelled`, `billing.subscription.downgrade_scheduled`, `billing.subscription.downgraded`, `billing.subscription.expired`, `billing.subscription.past_due`, `billing.subscription.suspended`, `billing.subscription.upgraded`, `user.deleted`

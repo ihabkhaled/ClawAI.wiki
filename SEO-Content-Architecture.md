@@ -1016,6 +1016,28 @@ mention files made from platform links, and says that Office to PDF with the sam
 The "Not available" item also says that bold, fonts and colours of an existing Office file cannot be changed: a visitor who reads
 "edit a workbook" would expect it. Change that sentence in all 13 locales the day the engine can do it.
 
+## 14. App pictures on public pages, and what delays the home page (2026-12-25)
+
+**Pictures.** `public/marketing/app/*` are lossless or lossy WebP, never PNG. Each scene keeps its true size in
+`MARKETING_SCENES`; `marketing-scenes.test.ts` reads it from the file. A picture is published only when it shows the real
+product with no person's data, no e-mail, no internal id and no error.
+
+**No public picture shows a price, a credit amount or a plan limit.** Those are admin settings and a picture cannot
+follow them. Crop it out, use another screen, or leave the scene out; numbers belong in text that reads the live
+catalogue. The billing, plan, usage and observability pictures were removed for this.
+
+**No typed trial counts either.** The pages used to promise "one trial run each of Compare, Judge and Research"; the
+production Free plan has Compare switched off, so the sentence is gone in all 13 languages.
+
+**Home page speed: the translation dictionary.** Public pages carried the whole dictionary inside their HTML (194 to
+257 KB gzip). The root layout now sends only what public pages name (39 to 54 KB); see
+[i18n-implementation](https://github.com/ihabkhaled/ClawAI/blob/main/docs/05-frontend/i18n-implementation.md). Measured on a local production build, before and after: home HTML 226 to
+68 KB gzip, Arabic 264 to 78 KB. Lighthouse mobile, home, 8 and 9 runs: median largest paint 4.7 s to 3.7 s (ranges 4.0
+to 6.6 and 3.1 to 4.7), first paint 2.3 s to 1.4 s. On a throttled phone connection, 12 loads each, the document finished
+about 3 s earlier; the hero picture median moved 2.49 to 2.26 s with overlapping ranges, and the pricing page's text paint
+did not get faster. The machine was heavily loaded. Guards: the byte budget in `public-dictionary.test.ts` and the
+document size assertion in `lighthouserc*.json`. `fetchPriority="high"` on the hero made no measurable difference.
+
 ## Steps only the domain owner can do
 
 The domain owner verifies the site and submits the sitemap once in Google Search Console and once in Bing Webmaster Tools (Bing also feeds

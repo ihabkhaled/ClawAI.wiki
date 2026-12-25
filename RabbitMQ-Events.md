@@ -43,7 +43,7 @@ Exchange `claw.events`. Rendered from `.ai/manifests/event-graph.json` on every 
 | `ai_action.rejected` | claw-workspace-service | claw-audit-service |
 | `ai_action.suggestion_created` | claw-workspace-service | claw-audit-service |
 | `audit.event` | claw-research-service, claw-workspace-service | claw-audit-service |
-| `billing.credit.topup_reversed` | — | claw-audit-service, claw-auth-service, claw-payment-service |
+| `billing.credit.topup_reversed` | claw-payment-service | claw-audit-service, claw-auth-service |
 | `billing.credit.topup_succeeded` | — | claw-audit-service, claw-auth-service, claw-payment-service |
 | `billing.entitlement.reconcile_requested` | — | claw-audit-service, claw-auth-service |
 | `billing.payment.chargeback` | — | claw-audit-service, claw-auth-service, claw-payment-service |
