@@ -332,9 +332,20 @@ Subscription creates:
 2. **Main queue** (`{prefix}.{service}.{pattern}`) -- Durable, dead-letter routing to DLQ
 3. **Binding** -- Main queue bound to exchange with pattern as routing key
 
+**Several handlers for one pattern** (in one service):
+
+- The service has one queue and one consumer for the pattern, and each message runs every registered handler, side by side. The message is acked when all of them succeeded
+- When one fails, the retry copy lists the handlers that succeeded in the `x-done-handlers` header (their registration positions), and they are not run again. A real failure wins over a `DeferDeliveryError`. A deferred or redelivered message can still run a finished handler again, so handlers stay idempotent
+- A consumed message waits, unacked, until `onApplicationBootstrap`, so a handler registered by a later module misses nothing from a backlog. A Nest application calls it by itself; code that builds `RabbitMQService` by hand must call it. A message held this way whose channel is lost before bootstrap is dropped, not run: the broker redelivers it on the new one
+
 **Retry Behavior**:
 
-- On handler failure, message is acked and republished with incremented `x-retry-count` header
+- On handler failure, a copy with the `x-retry-count` header raised is published, with a broker confirm, to the delay queue `{main queue}.retry.{delay}ms`; the original is acked only after that confirm, so a crash or restart during the delay keeps the retry
+- When the delay (the queue's `x-message-ttl`) ends, the broker moves the copy back to this service's main queue only; other services bound to the same pattern do not receive it again
+- If the copy cannot be stored, the original stays unacked and the publish is tried `MAX_RETRIES` more times with the same delays, then the message goes to the DLQ
+- Delivery is at least once: a crash between the confirm and the ack gives two copies, so handlers must be idempotent
+- A retried message carries no per-message expiration (the broker removes it when it moves a message out of a delay queue)
+- A changed `RETRY_DELAY_MS` or `MAX_RETRIES` declares differently named delay queues; old ones drain back by themselves and stay empty
 - Retry delay increases with each attempt: `RETRY_DELAY_MS * (retryCount + 1)` (5s, 10s, 15s)
 - After `MAX_RETRIES` (3) exhausted, message is nacked without requeue (sent to DLQ)
 - Each retry is logged as a warning; DLQ sends are logged as errors
@@ -344,6 +355,7 @@ Subscription creates:
 ```
 Main:  claw.audit-service.message.completed
 DLQ:   claw.audit-service.message.completed.dlq
+Delay: claw.audit-service.message.completed.retry.5000ms (also 10000ms, 15000ms; declared on first use)
 ```
 
 ### StructuredLogger
