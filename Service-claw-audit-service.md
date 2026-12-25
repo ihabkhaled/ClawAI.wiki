@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-audit-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service) |
 | Port | 4007 |
 | Database | mongodb |
-| Test files | 53 (vitest) |
+| Test files | 55 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -17,7 +17,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `FeedbackTicket`
 - `UsageLedger`
 
-## HTTP API (18)
+## HTTP API (19)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -30,6 +30,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/feedback/admin/:id/attachments/:fileId` | [feedback-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback-admin.controller.ts) |
 | PATCH | `/feedback/admin/:id/status` | [feedback-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback-admin.controller.ts) |
 | GET | `/feedback/admin/stats` | [feedback-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback-admin.controller.ts) |
+| PATCH | `/feedback/admin/status` | [feedback-admin.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback-admin.controller.ts) |
 | GET | `/feedback/mine` | [feedback.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback.controller.ts) |
 | GET | `/feedback/mine/:id` | [feedback.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback.controller.ts) |
 | POST | `/feedback/public` | [feedback-public.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-audit-service/src/modules/feedback/controllers/feedback-public.controller.ts) |
