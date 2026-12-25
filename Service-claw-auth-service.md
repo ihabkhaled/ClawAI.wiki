@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-auth-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service) |
 | Port | 4001 |
 | Database | postgresql |
-| Test files | 370 (vitest) |
+| Test files | 376 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -59,7 +59,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (190)
+## HTTP API (192)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -175,9 +175,11 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/credit/finalize` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/job-debits` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/job-refund` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
+| POST | `/internal/credit/may-start` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/media-quote` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | GET | `/internal/credit/packages` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | GET | `/internal/credit/packages/:id/active-version` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
+| POST | `/internal/credit/platform-cost` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/release` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | POST | `/internal/credit/reserve` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |
 | GET | `/internal/credit/wallet/:userId` | [credit-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/credit/controllers/credit-internal.controller.ts) |

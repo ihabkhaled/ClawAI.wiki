@@ -103,6 +103,8 @@ Authentication, authorization, user management, and session lifecycle management
 
 Core chat functionality. Manages threads and messages, assembles context (memories, files, context packs), executes AI completions through cloud providers and Ollama, and streams responses via SSE.
 
+Coding agent runs with web research or without tools: [Runtime V2 cases](https://github.com/ihabkhaled/ClawAI/blob/main/docs/04-backend/service-guide-chat-runtime-v2-cases.md).
+
 **Controllers**:
 
 | Controller               | Route Prefix            | Description                             |

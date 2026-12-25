@@ -407,14 +407,68 @@ Spec: [video-voice-and-vendor-tools-spec.md](https://github.com/ihabkhaled/ClawA
 - **Current state:** built 2026-12-24 (price seed v24); live check not run.
 - **History:** 2026-12-24 created.
 
+### REQ-QUOTA-004
+
+- **Statement:** A provider cost that took no credit hold is recorded once and counts toward the money limit of the month it happened.
+- **Status:** current · **Priority:** high
+- **Source:** lead order for the credit pilot, 2026-12-25.
+- **Acceptance:** no credit moves; the limit never refuses the record; one row per request id; a known id with another user or amount is refused; an older month than the previous one is refused.
+- **Current state:** built 2026-12-25 in auth-service; unit and real-database tests passed; live check not run. No service calls the route yet.
+- **History:** 2026-12-25 created.
+
+### REQ-QUOTA-005
+
+- **Statement:** Work that takes no hold can ask first whether the user may start.
+- **Status:** current · **Priority:** high
+- **Source:** lead order for the credit pilot, 2026-12-25.
+- **Acceptance:** 402 at the money limit; the expected cost alone never refuses a user with room left; bought credit counts only for a user charged credit; administrators pass.
+- **Current state:** built 2026-12-25 in auth-service; unit and real-database tests passed; live check not run. No service calls the route yet.
+- **History:** 2026-12-25 created.
+
+### REQ-QUOTA-006
+
+- **Statement:** Vendor tool fees are held and counted as money, never as tokens.
+- **Status:** current · **Priority:** high
+- **Source:** lead order for the credit pilot, 2026-12-25.
+- **Acceptance:** a full-length answer with 2 searches is charged the model cost plus both fees, each fee once.
+- **Current state:** built 2026-12-25 in auth-service; the callers do not send the fee yet.
+- **History:** 2026-12-25 created.
+
+### REQ-QUOTA-007
+
+- **Statement:** Credit charging can be switched on for listed accounts only, before it is switched on for everyone.
+- **Status:** current · **Priority:** high
+- **Source:** owner approval relayed by the lead, 2026-12-25: one test account first, then everyone.
+- **Acceptance:** audited; empty by default, and then nothing changes for any user; ignored when the main switch is on; the main switch is never changed by it; a hold open when a user is taken off the list still settles once.
+- **Current state:** built 2026-12-25 in auth-service; unit and real-database tests passed; live check not run.
+- **History:** 2026-12-25 created.
+
 ### REQ-PLAN-CREDIT-001
 
 - **Statement:** The plan form's connector credit rate saves.
 - **Status:** current · **Priority:** medium
 - **Source:** owner answer, 2026-12-24.
-- **Acceptance:** an administrator's new rate is stored, audited and applies from the next grant; existing plans and granted credit do not change.
-- **Current state:** built 2026-12-24; live check not run.
-- **History:** 2026-12-24 created.
+- **Acceptance:** an administrator's new rate is stored, audited and published on new price versions: it applies to new purchases and renewals, never to a term already paid or to credit already granted.
+- **Current state:** built 2026-12-25 with REQ-PLAN-CREDIT-002; unit and real-database tests passed; live check not run.
+- **History:** 2026-12-24 created (applied from the next grant). 2026-12-25 changed by owner decision: applies to new purchases and renewals.
+
+### REQ-PLAN-CREDIT-002
+
+- **Statement:** A plan's monthly credit and monthly money limit are shares of its monthly price, fixed on the price version the user bought.
+- **Status:** current · **Priority:** high
+- **Source:** owner answers, 2026-12-25.
+- **Acceptance:** credit = monthly price x credit share and limit = monthly price x limit share, each month, whatever the term, without the term discount; both shares 0 to 100% and together at most 100%; a version without a limit share keeps the plan's fixed limit; release day changes nobody's credit or limit; an admin grant keeps the version it was given with; no month is granted twice.
+- **Current state:** built 2026-12-25 in auth-service; unit and real-database tests passed; live check not run. No price, share or switch value is changed by it.
+- **History:** 2026-12-25 created.
+
+### REQ-PLAN-CREDIT-003
+
+- **Statement:** A plan's credit and monthly money limit count from the day the customer paid, not from the first of the calendar month.
+- **Status:** current · **Priority:** high
+- **Source:** owner answer, 2026-12-25 ("From the payment day").
+- **Acceptance:** each monthly payment gives exactly one month of credit, at once; a yearly payment gives 12 monthly credits; a customer who pays again after the plan ended gets the credit with the payment; no payment gives credit twice.
+- **Current state:** not built. Before: credit follows calendar months, so one payment can give credit in two or three of them, and paying again after a lapse can give none until the next month. It must be built and reviewed before credit charging is switched on for everyone.
+- **History:** 2026-12-25 created.
 
 ### REQ-HEAL-001
 

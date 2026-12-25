@@ -7,8 +7,8 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-agent-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service) |
 | Port | 4015 |
 | Database | postgresql |
-| Test files | 95 (vitest) |
-| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-rabbitmq, @claw/shared-types, @claw/shared-utilities |
+| Test files | 97 (vitest) |
+| Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
 
@@ -35,8 +35,10 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `RunnerCredential`
 - `ScheduledCommand`
 - `TerminalCommand`
+- `TunableSetting`
+- `TunableSettingHistory`
 
-## HTTP API (123)
+## HTTP API (124)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -163,6 +165,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/health` | [health.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service/src/modules/health/health.controller.ts) |
 | GET | `/internal/agent/organizations/:id/usage-scope` | [fleet-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service/src/modules/fleet/controllers/fleet-internal.controller.ts) |
 | POST | `/internal/agent/terminal/seed-command` | [agent-terminal-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service/src/modules/agent/controllers/agent-terminal-internal.controller.ts) |
+| GET | `/metrics` | [metrics.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-agent-service/src/modules/metrics/controllers/metrics.controller.ts) |
 
 ## Events (inferred from source; verify before a critical change)
 
