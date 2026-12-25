@@ -60,7 +60,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `UserPlanAssignment`
 - `WeightedUsageRecord`
 
-## HTTP API (194)
+## HTTP API (195)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -191,6 +191,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | POST | `/internal/deep-research/settle` | [deep-research-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deep-research-allowance/controllers/deep-research-internal.controller.ts) |
 | POST | `/internal/deployment/notify` | [deployment-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/deployment/controllers/deployment-internal.controller.ts) |
 | POST | `/internal/ops-tokens/verify` | [ops-token-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/ops-tokens/controllers/ops-token-internal.controller.ts) |
+| GET | `/internal/plans/buyer-prices` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
 | GET | `/internal/plans/catalog` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
 | GET | `/internal/plans/price` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
 | GET | `/internal/plans/price-versions/:id` | [plans-internal.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-auth-service/src/modules/plans/controllers/plans-internal.controller.ts) |
