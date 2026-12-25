@@ -7,7 +7,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | Directory | [apps/claw-image-service](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service) |
 | Port | 4012 |
 | Database | postgresql |
-| Test files | 126 (vitest) |
+| Test files | 130 (vitest) |
 | Internal packages | @claw/shared-auth, @claw/shared-constants, @claw/shared-convert, @claw/shared-entitlements, @claw/shared-rabbitmq, @claw/shared-settings, @claw/shared-settings-nest, @claw/shared-types, @claw/shared-utilities |
 
 ## Persistence models
@@ -25,7 +25,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 - `VideoProject`
 - `VideoShot`
 
-## HTTP API (42)
+## HTTP API (43)
 
 | Method | Route | Source |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Rendered from `.ai/manifests/` on every publish. Rules for this service: [CLAUDE
 | GET | `/internal/audio/:id/stored-file` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
 | POST | `/internal/audio/generate` | [internal-audio.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio.controller.ts) |
 | GET | `/internal/audio/speech-chain` | [internal-audio-speech-chain.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/audio-generation/controllers/internal-audio-speech-chain.controller.ts) |
+| POST | `/internal/content-check` | [internal-content-check.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/content-safety/controllers/internal-content-check.controller.ts) |
 | GET | `/internal/images/:generationId` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/:generationId/assistant-message` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
 | POST | `/internal/images/:generationId/cancel` | [internal-image.controller.ts](https://github.com/ihabkhaled/ClawAI/blob/main/apps/claw-image-service/src/modules/image-generation/controllers/internal-image.controller.ts) |
