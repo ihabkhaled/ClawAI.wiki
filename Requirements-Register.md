@@ -467,8 +467,11 @@ Spec: [video-voice-and-vendor-tools-spec.md](https://github.com/ihabkhaled/ClawA
 - **Status:** current · **Priority:** high
 - **Source:** owner answer, 2026-12-25 ("From the payment day").
 - **Acceptance:** each monthly payment gives exactly one month of credit, at once; a yearly payment gives 12 monthly credits; a customer who pays again after the plan ended gets the credit with the payment; no payment gives credit twice.
-- **Current state:** not built. Before: credit follows calendar months, so one payment can give credit in two or three of them, and paying again after a lapse can give none until the next month. It must be built and reviewed before credit charging is switched on for everyone.
-- **History:** 2026-12-25 created.
+- **Current state:** built 2026-12-25 in auth-service ([plan allowances](https://github.com/ihabkhaled/ClawAI/blob/main/docs/business/plan-allowances.md)); unit and
+  real-database tests passed; independent review done and its fixes applied; live check not run. An upgrade inside a
+  paid month adds the difference for the time left: a default, **not yet confirmed by the owner**. A subscription
+  bought before this release keeps the calendar month until the next purchase.
+- **History:** 2026-12-25 created. 2026-12-25 built.
 
 ### REQ-HEAL-001
 
@@ -477,10 +480,11 @@ Spec: [video-voice-and-vendor-tools-spec.md](https://github.com/ihabkhaled/ClawA
 - **Source:** owner answer, 2026-12-24.
 - **Acceptance:** a report becomes a tested fix that waits for a reviewer; the intake service itself never runs a model or a command
   ([ADR-229](https://github.com/ihabkhaled/ClawAI/blob/main/docs/13-adr/adr-229-wolverine-planes-and-incident-intake.md)).
-- **Current state:** intake and the part that prepares fixes are built, and every switch is off. Tried only with stand-in agents; no run
+- **Current state:** intake and the part that prepares fixes are built, and every switch is off. Run end to end locally with a stand-in model; no run
   with a real model yet. It may be switched on only for our own test accounts, with a small-balance account and a watched first run
   ([runbook](https://github.com/ihabkhaled/ClawAI/blob/main/docs/11-runbooks/runbook-self-healing.md)).
 - **History:** 2026-12-24 created; the same day the fix preparation was built, switched off.
+  2026-12-25 go-live steps written; only enrolled accounts' report text reaches the agent.
 
 ### REQ-OPS-001
 

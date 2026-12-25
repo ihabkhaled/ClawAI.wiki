@@ -44,10 +44,10 @@ Two rules govern the paths that move money, and they compose rather than overlap
 
 Two rules govern proving a change works, and they compose rather than overlap:
 
-| Rule                                                                                       | Governs                                                                                                                      |
-| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| [`44-live-verification-before-done.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/44-live-verification-before-done.md)               | Whether the change was seen running at all: the API lane, the browser lane, and the stale-container traps that fake a pass   |
-| [`49-qa-team-discipline-and-test-evidence.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/49-qa-team-discipline-and-test-evidence.md) | **Who you must be** while verifying and what you must produce: every QA hat, the device matrix, and evidence for every claim |
+| Rule                                                                                       | Governs                                                                                                                            |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [`44-live-verification-before-done.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/44-live-verification-before-done.md)               | Whether the change was seen running at all: the API lane, the browser lane, the stale-container traps, and the service image start |
+| [`49-qa-team-discipline-and-test-evidence.md`](https://github.com/ihabkhaled/ClawAI/blob/main/rules/49-qa-team-discipline-and-test-evidence.md) | **Who you must be** while verifying and what you must produce: every QA hat, the device matrix, and evidence for every claim       |
 
 ### Abuse limits on public auth routes
 

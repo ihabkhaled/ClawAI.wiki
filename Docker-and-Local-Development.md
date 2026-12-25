@@ -185,6 +185,12 @@ The `scripts/claw.sh` script provides granular control with separate compose fil
 ./scripts/claw.sh --prod up
 ```
 
+### Checking that a built service starts
+
+`node tools/qa/start-service-image.mjs <service>` builds one production image and starts it against throwaway data
+stores, without the running stack, a published port or your `.env`. It prints `PASS` or the start error lines. When to
+run it and its options: [verify-a-batch-live](https://github.com/ihabkhaled/ClawAI/blob/main/skills/verify-a-batch-live.md#4-start-the-built-service-image-once-before-the-push).
+
 ### Starting Individual Services
 
 ```bash
@@ -460,6 +466,12 @@ against the container cgroup (`memory.current / memory.max`), so it follows `mem
 start a new browser and speeds the janitor, it never kills a running one. The infra numbers are bootstrap values for a
 third-party image (rule 76), not registry settings. `infra/crawl4ai` is in `CONFIG_DIR_SERVICES`, so a change recreates
 the container on deploy. Re-diff the file against the image's `/app/config.yml` when `crawl4ai` is upgraded.
+
+Address order of `crawl4ai` (2026-12-25): `infra/crawl4ai/gai.conf`, mounted read-only over `/etc/gai.conf`, puts IPv4
+first. Before: on its internal network glibc put IPv6 first, crawl4ai pinned that address, `scraper-egress` has no IPv6
+route, and every site with both address types failed. After: the IPv4 address is pinned. The private-address refusal is
+unchanged: crawl4ai still checks every address of a name, IPv6 included. A site with only IPv6 addresses still cannot be
+opened. The other sidecars hand the proxy a name, so they need no such file.
 
 Firecrawl's limits (2026-12-22). Restarting `firecrawl-api` on production once starved the host for about 30 minutes: it was
 allowed 8 GB plus 8 GB of swap on a 16 GB host, and its harness starts every worker process at once. Now:
